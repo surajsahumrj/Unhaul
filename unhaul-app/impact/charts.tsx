@@ -1,5 +1,15 @@
 import { View } from "react-native";
-import { Panel, Label, Copy, Row, ink, paper, lime, Empty } from "../ui";
+import {
+  colors,
+  Panel,
+  Label,
+  Copy,
+  Row,
+  ink,
+  paper,
+  lime,
+  Empty,
+} from "../ui";
 import { inr } from "../finance/ledger";
 import { Metrics } from "./analytics";
 export function Figures({
@@ -73,7 +83,7 @@ export function Figures({
 }
 function Bar({ n, max, color }: { n: number; max: number; color: string }) {
   return (
-    <View style={{ height: 9, backgroundColor: "#474644" }}>
+    <View style={{ height: 9, backgroundColor: colors.track }}>
       <View
         style={{
           height: 9,

@@ -1,4 +1,15 @@
-import { Page, Label, Title, Panel, Copy, Empty, ink, lime, paper } from "./ui";
+import {
+  Page,
+  BrandHeader,
+  Label,
+  Title,
+  Panel,
+  Copy,
+  Empty,
+  ink,
+  lime,
+  paper,
+} from "./ui";
 export function Guide({
   label,
   title,
@@ -18,7 +29,7 @@ export function Guide({
 }) {
   return (
     <Page>
-      <Label>UNHAUL. / {label}</Label>
+      <BrandHeader label={label} />
       <Title>{title}</Title>
       <Copy>{intro}</Copy>
       <Panel backgroundColor={ink}>

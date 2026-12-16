@@ -1,7 +1,17 @@
 import { useState, useEffect } from "react";
 import { View, Alert, AppState, Pressable } from "react-native";
 import { router } from "expo-router";
-import { Copy, Label, Row, Panel, Action, ink, paper, lime } from "../ui";
+import {
+  colors,
+  Copy,
+  Label,
+  Row,
+  Panel,
+  Action,
+  ink,
+  paper,
+  lime,
+} from "../ui";
 import { InputError, inr } from "../finance/ledger";
 import { Choices } from "../finance/components";
 import { useFinance } from "../finance/context";
@@ -125,7 +135,7 @@ export function Progress({
                   justifyContent: "center",
                   backgroundColor: filled ? lime : ink,
                   borderWidth: n === t.day ? 2 : 1,
-                  borderColor: n === t.day ? lime : "#746F65",
+                  borderColor: n === t.day ? lime : colors.divider,
                 }}
               >
                 <Copy color={filled ? ink : paper} size={12}>
@@ -221,7 +231,7 @@ export function Item({ item, now }: { item: Want; now: number }) {
             : item.status}
         </Label>
         {t && (
-          <View style={{ height: 7, backgroundColor: "#D8CDBC" }}>
+          <View style={{ height: 7, backgroundColor: colors.trackLight }}>
             <View
               style={{
                 width: `${t.percent}%`,

@@ -5,15 +5,16 @@
     "version": "1.0.0",
     "scheme": "unhaul",
     "userInterfaceStyle": "light",
+    "primaryColor": "#1F253D",
     "plugins": [
       "expo-router",
       "expo-font",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#111111",
-          "image": "./assets/pause.png",
-          "imageWidth": 140
+          "backgroundColor": "#1F253D",
+          "image": "./assets/branding/splash-icon.png",
+          "imageWidth": 192
         }
       ],
       "expo-status-bar",
@@ -29,22 +30,22 @@
       [
         "expo-notifications",
         {
-          "icon": "./assets/notification.png",
+          "icon": "./assets/branding/notification-icon.png",
           "color": "#C5F040",
           "sounds": []
         }
       ],
       "expo-secure-store"
     ],
-    "icon": "./assets/icon.png",
+    "icon": "./assets/branding/app-icon.png",
     "android": {
       "package": "app.unhaul.cyclebreaker",
       "versionCode": 1,
       "allowBackup": false,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive.png",
-        "backgroundColor": "#111111",
-        "monochromeImage": "./assets/notification.png"
+        "foregroundImage": "./assets/branding/adaptive-icon-foreground.png",
+        "backgroundColor": "#1F253D",
+        "monochromeImage": "./assets/branding/monochrome.png"
       },
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",

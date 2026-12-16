@@ -1,3 +1,11 @@
+# Final brand verification • 16 December 2026
+
+- TypeScript and ESLint passed. Node passed 47/47 with no skips, including all 46 previous cases and the added identity check. Expo Doctor passed 20/20.
+- Android production export produced a 4 MB Hermes bundle and included both local display PNGs. Isolated Android prebuild generated navy primary, adaptive background and splash resources, lime notification accent and foreground and monochrome launcher layers. No APK was generated.
+- Decoded nine PNGs and compared both masters byte for byte with supplied files. Launcher master is opaque. Other assets have transparency. Both system masks use white visible pixels. Maximum adaptive radius measured 303.83 px within the 312.89 px safe radius. Reviewed the resized artwork visually.
+- All 25 route and layout TSX files import shared UI. Static checks found no old brand hex, legacy image paths or hardcoded screen hex colours. Navy contrast ratios were 12.78 on beige, 15.10 on white and 11.45 on lime. Geometry calculations at widths 280, 320, 360, 412, 600 and 768 preserved containment. These are mathematical checks only.
+- Receipt tests covered PNG byte transfer using the wordmark fixture and existing calculation, privacy and sharing logic. Device checks remain open for actual screen layout and scaling, offline view capture, sharing, native launcher shapes, notification rendering and cold splash. See [brand guidelines](BRAND_IDENTITY.md).
+
 # Release candidate verification • v1.0.0-rc.1
 16 December 2026 • Windows • Node 22.23.4 • Expo SDK 58
 

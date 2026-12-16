@@ -1,7 +1,19 @@
+import { View } from "react-native";
 import { router } from "expo-router";
 import { usePrefs } from "../../preferences";
 import { useAuth } from "../../auth/context";
-import { Page, Title, Label, Panel, Copy, Action, lime } from "../../ui";
+import {
+  Mark,
+  Row,
+  ink,
+  Page,
+  Title,
+  Label,
+  Panel,
+  Copy,
+  Action,
+  lime,
+} from "../../ui";
 const links = [
   ["Personal goals & settings", "settings", "settings"],
   ["Challenges & history", "challenges", "award"],
@@ -16,7 +28,12 @@ export default function Profile() {
   const { user } = useAuth();
   return (
     <Page>
-      <Label>UNHAUL. / PROFILE</Label>
+      <Row>
+        <Label>PROFILE</Label>
+        <View style={{ backgroundColor: ink, borderRadius: 8, padding: 10 }}>
+          <Mark size={42} />
+        </View>
+      </Row>
       <Title>YOUR SPACE.</Title>
       <Panel backgroundColor={lime}>
         <Label>ON THIS DEVICE</Label>

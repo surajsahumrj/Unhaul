@@ -1,5 +1,5 @@
 import { TextInput, View } from "react-native";
-import { Label, ink } from "../ui";
+import { colors, Label, ink } from "../ui";
 
 export function AccountPasswordInput({
   label,
@@ -23,13 +23,14 @@ export function AccountPasswordInput({
         secureTextEntry
         maxLength={128}
         placeholder="At least 8 characters"
-        placeholderTextColor="#665F56"
+        placeholderTextColor={colors.textSecondary}
         style={{
           fontFamily: "Body",
           fontSize: 17,
           color: ink,
           padding: 12,
           borderWidth: 1.5,
+          borderColor: colors.border,
           borderRadius: 5,
           minHeight: 52,
         }}

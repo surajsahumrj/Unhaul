@@ -23,3 +23,6 @@ Impact → all-time dashboard, receipt selection/history, monthly report with pr
 
 ## Current scope • Phase 5
 The [user guide](USER_GUIDE.md) covers the integrated journeys. Profile manages personal goals, Help, reminders, privacy, export and confirmed reset. Challenges combine 21-Day Pause with 7-Day Rewear, No-Hype Week, Use It Up, Repair Before Replace, Declutter Responsibly and My UNHAUL. Daily check-ins allow missed dates. Guided challenges use three steps. Private history can be shared voluntarily by title. Already Own supports usage, filters, photos and alternatives. Linking alone never changes avoided spending. Alerts are local and optional. No public participation metrics.
+
+## Final identity
+Apply [the official artwork](BRAND_IDENTITY.md) offline across guest and account journeys. Preserve all five tabs, names, personal records and privacy controls. The receipt must show the same complete logo in preview and saved or shared images. Keep capture unavailable until the logo loads. Require device review before signing off native branding.

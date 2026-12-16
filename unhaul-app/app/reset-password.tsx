@@ -4,7 +4,7 @@ import { Back } from "../finance/components";
 import { useAuth } from "../auth/context";
 import { AccountPasswordInput } from "../auth/components";
 import { supabase } from "../auth/supabase";
-import { Action, Copy, Page, Title } from "../ui";
+import { BrandHeader, colors, Action, Copy, Page, Title } from "../ui";
 
 export default function ResetPassword() {
   const auth = useAuth();
@@ -19,7 +19,9 @@ export default function ResetPassword() {
     setError("");
     setMessage("");
     if (!auth.user) {
-      setError("Open a valid password recovery link before changing the password.");
+      setError(
+        "Open a valid password recovery link before changing the password.",
+      );
       return;
     }
     if (password.length < 8) {
@@ -54,6 +56,7 @@ export default function ResetPassword() {
   return (
     <Page full>
       <Back />
+      <BrandHeader label="ACCOUNT" />
       <Title>RESET PASSWORD.</Title>
       {auth.user ? (
         <>
@@ -80,9 +83,11 @@ export default function ResetPassword() {
           Account and request a new link.
         </Copy>
       )}
-      {!!auth.linkError && <Copy>Recovery link error: {auth.linkError}</Copy>}
-      {!!error && <Copy>{error}</Copy>}
-      {!!message && <Copy>{message}</Copy>}
+      {!!auth.linkError && (
+        <Copy color={colors.error}>Recovery link error: {auth.linkError}</Copy>
+      )}
+      {!!error && <Copy color={colors.error}>{error}</Copy>}
+      {!!message && <Copy color={colors.success}>{message}</Copy>}
       <Action
         title="Back to account"
         plain

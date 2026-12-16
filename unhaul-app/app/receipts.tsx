@@ -4,6 +4,7 @@ import { Alert, Pressable, Switch } from "react-native";
 import { Back } from "../finance/components";
 import { useFinance } from "../finance/context";
 import {
+  colors,
   Page,
   Label,
   Title,
@@ -88,6 +89,7 @@ export default function Receipts() {
                 minHeight: 48,
                 justifyContent: "center",
                 borderBottomWidth: 1,
+                borderColor: colors.border,
               }}
             >
               <Copy bold>

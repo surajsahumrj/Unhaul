@@ -4,7 +4,18 @@ import { Back } from "../finance/components";
 import { useFinance } from "../finance/context";
 import { useAuth } from "../auth/context";
 import { supabase, supabaseConfigured } from "../auth/supabase";
-import { Action, Copy, Label, Page, Panel, Title, ink, lime } from "../ui";
+import {
+  BrandHeader,
+  colors,
+  Action,
+  Copy,
+  Label,
+  Page,
+  Panel,
+  Title,
+  ink,
+  lime,
+} from "../ui";
 
 type Mode = "login" | "register" | "recovery";
 
@@ -33,13 +44,14 @@ function AccountInput({
         secureTextEntry={password}
         maxLength={password ? 128 : 254}
         placeholder={password ? "At least 8 characters" : "you@example.com"}
-        placeholderTextColor="#665F56"
+        placeholderTextColor={colors.textSecondary}
         style={{
           fontFamily: "Body",
           fontSize: 17,
           color: ink,
           padding: 12,
           borderWidth: 1.5,
+          borderColor: colors.border,
           borderRadius: 5,
           minHeight: 52,
         }}
@@ -200,7 +212,7 @@ export default function Account() {
   return (
     <Page full>
       <Back />
-      <Label>UNHAUL. / ACCOUNT</Label>
+      <BrandHeader label="ACCOUNT" />
       <Title>{auth.user ? "YOUR ACCOUNT." : "YOUR CHOICE."}</Title>
       {!supabaseConfigured && (
         <Panel backgroundColor={lime}>
@@ -231,9 +243,7 @@ export default function Account() {
             {!!finance.syncError && <Copy>{finance.syncError}</Copy>}
           </Panel>
           <Action
-            title={
-              finance.syncStatus === "syncing" ? "Syncing…" : "Sync now"
-            }
+            title={finance.syncStatus === "syncing" ? "Syncing…" : "Sync now"}
             icon="refresh-cw"
             onPress={finance.syncNow}
           />
@@ -295,6 +305,7 @@ export default function Account() {
                   flex: 1,
                   padding: 12,
                   borderWidth: 1.5,
+                  borderColor: colors.border,
                   borderRadius: 5,
                   backgroundColor: mode === next ? lime : undefined,
                 }}
@@ -308,11 +319,7 @@ export default function Account() {
               Request a one-time recovery link for the email address below.
             </Copy>
           )}
-          <AccountInput
-            label="EMAIL ADDRESS"
-            value={email}
-            change={setEmail}
-          />
+          <AccountInput label="EMAIL ADDRESS" value={email} change={setEmail} />
           {mode !== "recovery" && (
             <AccountInput
               label="PASSWORD"
@@ -379,9 +386,11 @@ export default function Account() {
           </Panel>
         </>
       )}
-      {!!auth.linkError && <Copy>Sign-in link error: {auth.linkError}</Copy>}
-      {!!error && <Copy>{error}</Copy>}
-      {!!message && <Copy>{message}</Copy>}
+      {!!auth.linkError && (
+        <Copy color={colors.error}>Sign-in link error: {auth.linkError}</Copy>
+      )}
+      {!!error && <Copy color={colors.error}>{error}</Copy>}
+      {!!message && <Copy color={colors.success}>{message}</Copy>}
     </Page>
   );
 }

@@ -1,6 +1,16 @@
 import { Share, Alert } from "react-native";
 import { useState } from "react";
-import { Page, Label, Title, Copy, Action, Panel, Row, ink } from "../ui";
+import {
+  colors,
+  Page,
+  Label,
+  Title,
+  Copy,
+  Action,
+  Panel,
+  Row,
+  ink,
+} from "../ui";
 import {
   Back,
   Month,
@@ -29,7 +39,7 @@ export default function Insights() {
       <Title>MONTHLY REPORT.</Title>
       <Month />
       <Panel backgroundColor={ink}>
-        <Label color="#F4EBDD">MONTHLY SPENDING</Label>
+        <Label color={colors.background}>MONTHLY SPENDING</Label>
         <Summary data={finance} />
       </Panel>
       <Figures m={impact} />

@@ -7,6 +7,8 @@ import { router } from "expo-router";
 import { View } from "react-native";
 
 import {
+  Wordmark,
+  colors,
   Page,
   Title,
   Label,
@@ -38,7 +40,7 @@ export default function Home() {
   return (
     <Page>
       <Row>
-        <Label>UNHAUL. / HOME</Label>
+        <Wordmark width={150} />
         <Label>
           {today
             .toLocaleDateString("en-IN", { month: "short", year: "numeric" })
@@ -58,7 +60,7 @@ export default function Home() {
             <View
               style={{
                 borderTopWidth: 1,
-                borderColor: "#595752",
+                borderColor: colors.divider,
                 paddingTop: 14,
                 flexDirection: "row",
                 gap: 12,

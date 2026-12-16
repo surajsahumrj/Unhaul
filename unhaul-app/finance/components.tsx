@@ -1,6 +1,7 @@
 import { TextInput, Pressable, View } from "react-native";
 import { router } from "expo-router";
 import {
+  colors,
   Copy,
   Label,
   Panel,
@@ -38,7 +39,7 @@ export function Field({
         keyboardType={money ? "decimal-pad" : "default"}
         maxLength={max}
         placeholder={hint}
-        placeholderTextColor="#665F56"
+        placeholderTextColor={colors.textSecondary}
         multiline={max === 500}
         style={{
           fontFamily: "Body",
@@ -46,6 +47,7 @@ export function Field({
           color: ink,
           padding: 12,
           borderWidth: 1.5,
+          borderColor: colors.border,
           borderRadius: 5,
           minHeight: 52,
         }}
@@ -76,6 +78,7 @@ export function Choices({
             onPress={() => change(item)}
             style={{
               borderWidth: 1,
+              borderColor: colors.border,
               borderRadius: 4,
               paddingHorizontal: 12,
               minHeight: 48,
@@ -144,7 +147,12 @@ export function Month() {
 type Report = ReturnType<typeof report>;
 function Bar({ ratio, dark = false }: { ratio: number; dark?: boolean }) {
   return (
-    <View style={{ height: 9, backgroundColor: dark ? "#504F49" : "#D8CDBC" }}>
+    <View
+      style={{
+        height: 9,
+        backgroundColor: dark ? colors.track : colors.trackLight,
+      }}
+    >
       <View
         style={{
           height: 9,
@@ -239,6 +247,7 @@ export function Transactions({ rows }: { rows: Entry[] }) {
           style={({ pressed }) => ({
             paddingVertical: 14,
             borderTopWidth: 1,
+            borderColor: colors.border,
             backgroundColor: pressed ? lime : paper,
             gap: 6,
           })}

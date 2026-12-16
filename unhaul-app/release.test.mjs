@@ -214,7 +214,8 @@ test("release assets and EAS profiles", () => {
     expo.icon,
     expo.android.adaptiveIcon.foregroundImage,
     expo.android.adaptiveIcon.monochromeImage,
-    "assets/pause.png",
+    expo.plugins.find(([name]) => name === "expo-splash-screen")[1].image,
+    expo.plugins.find(([name]) => name === "expo-notifications")[1].icon,
   ]) {
     const png = readFileSync(name);
     assert.equal(png.toString("ascii", 1, 4), "PNG");
@@ -247,4 +248,26 @@ test("large local ledger and capped upcoming queue", () => {
     1000,
   );
   db.close();
+});
+
+test("approved identity is local and preserves native branding", () => {
+  const { expo } = JSON.parse(readFileSync("app.json"));
+  const splash = expo.plugins.find(([key]) => key === "expo-splash-screen")[1];
+  assert.equal(expo.primaryColor, "#1F253D");
+  assert.equal(expo.android.adaptiveIcon.backgroundColor, expo.primaryColor);
+  assert.equal(splash.backgroundColor, expo.primaryColor);
+  assert.equal(splash.image, "./assets/branding/splash-icon.png");
+  for (const [file, width, height] of [
+    ["unhaul-logo", 4794, 1686],
+    ["unhaul-symbol", 2825, 2535],
+    ["wordmark", 960, 338],
+    ["symbol", 512, 459],
+    ["app-icon", 1024, 1024],
+    ["adaptive-icon-foreground", 1024, 1024],
+    ["notification-icon", 96, 96],
+  ]) {
+    const bytes = readFileSync("assets/branding/" + file + ".png");
+    assert.equal(bytes.readUInt32BE(16), width);
+    assert.equal(bytes.readUInt32BE(20), height);
+  }
 });

@@ -1,5 +1,5 @@
 import { Share, Alert } from "react-native";
-import { Page, Title, Label, Panel, Copy, Action } from "../ui";
+import { BrandHeader, Page, Title, Label, Panel, Copy, Action } from "../ui";
 import { Back } from "../finance/components";
 const faq = [
   [
@@ -35,6 +35,7 @@ export default function Help() {
   return (
     <Page full>
       <Back />
+      <BrandHeader label="HELP & FAQ" />
       <Title>NEED HELP?</Title>
       {faq.map(([q, a]) => (
         <Panel key={q}>

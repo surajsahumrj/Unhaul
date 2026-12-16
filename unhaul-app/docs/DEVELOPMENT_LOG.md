@@ -15,7 +15,7 @@ npx.cmd expo install react react-native expo-router expo-font expo-splash-screen
 Git initialises local history. npm init creates a manifest. npm install adds the SDK and licensed fonts. Expo install selects compatible native packages. See the lockfile for repeatable installs.
 
 ## File map
-- app.json, assets/pause.png and app/_layout.tsx configure launch artwork, fonts and protected entry.
+- app.json, the original launch image and app/_layout.tsx configure launch artwork, fonts and protected entry.
 - app/welcome.tsx and Artwork.tsx present onboarding.
 - app/(tabs) defines the five destinations, including Home and the three Guide.tsx pages. Profile pushes app/settings.tsx and app/about.tsx.
 - ui.tsx provides shared controls, typography and layout.
@@ -79,3 +79,6 @@ Installed react-native-view-shot 6.1.1 for receipt capture, expo-sharing 58.0.24
 
 ## Phase 5 • 16 December 2026
 Reviewed the master specification, campaign, previous implementation and reports. Added migration 4, private challenges, expanded possessions, Expo local reminders, personal preferences, JSON export and confirmed reset. Integrated campaign routes, launcher assets, system UI and EAS profiles. Verified the candidate with Node, Expo tooling, native prebuild and Metro. See TEST_REPORT.md for release gates. Stopped before cloud builds because EAS was signed out.
+
+## Final identity • 16 December 2026
+Created recovery branch backup/pre-final-brand-a4b3ddd. Preserved both supplied masters and downsampled local artwork with alpha weighting. Replaced temporary marks, centralised navy and applied the official identity across launch, onboarding, authentication, tabs and receipt export. An isolated Android prebuild revealed a default blue theme value. Set Expo primaryColor to navy and verified the regenerated resources. No APK or publication.

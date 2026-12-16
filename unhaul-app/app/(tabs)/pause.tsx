@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import {
+  BrandHeader,
   Page,
   Title,
   Label,
@@ -27,7 +28,7 @@ export default function Pause() {
   const list = tab === "Active" ? active : archive;
   return (
     <Page>
-      <Label>UNHAUL. / PAUSE CART</Label>
+      <BrandHeader label="PAUSE CART" />
       <Title>YOUR CART CAN WAIT.</Title>
       <Panel backgroundColor={ink}>
         <Label color={lime}>ON PAUSE / {active.length} ACTIVE</Label>

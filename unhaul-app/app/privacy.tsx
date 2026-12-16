@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Directory, FileMode } from "expo-file-system";
 import { usePrefs } from "../preferences";
 import {
+  BrandHeader,
   Page,
   Title,
   Label,
@@ -82,6 +83,7 @@ export default function Privacy() {
   return (
     <Page full>
       <Back />
+      <BrandHeader label="PRIVACY" />
       <Title>YOUR DATA.</Title>
       <Copy>
         Records stay in this app on your device. There is no UNHAUL account,

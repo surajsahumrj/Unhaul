@@ -8,6 +8,8 @@ import {
   Title,
   Label,
   Mark,
+  Wordmark,
+  colors,
   Row,
   NameField,
   lime,
@@ -16,7 +18,7 @@ import {
 } from "../ui";
 import { usePrefs } from "../preferences";
 const slides = [
-  ["UNHAUL.", "Pause. Question. Choose."],
+  ["", "Pause. Question. Choose."],
   [
     "DON’T BUY\nTHE HYPE.",
     "A flash sale. A haul video. A sudden urge. Take a breath and ask what made you want it.",
@@ -46,7 +48,7 @@ export default function Welcome() {
     });
     return () => sub.remove();
   }, [i]);
-  const dark = i === 0 || i === 2;
+  const dark = i === 2;
   const color = dark ? paper : ink;
   const finish = (value: string) =>
     save({ ...prefs, complete: true, name: value.trim() });
@@ -54,11 +56,7 @@ export default function Welcome() {
     <Page key={i} dark={dark} full>
       <Row>
         <Label color={color}>
-          {i === 0
-            ? "CYCLE BREAKER"
-            : i === 4
-              ? "UNHAUL.   /   PROFILE"
-              : "UNHAUL.     0" + i + " / 03"}
+          {i === 0 ? "CYCLE BREAKER" : i === 4 ? "PROFILE" : "0" + i + " / 03"}
         </Label>
         {i < 4 && (
           <Pressable
@@ -71,19 +69,9 @@ export default function Welcome() {
         )}
       </Row>
       <View style={{ flex: 1, justifyContent: "center", gap: 18 }}>
-        {i < 4 && (
-          <View
-            style={{
-              backgroundColor: dark ? ink : paper,
-              alignSelf: "flex-start",
-              padding: 8,
-              transform: [{ rotate: "-12deg" }],
-            }}
-          >
-            {dark ? <Mark size={i ? 130 : 210} /> : <Artwork reuse={i === 3} />}
-          </View>
-        )}
-        <Title dark={dark}>{slides[i][0]}</Title>
+        {dark ? <Mark size={132} /> : <Wordmark width={i ? 132 : 320} />}
+        {(i === 1 || i === 3) && <Artwork reuse={i === 3} />}
+        {i > 0 && <Title dark={dark}>{slides[i][0]}</Title>}
         <Copy color={color} size={18}>
           {slides[i][1]}
         </Copy>
@@ -97,7 +85,7 @@ export default function Welcome() {
               style={{
                 flex: 1,
                 height: 5,
-                backgroundColor: n <= i ? (dark ? lime : ink) : "#938D83",
+                backgroundColor: n <= i ? (dark ? lime : ink) : colors.divider,
               }}
             />
           ))}

@@ -1,5 +1,14 @@
 import { router } from "expo-router";
-import { Page, Title, Label, Panel, Action, ink, paper } from "../../ui";
+import {
+  BrandHeader,
+  Page,
+  Title,
+  Label,
+  Panel,
+  Action,
+  ink,
+  paper,
+} from "../../ui";
 import { useFinance, useReport } from "../../finance/context";
 import { Month, Summary, Breakdown, Recent } from "../../finance/components";
 export default function Spend() {
@@ -10,7 +19,7 @@ export default function Spend() {
   }
   return (
     <Page>
-      <Label>UNHAUL. / SPEND</Label>
+      <BrandHeader label="SPEND" />
       <Title>TRACK IT.</Title>
       <Month />
       <Panel backgroundColor={ink}>

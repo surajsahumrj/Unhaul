@@ -1,10 +1,10 @@
 import { Back } from "../finance/components";
-import { Page, Title, Label, Panel, Copy, lime } from "../ui";
+import { Wordmark, Page, Title, Label, Panel, Copy, lime } from "../ui";
 export default function About() {
   return (
     <Page full>
       <Back />
-      <Label>ABOUT / UNHAUL.</Label>
+      <Wordmark width={200} />
       <Title>DON’T BUY THE HYPE.</Title>
       <Copy size={18}>
         A haul video can make someone else’s shopping list feel like yours.

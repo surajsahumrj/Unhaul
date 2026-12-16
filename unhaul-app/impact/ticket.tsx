@@ -3,7 +3,17 @@ import { Alert, Platform, View } from "react-native";
 import { captureRef } from "react-native-view-shot";
 import * as Sharing from "expo-sharing";
 import * as FS from "expo-file-system/legacy";
-import { Copy, Row, Mark, Label, Action, ink, lime, paper } from "../ui";
+import {
+  Copy,
+  Row,
+  Wordmark,
+  colors,
+  Label,
+  Action,
+  ink,
+  lime,
+  paper,
+} from "../ui";
 import { inr } from "../finance/ledger";
 import { Slip, total, output, writePNG } from "./receipt";
 function Perforation() {
@@ -21,9 +31,10 @@ function Perforation() {
 export function Ticket({ slip }: { slip: Slip }) {
   const ref = useRef<React.ComponentRef<typeof View>>(null),
     [working, set] = useState(false);
+  const [logo, setLogo] = useState<"loading" | "ready" | "error">("loading");
   const sum = total(slip);
   async function deliver(mode: "save" | "share") {
-    if (working) return;
+    if (working || logo !== "ready") return;
     set(true);
     try {
       const result = await output(mode, {
@@ -73,13 +84,20 @@ export function Ticket({ slip }: { slip: Slip }) {
         collapsable={false}
         style={{ backgroundColor: paper, borderWidth: 2, borderColor: ink }}
       >
-        <View style={{ padding: 16, backgroundColor: ink, gap: 5 }}>
-          <Row>
-            <Copy display size={38} color={lime}>
-              UNHAUL.
-            </Copy>
-            <Mark size={42} />
-          </Row>
+        <View
+          style={{
+            padding: 22,
+            alignItems: "center",
+            backgroundColor: colors.surface,
+          }}
+        >
+          <Wordmark
+            width={228}
+            onLoad={() => setLogo("ready")}
+            onError={() => setLogo("error")}
+          />
+        </View>
+        <View style={{ padding: 16, backgroundColor: ink }}>
           <Label color={paper}>THE RECEIPT OF NOT BUYING</Label>
         </View>
         <View style={{ padding: 16, gap: 10 }}>
@@ -121,7 +139,13 @@ export function Ticket({ slip }: { slip: Slip }) {
           <Copy bold>#MyUnhaul</Copy>
         </View>
       </View>
-      {working ? (
+      {logo !== "ready" ? (
+        <Copy>
+          {logo === "error"
+            ? "Logo unavailable. Reopen this receipt to retry."
+            : "Loading receipt…"}
+        </Copy>
+      ) : working ? (
         <Copy>Preparing image…</Copy>
       ) : (
         <>

@@ -25,6 +25,26 @@ export default function Layout() {
   );
 }
 
+function Loading({ error = false }: { error?: boolean }) {
+  return (
+    <View
+      style={{
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: ink,
+      }}
+    >
+      <Mark size={138} />
+      {error && (
+        <Text style={{ color: paper, padding: 20 }}>
+          Fonts unavailable. Restart the app.
+        </Text>
+      )}
+    </View>
+  );
+}
+
 function RootLayout({
   fonts,
   fontError,
@@ -34,22 +54,7 @@ function RootLayout({
 }) {
   const auth = useAuth();
   const userId = auth.user?.id ?? null;
-  if (!fonts || !auth.ready)
-    return (
-      <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          backgroundColor: ink,
-        }}
-      >
-        <Mark size={140} />
-        <Text style={{ color: paper, padding: 20 }}>
-          {fontError ? "Fonts unavailable. Restart the app." : "UNHAUL."}
-        </Text>
-      </View>
-    );
+  if (!fonts || !auth.ready) return <Loading error={!!fontError} />;
   if (auth.sessionError)
     return (
       <Page dark full>
@@ -116,6 +121,7 @@ function PreferencesRoot({
       setBusy(false);
     }
   }
+  if (!prefs && !error && !fontError) return <Loading />;
   if (!prefs)
     return (
       <Page dark full>
@@ -125,7 +131,7 @@ function PreferencesRoot({
             ? "Could not read local settings."
             : fontError
               ? "Fonts unavailable. Restart the app."
-              : "UNHAUL."}
+              : null}
         </Text>
         {error && (
           <Action
@@ -194,7 +200,7 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
     >
       <Mark size={90} />
       <Text accessibilityRole="header" style={{ fontSize: 24, color: paper }}>
-        UNHAUL.
+        Screen unavailable
       </Text>
       <Text style={{ color: paper, fontSize: 17 }}>
         We could not display this screen. Try again or restart the app. Keep

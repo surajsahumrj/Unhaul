@@ -1,4 +1,8 @@
 # Changes
+## Unreleased • Final campaign identity
+- Applied approved local logo and symbol assets, deep navy theme, native launcher and splash branding.
+- Added a receipt image readiness check and branding regression coverage.
+
 ## v1.0.0-rc.1 • 2026-12-16
 - Added private challenges, milestones, optional sharing, inventory alternatives and usage.
 - Added reminder scheduling, goals, privacy, export, reset, FAQ and campaign links.

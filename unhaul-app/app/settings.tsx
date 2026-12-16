@@ -2,7 +2,17 @@ import { Field, Back } from "../finance/components";
 
 import { useState } from "react";
 import { Switch } from "react-native";
-import { Page, Title, NameField, Action, Copy, Row, lime, ink } from "../ui";
+import {
+  BrandHeader,
+  Page,
+  Title,
+  NameField,
+  Action,
+  Copy,
+  Row,
+  lime,
+  ink,
+} from "../ui";
 import { usePrefs } from "../preferences";
 export default function Settings() {
   const { prefs, save, busy } = usePrefs();
@@ -13,6 +23,7 @@ export default function Settings() {
   return (
     <Page full>
       <Back />
+      <BrandHeader label="PREFERENCES" />
       <Title>SETTINGS</Title>
       <NameField
         value={name}
