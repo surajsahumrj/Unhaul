@@ -197,7 +197,7 @@ The `releases/` folder is local and Git-ignored; the APK download below is hoste
 
 ## Download and install
 
-UNHAUL is intended for private Android installation; Google Play publication is not required. The existing EAS APKs predate the final authentication fixes, so they are not offered as verified downloads. A new APK will be attached to a **draft** GitHub release after it is built from the tagged source. The draft keeps the APK private until distribution is approved.
+UNHAUL is intended for private Android installation; Google Play publication is not required. The v1.0.0-rc.2 APK was built from the exact `v1.0.0-rc.2` source tag (EAS build `a0343fef-c425-4d38-9a51-b0c23299c8c2`, app version 1.0.0, versionCode 2). It is saved as `releases/UNHAUL-v1.0.0-rc.2.apk`; the APK and SHA-256 checksum are attached to a **draft** GitHub release. The draft keeps the APK private until distribution is approved; no public APK download is available. Current `main` reserves versionCode 3 for the next build.
 
 To install an approved tester build, download the APK from the release, allow installation from that source only if Android asks, install, then open UNHAUL without Metro. Expo Go is a separate environment and does not share the standalone app's data. Physical-device acceptance testing remains pending.
 
@@ -293,7 +293,9 @@ The latest recorded pre-release report (16 December 2026) lists:
 - **No physical Android acceptance results** are recorded. Native installation, notifications, photo picking, file export, sharing, accessibility, and device-specific behavior remain untested.
 - **Live Supabase checks are blocked/pending**: the migration, email verification/recovery, two-account RLS, private storage isolation, live sync, and restore have not been confirmed.
 
-The EAS preview APK build has since completed, but a successful build is not evidence of device acceptance or a live-backend test. See the [test report](./unhaul-app/docs/TEST_REPORT.md), [physical Android results](./unhaul-app/docs/PHONE_TEST_RESULTS.md), and [final pre-release handover](./unhaul-app/docs/pre-release-audit/11_FINAL_HANDOVER.md).
+The latest RC2 EAS build completed from its exact tag and the downloaded APK archive passed ZIP, Android manifest, and DEX checks. This is not evidence of device acceptance or a live-backend test. See the [test report](./unhaul-app/docs/TEST_REPORT.md), [physical Android results](./unhaul-app/docs/PHONE_TEST_RESULTS.md), and [final pre-release handover](./unhaul-app/docs/pre-release-audit/11_FINAL_HANDOVER.md).
+
+After the authentication fixes, TypeScript passed, the focused auth suite passed **10/10**, and a production Android export embedded the corrected EAS preview configuration. Targeted ESLint still reports one existing `react-hooks/immutability` error in the `AuthField` ref callback; that callback was not changed. The new tag-matched APK is not a substitute for the pending physical-device checks.
 
 **Build advisory:** Gradle `9.4.1` is within the affected version range for [GHSA-586q-8676-p43g](https://github.com/gradle/gradle/security/advisories/GHSA-586q-8676-p43g), but the advisory requires precompiled Kotlin DSL script plugins, which this Expo/React Native project does not use. No Gradle override was applied: Expo/RN compatibility with patched Gradle `9.9.4` has not been certified for this project. Reassess if the build tooling or plugin setup changes.
 

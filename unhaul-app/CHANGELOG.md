@@ -9,10 +9,10 @@
 - Dependencies: aligned Expo SDK 58 patch versions and added the Expo Crypto dependency used by PKCE.
 - Removed unused Guide.tsx and the old placeholder mark (recoverable from tag pre-audit-checkpoint-2026-12-16).
 - Verification: 50/50 pre-release automated tests passed; the authentication suite passed 10/10 after the auth fixes. TypeScript and Android production export passed. The internal EAS preview APK build completed with app version 1.0.0, Android versionCode 2, and package `app.unhaul.cyclebreaker`; physical Android acceptance remains pending.
+- Release artifact: EAS build `a0343fef-c425-4d38-9a51-b0c23299c8c2` was built from this tag's exact source commit `2459f97b5f42ae5e251998a51ce77b6c6ef18292`. APK SHA-256: `3CE2084E0C8323E79F57C3BA709898DC38E9F45B4CC2BE0D8546AC33A4B67E5E`.
 - Security and limitations: the Gradle advisory GHSA-586q-8676-p43g was reviewed; the affected precompiled Kotlin DSL plugin configuration is not used, and no Gradle override was made without certified Expo/RN compatibility. Supabase's default email delivery remains restricted; custom SMTP and recovery links are not verified. Six moderate npm advisories were recorded in the existing dependency audit; no forced downgrade was applied.
-## Unreleased • Final campaign identity
-- Applied approved local logo and symbol assets, deep navy theme, native launcher and splash branding.
-- Added a receipt image readiness check and branding regression coverage.
+## Unreleased • Next Android build
+- Reserved Android versionCode 3 on `main`; v1.0.0-rc.2 remains at versionCode 2.
 
 ## v1.0.0-rc.1 • 2026-12-16
 - Added private challenges, milestones, optional sharing, inventory alternatives and usage.
