@@ -2,7 +2,7 @@
   "expo": {
     "name": "UNHAUL",
     "slug": "unhaul-app",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "scheme": "unhaul",
     "userInterfaceStyle": "light",
     "plugins": [

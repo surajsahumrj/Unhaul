@@ -1,5 +1,5 @@
-# UNHAUL. • v0.1.0
-Offline-first React Native campaign companion. Phase 1 covers navigation and local personalisation. No accounts or financial permissions.
+# UNHAUL. • v0.2.0
+Offline-first React Native campaign companion. Phase 2 adds local income, budgets, expenses, charts and searchable history. No accounts or financial permissions.
 
 ## Run on Android
 Use a PowerShell terminal in VS Code. Each command block starts by selecting the project directory. The double quotes protect the space and apostrophe.
@@ -27,7 +27,7 @@ The first three commands print tool versions. No global Expo CLI required.
 - No connection → disable a VPN temporarily on a trusted network, avoid isolated guest Wi-Fi, and check the private firewall rule. Try another network.
 - Stale bundle → stop Metro, then run the command below to rebuild the cache.
 - Script execution blocked → use npm.cmd and npx.cmd as written.
-- Settings failed → check free phone storage and retry. Removing Expo Go data can erase local preferences.
+- Settings failed → check free phone storage and retry. Removing Expo Go data can erase all local transactions and preferences.
 
 ```powershell
 Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
@@ -35,3 +35,10 @@ npm.cmd start -- --clear
 ```
 
 See docs/TEST_REPORT.md for checks, docs/PHASE_HANDOVER.md for backup, and docs/DEVELOPMENT_LOG.md for setup.
+
+## Track your spending
+Spend opens the current month. Use arrows to change months and tap the month to return to today. Set a budget independently of income. Enter rupees without commas, for example 120.45. Use YYYY-MM-DD for dates. Entries in a different month default to its first day. The entered date determines which month receives the record.
+
+Tap a recent item or open Transaction history to view, edit or delete it. Filters combine within the selected month. Tap a selected chip again to clear it. Home always shows the current month. A new category becomes available when the expense is saved. It stays available if that expense is deleted.
+
+All financial records live in local SQLite. No data sync or device-data backup is included. Use test amounts until you have verified your device. Do not clear Expo Go storage to troubleshoot.

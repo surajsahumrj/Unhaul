@@ -1,3 +1,4 @@
+import { Finance } from "../finance/context";
 import { Stack } from "expo-router";
 import { useState, useEffect } from "react";
 import { View, Text, Alert } from "react-native";
@@ -19,7 +20,6 @@ export default function Layout() {
   const [error, fail] = useState(false);
   const [busy, setBusy] = useState(false);
   function load() {
-
     read()
       .then(set)
       .catch(() => fail(true));
@@ -50,7 +50,14 @@ export default function Layout() {
         <Mark size={140} />
         <Text
           style={{ color: paper, padding: 20 }}
-          onPress={error ? () => { fail(false); load(); } : undefined}
+          onPress={
+            error
+              ? () => {
+                  fail(false);
+                  load();
+                }
+              : undefined
+          }
         >
           {fontError
             ? "Fonts unavailable. Restart the app."
@@ -62,22 +69,25 @@ export default function Layout() {
     );
   return (
     <Context.Provider value={{ prefs, save, busy }}>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-          contentStyle: { backgroundColor: paper },
-        }}
-      >
-        <Stack.Protected guard={!prefs.complete}>
-          <Stack.Screen name="welcome" />
-        </Stack.Protected>
-        <Stack.Protected guard={prefs.complete}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="settings" />
-          <Stack.Screen name="about" />
-        </Stack.Protected>
-      </Stack>
+      <Finance>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: paper },
+          }}
+        >
+          <Stack.Protected guard={!prefs.complete}>
+            <Stack.Screen name="welcome" />
+          </Stack.Protected>
+          <Stack.Protected guard={prefs.complete}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="settings" />
+            <Stack.Screen name="about" />
+            <Stack.Screen name="entry" />
+            <Stack.Screen name="history" />
+          </Stack.Protected>
+        </Stack>
+      </Finance>
     </Context.Provider>
   );
 }
-

@@ -1,6 +1,8 @@
+import { Summary, Recent } from "../../finance/components";
+import { useFinance, useReport } from "../../finance/context";
 import { router } from "expo-router";
 import { View } from "react-native";
-import { useState, useEffect } from "react";
+
 import {
   Page,
   Title,
@@ -10,7 +12,6 @@ import {
   Row,
   Action,
   Mark,
-  Empty,
   ink,
   paper,
   lime,
@@ -26,12 +27,10 @@ const prompts = [
   "BUY LESS. MEAN IT.",
 ];
 export default function Home() {
+  const { today: day } = useFinance();
+  const data = useReport(day.slice(0, 7));
   const { prefs } = usePrefs();
-  const [today, set] = useState(new Date());
-  useEffect(() => {
-    const id = setInterval(() => set(new Date()), 60000);
-    return () => clearInterval(id);
-  }, []);
+  const today = new Date(day + "T12:00:00");
   return (
     <Page>
       <Row>
@@ -49,11 +48,7 @@ export default function Home() {
           <Label color={paper}>MONTHLY SPENDING</Label>
           <Mark />
         </Row>
-        <Copy display size={52} color={paper}>
-          ₹0
-        </Copy>
-        <View style={{ height: 6, backgroundColor: "#595752" }} />
-        <Copy color={paper}>No monthly budget set</Copy>
+        <Summary data={data} />
         <View
           style={{
             borderTopWidth: 1,
@@ -94,9 +89,14 @@ export default function Home() {
       />
       <Action
         plain
-        title="Explore expense tracking"
+        title="Add expense"
         icon="credit-card"
-        onPress={() => router.navigate("/spend")}
+        onPress={() =>
+          router.push({
+            pathname: "/entry",
+            params: { kind: "expense", month: day.slice(0, 7) },
+          })
+        }
       />
       {prefs.reminder && (
         <>
@@ -106,10 +106,7 @@ export default function Home() {
           </Copy>
         </>
       )}
-      <Empty
-        title="Recent activity"
-        detail="No activity yet. Your purchases and pauses will appear here."
-      />
+      <Recent rows={data.rows} />
     </Page>
   );
 }

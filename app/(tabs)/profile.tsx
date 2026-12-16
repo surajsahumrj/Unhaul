@@ -26,7 +26,7 @@ export default function Profile() {
         plain
         onPress={() => router.push("/about")}
       />
-      <Label>UNHAUL / v0.1.0</Label>
+      <Label>UNHAUL / v0.2.0</Label>
     </Page>
   );
 }

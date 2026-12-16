@@ -1,6 +1,6 @@
 {
   "name": "unhaul-app",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "",
   "main": "expo-router/entry",
   "directories": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "expo start --go",
-    "test": "node --experimental-strip-types --test storage.test.mjs",
+    "test": "node --experimental-strip-types --test storage.test.mjs finance.test.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
@@ -29,8 +29,10 @@
     "expo-linking": "~58.0.17",
     "expo-router": "~58.1.0",
     "expo-splash-screen": "~58.0.15",
+    "expo-sqlite": "~58.0.19",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
+    "react-dom": "19.3.0",
     "react-native": "0.88.2",
     "react-native-safe-area-context": "~5.11.1",
     "react-native-screens": "~4.31.0",

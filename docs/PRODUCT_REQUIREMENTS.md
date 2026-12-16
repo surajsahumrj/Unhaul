@@ -11,3 +11,6 @@ Splash → Welcome → three pages on impulse, waiting and reuse → optional na
 - Profile → Settings or About and SDG 12. Later add goals, challenge history, reminders, privacy, export, deletion and help.
 
 Phase 1 includes entry, dashboard layout, tab landing screens, name, settings and About. Then deliver finance in Phase 2, pause in 3, impact and insights in 4, integration, challenges and Android release in 5. No fabricated records, unsupported environmental claims or scientific guarantee for 21 days.
+
+## Phase 2 • delivered
+Track income by source and date, set one positive budget per month and classify purchases explicitly. Include all nine motivations and custom categories. Monthly reports use recorded dates, count motivations once per completed expense and keep income separate from budget. History supports inclusive ranges, transaction kind, category, classification and free text. Later phases own pause decisions, receipts, post-purchase reviews and cross-feature analytics.

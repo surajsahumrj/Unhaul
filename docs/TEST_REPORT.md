@@ -1,5 +1,24 @@
-# Verification • v0.1.0
-Run in PowerShell. The commands check TypeScript, lint rules, preference logic, package versions, project health and Android production bundling in that order.
+# Verification • v0.2.0
+
+## Automated results • 16 December 2026
+TypeScript, ESLint, SDK package check, Expo Doctor (20/20) and Android production export passed. npm test passed 13/13 including five original preference cases. Eight finance tests run the app ledger through Node SQLite with an adapter. They cover empty and repeated migrations, unsupported schema, integer parsing, Indian formatting, expense and income changes, budget changes, three classifications, custom categories, motivation counts, rollback, date boundaries, inclusive combined filters, dashboard calculations and reopening an actual temporary SQLite file. Node 22 may print experimental SQLite and module detection warnings.
+
+npm audit still reports six moderate findings via css-what and minimatch. No forced downgrade. Android UI, native SQLite bridge, rendering after changes and app relaunch have not been exercised on a physical device.
+
+## Phone acceptance • pending
+Use README startup and the commands below. Choose an empty test month. These records are real local writes. Use a test installation if you want to keep your regular database empty. Deleting entries leaves the monthly budget and custom categories intact.
+
+1. Confirm onboarding or existing preferences and five tabs. Spend should show no budget and no transactions for an untouched month.
+2. Add Internship income 25000. Edit it from recent activity to 26000. Set a budget of 2000.
+3. Enter Lunch 120.45, Food, UPI, Essential, Actual need, notes Campus cafe. Add Shirt 800, Clothing, Cash, Intentional want, Other reasons. Add Cable 150, Electronics, UPI, Impulse purchase, Discounts and sales.
+4. Expect ₹26,000 income, ₹1,070.45 spending, ₹929.55 left and 53.5% used. Check the three bars and motivation counts. If this is the current month verify Home too. Change budget to 1000 and expect ₹70.45 above budget.
+5. In History search CAFE and filter Food, Essential and the exact lunch date in both date fields. Expect Lunch alone. Clear filters. Edit Cable to 50 and expect ₹29.55 left. Test a custom category. Reject amounts 0, -1, 12.345 and 2026-02-29 as a date.
+6. Close Expo Go fully, reopen the same project, select the test month and verify entries, preferences, charts and budget. Test Back and keyboard with large text.
+7. Move Lunch from December 31 to January 1 using test years. Check that only the destination month includes it. Test cancel and confirm deletion for both income and expense. Check totals after each operation.
+
+## Commands and historical Phase 1 record
+### v0.1.0
+Run in PowerShell. The commands check TypeScript, lint rules, preference and finance logic, package versions, project health and Android production bundling in that order.
 ```powershell
 Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
 npm.cmd run typecheck

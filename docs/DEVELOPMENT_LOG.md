@@ -44,3 +44,14 @@ Direct packages from npm ls --depth=0
     ├── react@19.3.0
     └── typescript@6.0.3
     
+
+## Phase 2 • 16 December 2026
+Read Phase 1 baseline and master specification. Verified installed Expo 58.1.3 and SDK SQLite mapping. In PowerShell from the application directory the dependency setup was:
+```powershell
+Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
+npx.cmd expo install expo-sqlite
+npm.cmd install --save-exact react-dom@19.3.0
+```
+The first command selected expo-sqlite 58.0.19. npm reported a peer mismatch with React DOM 19.3.1. The second command aligned React DOM with React and completed installation. Existing checkouts use npm ci only when restoring packages.
+
+Updated Home, Spend, Profile version, root stack, manifest, package files, ignore rules and documentation. Added entry and history routes, finance modules and finance.test.mjs. See ARCHITECTURE.md for the schema. Remaining packages as in Phase 1.

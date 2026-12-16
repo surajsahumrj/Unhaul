@@ -80,11 +80,7 @@ export default function Welcome() {
               transform: [{ rotate: "-12deg" }],
             }}
           >
-            {dark ? (
-              <Mark size={i ? 130 : 210} />
-            ) : (
-              <Artwork reuse={i === 3} />
-            )}
+            {dark ? <Mark size={i ? 130 : 210} /> : <Artwork reuse={i === 3} />}
           </View>
         )}
         <Title dark={dark}>{slides[i][0]}</Title>
@@ -131,4 +127,3 @@ export default function Welcome() {
     </Page>
   );
 }
-

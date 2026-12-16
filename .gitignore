@@ -6,3 +6,8 @@ dist/
 android/
 ios/
 expo-env.d.ts
+
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
