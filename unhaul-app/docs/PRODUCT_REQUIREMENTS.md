@@ -2,7 +2,7 @@
 For ages 18–30, centred on 18–25. TRACK, PAUSE, RETHINK. The master brief governs delivery. Campaign Concept.md supplies voice and examples only.
 
 ## First visit
-Splash → Welcome → three pages on impulse, waiting and reuse → optional name → Home. Skip goes directly to name. Returning users go to Home. No account.
+Splash → Welcome → three pages on impulse, waiting and reuse → optional name → Home. Skip goes directly to name. Returning users go to Home. Guest mode remains the default; optional account registration and sign-in do not upload Guest data.
 ## Permanent tabs and child screens
 - Home • monthly totals, budget, avoided estimate, paused count, active challenge, shortcuts, daily prompt, activity.
 - Spend • overview → income, monthly budget, expense editor, searchable history/detail, categories, breakdown, trigger analytics, monthly report, 7/30 day review and history.

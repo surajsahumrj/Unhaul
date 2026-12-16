@@ -6,10 +6,28 @@
 - All 25 route and layout TSX files import shared UI. Static checks found no old brand hex, legacy image paths or hardcoded screen hex colours. Navy contrast ratios were 12.78 on beige, 15.10 on white and 11.45 on lime. Geometry calculations at widths 280, 320, 360, 412, 600 and 768 preserved containment. These are mathematical checks only.
 - Receipt tests covered PNG byte transfer using the wordmark fixture and existing calculation, privacy and sharing logic. Device checks remain open for actual screen layout and scaling, offline view capture, sharing, native launcher shapes, notification rendering and cold splash. See [brand guidelines](BRAND_IDENTITY.md).
 
-# Release candidate verification • v1.0.0-rc.1
+# Current release candidate verification • v1.0.0-rc.1
 16 December 2026 • Windows • Node 22.23.4 • Expo SDK 58
 
-Run in PowerShell from unhaul-app after dependency installation. These check types, lint, Node tests, Expo compatibility, project health and Android JavaScript bundling respectively.
+## Current results
+- `npm.cmd run typecheck`, `npm.cmd run lint`, Expo dependency alignment, `npm.cmd ls --depth=0`, and `node --check supabase\security-check.mjs` passed.
+- All 47 automated tests passed. This includes local account/database separation, SQLite v5 migration and queue behavior, plus mocked cloud conflict/photo restore regressions. Mock tests do not verify the live Supabase project or its RLS.
+- Expo Doctor passed 20/20. Android JavaScript export passed and generated a 4 MB Hermes bundle. This is not a native APK build or device test.
+- `npm audit` reports six moderate advisories, zero high and zero critical. Available npm fixes downgrade Expo to 52.0.49 or React Native SVG to 10.0.0; neither was applied.
+- The `.env.local` file is not tracked. Existing versioned ZIP and bundle backups remain present.
+
+## Blocked / untested release checks
+- The SQL migration has not been applied in the Supabase dashboard. The two-account direct API security script is prepared but has not been run; RLS and private Storage isolation are therefore **unverified**.
+- Auth email delivery, recovery links, live sync, account restore on a second device and app-side conflict handling have not been tested against Supabase.
+- No Expo dashboard access was used to verify preview environment values or free build quota. No EAS build, APK, AAB or store publication was started.
+- No phone or emulator result is recorded. Physical startup, offline mode, native notifications, persistence, sharing, image export and accessibility remain untested.
+
+Follow [Supabase setup](SUPABASE_SETUP.md) before considering cloud security ready, and [Android acceptance](ANDROID_TEST_PLAN.md) before finalising v1.0.0.
+
+## Historical verification
+Earlier release-phase reports below describe their own versions and should not be read as current Supabase or Android verification.
+
+For reproducibility, run in PowerShell from `unhaul-app` after dependency installation:
 
 ```powershell
 npm.cmd run typecheck
@@ -20,15 +38,14 @@ npx.cmd --yes expo-doctor@latest
 npx.cmd expo export --platform android --output-dir dist/rc1
 ```
 
-## Observed results
+## Phase 5 baseline before Supabase integration
 - TypeScript and ESLint passed. All 38 Node tests passed including the previous 29. They cover preferences, paise calculations, budget boundaries, filtering, pause milestones, extensions, decisions, linked expenses, receipt totals, duplicate protection, calculator validation, reviews and database operations. SQLite ran via the Node adapter. Native integrations were isolated.
 - Nine release cases cover v3 upgrades and repeat migration preserving records, personal progress and duplicate check-ins, elapsed pause history, inventory validation and relationships, alert grouping and cancellation, Unicode export and reset, packaging contracts and synthetic load. The load fixture used 1,000 expenses totalling 1,001,000 paise and 15 pauses with 58 distinct scheduled events. No demo data was seeded.
 - Expo dependency check passed, Doctor passed 20/20 and npm ls --depth=0 succeeded. npm audit reported six moderate advisories. Node emitted experimental SQLite and module warnings. Metro emitted colour configuration warnings.
 - Android export produced a roughly 3.2 MB Hermes bundle. Spot checks found campaign, decision, spending, challenge, export and reminder text. DEV CLOCK and Preview resets were absent. Metro on port 8088 returned an Android bundle with HTTP 200 and the expected 1.0.0 manifest. Server stopped.
 - Isolated Android prebuild with --no-install succeeded after installing expo-system-ui. Inspected package, version, scheme, backup setting, splash and icon resources. EAS CLI 28.4.1 profile parsing resolved internal APK and store App Bundle. whoami reported signed out. No token, Android SDK, adb or Gradle detected.
 
-## Pending
-No signed APK or AAB, native launch, upgrade, OS permission, notification delivery, photo picker, file export, share sheet, device performance or accessibility result. Follow [Android acceptance](ANDROID_TEST_PLAN.md). Earlier reports below describe their own versions.
+This earlier baseline did not include account isolation or the current sync tests.
 # Verification • v0.4.0
 16 December 2026. All 29 Node tests passed. The 20 earlier preference, finance and pause cases passed with schema expectations updated. Strict TypeScript, ESLint, Expo dependency check and Expo Doctor (20/20) passed. Android export produced a 3 MB Hermes bundle. Production text checks found the receipt heading, activity screen, monthly spending and UNHAUL IT, with no DEV CLOCK marker. The local Expo Go manifest reported 0.4.0 and Metro served its Android development bundle with HTTP 200. The test server was stopped.
 

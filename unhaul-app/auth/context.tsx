@@ -90,6 +90,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
     const { data } = client.auth.onAuthStateChange((_event, session) => {
       if (!active) return;
       setUser(session?.user ?? null);
+      setSessionError(null);
       if (session) setGuestOverride(false);
       setReadyAttempt(attempt);
     });

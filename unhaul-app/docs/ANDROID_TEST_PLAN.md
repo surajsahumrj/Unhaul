@@ -30,9 +30,19 @@ All device cases below are pending. Record the model, Android version, APK build
 - [ ] Test denied permission, disabled channel, reboot, battery saver, time zone change and Disable & cancel all. Open the app after travel or after changing permissions. Device delivery may be delayed. Check the next scheduled time passes without an alert after disabling.
 
 ## E. Data, update and campaign links
-- [ ] Profile → Privacy & data. Cancel export, then save to a private writable folder. Inspect JSON locally for schema 4, preferences, Unicode, linked IDs, photos and notes. Verify failure behaviour with a read-only location. Store no real secrets in test files.
+- [ ] Profile → Privacy & data. Cancel export, then save to a private writable folder. Inspect JSON locally for schema 5, preferences, Unicode, linked IDs, photos and notes. Verify failure behaviour with a read-only location. Store no real secrets in test files.
 - [ ] Install a higher versionCode APK with the same ID and signing key over a seeded installation. Keep data. Verify preferences, financial records, pause start, relationships, receipt history, usage and permissions. Check no duplicate reminders. A Phase 4 Expo Go project cannot be installed over as an APK.
 - [ ] Open the custom links in [campaign plan](CAMPAIGN.md) using a test device with the APK installed. Confirm protected screens require onboarding. Check warm and cold launch. No public QR until a real HTTPS destination exists.
 - [ ] Last, on a disposable installation only, cancel reset and check all records. Confirm reset and restart. Expect onboarding, empty user tables, default categories, no scheduled reminders and no displayed private history. Outside copies should remain. Delete test exports separately.
 
 Release gate: record results and fix blocking issues, especially migration, duplicate spending, privacy leaks, data loss and startup failures. Retest the same signed artifact before promoting a final version.
+
+## F. Authenticated cloud and account isolation
+- [ ] Complete the steps in [Supabase setup](SUPABASE_SETUP.md). Do not use real financial or photo data for these checks.
+- [ ] On a fresh test installation, continue as Guest and add a unique fake expense. Register/sign in as test account A. Confirm the account opens with a separate empty account database and the Guest expense remains only in Guest.
+- [ ] Add a unique fake income and a Pause Cart item with a disposable image as A. Wait for **Synced**, use **Sync now**, and verify the status stays synced. Turn on airplane mode, change a record, reconnect, wait for the network listener to sync, then verify the edit on a second installation.
+- [ ] On the second installation, sign in as account B. Confirm A's income, pause item, image, history and preferences never appear. Add B-only data and verify it appears only after returning to B. Switch back to A and confirm A's data is unchanged.
+- [ ] Delete a record on A, sync, then check it is removed on A's second installation. Repeat an edit while both devices are offline; reconnect and record the selected last-writer-wins result. Confirm the app surfaces sync failures while retaining local rows.
+- [ ] Sign out of A and return to Guest. Verify neither A nor B account records are shown. Sign back in as each account and check persistent data.
+- [ ] Run the direct two-account RLS API test in [Supabase setup](SUPABASE_SETUP.md). Record the actual script output; automated mock tests are not a substitute.
+- [ ] If custom email delivery is configured, request one password reset, receive it, open it in the installed app and set a new password. Otherwise record recovery as **blocked**, not passed.

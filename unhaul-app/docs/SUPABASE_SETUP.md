@@ -25,7 +25,7 @@ The migration creates profiles, account preferences, all app data tables, per-us
 
 The direct API test script [`security-check.mjs`](../supabase/security-check.mjs) uses only the project's public URL and publishable key plus two confirmed test accounts. It creates temporary synthetic rows, checks read/insert/update/delete isolation across all 16 sync tables, checks profiles/preferences and private photo access, and removes its test rows. It never uses a service-role key. It sends authenticated requests only to the project selected in `.env.local`.
 
-Run from PowerShell in `unhaul-app` after applying the SQL and confirming both accounts. Password input is masked and kept only in the current PowerShell process:
+Run from PowerShell in `unhaul-app` after applying the SQL and confirming both accounts. Use disposable test users, close UNHAUL on all devices for those users while the test runs, and do not use their accounts concurrently. The script restores each user's existing cloud preferences and removes its temporary records/files even if an access check fails. Password input is masked and kept only in the current PowerShell process:
 
 ```powershell
 Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
