@@ -1,0 +1,13 @@
+# UNHAUL • Screen inventory and journeys
+For ages 18–30, centred on 18–25. TRACK, PAUSE, RETHINK. The master brief governs delivery. Campaign Concept.md supplies voice and examples only.
+
+## First visit
+Splash → Welcome → three pages on impulse, waiting and reuse → optional name → Home. Skip goes directly to name. Returning users go to Home. No account.
+## Permanent tabs and child screens
+- Home • monthly totals, budget, avoided estimate, paused count, active challenge, shortcuts, daily prompt, activity.
+- Spend • overview → income, monthly budget, expense editor, searchable history/detail, categories, breakdown, trigger analytics, monthly report, 7/30 day review and history.
+- Pause • cart → add want → product detail → five questions → individual 21-day tracker and seven milestones → revisit answers → decision and history. Allow early exits, exempt urgent needs and link intentional expenses once.
+- Impact • estimated avoided → receipt list, preview and image sharing. Already Own inventory/detail, sustainable action editor/history, cost calculator, monthly impact, personal challenge catalogue/detail and milestones.
+- Profile → Settings or About and SDG 12. Later add goals, challenge history, reminders, privacy, export, deletion and help.
+
+Phase 1 includes entry, dashboard layout, tab landing screens, name, settings and About. Then deliver finance in Phase 2, pause in 3, impact and insights in 4, integration, challenges and Android release in 5. No fabricated records, unsupported environmental claims or scientific guarantee for 21 days.

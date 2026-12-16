@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "UNHAUL",
+    "slug": "unhaul-app",
+    "version": "0.1.0",
+    "scheme": "unhaul",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#111111",
+          "image": "./assets/pause.png",
+          "imageWidth": 140
+        }
+      ],
+      "expo-status-bar"
+    ]
+  }
+}

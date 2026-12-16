@@ -1,0 +1,46 @@
+# Development log • 16 December 2026
+Inspected the campaign and master brief. Only Campaign Concept.md existed. Created the app under the existing workspace. Node 22.23.4, npm 10.9.9 and Git 2.56.0 detected. No previous SDK. Checked Expo project and Router guidance and stable npm tags. Selected SDK 58.
+
+## Setup record
+For reference only. Existing clones should use README.md. From the workspace parent in PowerShell, creating and entering the app folder isolates it from campaign materials.
+```powershell
+Set-Location "D:\Projects\Shalu's Project\Unhaul"
+New-Item -ItemType Directory unhaul-app
+Set-Location unhaul-app
+git init
+npm.cmd init -y
+npm.cmd install expo@58 @expo-google-fonts/anton @expo-google-fonts/montserrat --no-audit
+npx.cmd expo install react react-native expo-router expo-font expo-splash-screen expo-status-bar expo-constants expo-linking react-native-safe-area-context react-native-screens react-native-svg @react-native-async-storage/async-storage @expo/vector-icons typescript @types/react eslint eslint-config-expo
+```
+Git initialises local history. npm init creates a manifest. npm install adds the SDK and licensed fonts. Expo install selects compatible native packages. See the lockfile for repeatable installs.
+
+## File map
+- app.json, assets/pause.png and app/_layout.tsx configure launch artwork, fonts and protected entry.
+- app/welcome.tsx and Artwork.tsx present onboarding.
+- app/(tabs) defines the five destinations, including Home and the three Guide.tsx pages. Profile pushes app/settings.tsx and app/about.tsx.
+- ui.tsx provides shared controls, typography and layout.
+- storage.ts validates stored data, preferences.ts binds AsyncStorage to React context, storage.test.mjs tests persistence logic.
+- package.json, package-lock.json, tsconfig.json, eslint.config.js and .gitignore define tooling. README, CHANGELOG and docs capture handover.
+Direct packages from npm ls --depth=0
+    unhaul-app@0.1.0 D:\Projects\Shalu's Project\Unhaul\unhaul-app
+    ├── @expo-google-fonts/anton@0.4.2
+    ├── @expo-google-fonts/montserrat@0.4.2
+    ├── @expo/vector-icons@15.1.1
+    ├── @react-native-async-storage/async-storage@2.2.0
+    ├── @types/react@19.3.4
+    ├── eslint-config-expo@58.0.4
+    ├── eslint@9.39.5
+    ├── expo-constants@58.0.16
+    ├── expo-font@58.0.12
+    ├── expo-linking@58.0.17
+    ├── expo-router@58.1.0
+    ├── expo-splash-screen@58.0.15
+    ├── expo-status-bar@58.0.6
+    ├── expo@58.1.3
+    ├── react-native-safe-area-context@5.11.1
+    ├── react-native-screens@4.31.0
+    ├── react-native-svg@15.16.0
+    ├── react-native@0.88.2
+    ├── react@19.3.0
+    └── typescript@6.0.3
+    
