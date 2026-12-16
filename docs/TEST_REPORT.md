@@ -1,3 +1,33 @@
+# Verification • v0.4.0
+16 December 2026. All 29 Node tests passed. The 20 earlier preference, finance and pause cases passed with schema expectations updated. Strict TypeScript, ESLint, Expo dependency check and Expo Doctor (20/20) passed. Android export produced a 3 MB Hermes bundle. Production text checks found the receipt heading, activity screen, monthly spending and UNHAUL IT, with no DEV CLOCK marker. The local Expo Go manifest reported 0.4.0 and Metro served its Android development bundle with HTTP 200. The test server was stopped.
+
+## Nine Phase 4 automated cases
+1. Upgrade a populated v2 SQLite file, preserve spending and decisions, reopen v3 with saved receipts, inventory and activity photo payload. Foreign key check clean.
+2. Two eligible products total ₹2,599.50. Exclude one to get ₹100. Verify masked snapshot, empty validation and unchanged avoidance after regeneration.
+3. Mock capture and share adapters verify explicit destination, unavailable sharing, cancelled folder selection and failed capture. No external message sent.
+4. January want linked to February payment produces one motivation and one payment across periods. Standalone expense, tied leading triggers and paired ratings verified.
+5. Extension, early exit, exemption, missing rating and exact 21-day completion boundary verified.
+6. ₹3,000 at 50% for five uses gives ₹1,500 and ₹300 per use. Paise rounding, 100%, negative, malformed, fractional usage and zero usage tested.
+7. All six actions, next-month isolation, invalid dates, monthly expenses, skipped purchases and counts-only text privacy tested.
+8. Leap date, year boundary, both review windows, incomplete and duplicate submissions, feedback, history and expense deletion cascade tested.
+9. PNG export helper copied the bundled logo through base64 to a temporary file. Bytes matched exactly and a non-PNG input was rejected.
+
+## Outstanding verification
+No physical phone or Android emulator was available. The file test used a fixture image. Native receipt rendering, actual capture, folder access, chooser behaviour, image picking, SQLite bridge, keyboard and UI after relaunch remain unverified. Follow [Phase 4 Android acceptance](PHASE4_PHONE.md). npm audit still reports six moderate findings via css-what and minimatch. Forced fixes would downgrade Expo and React Native SVG. Node experimental SQLite/module warnings do not fail tests.
+
+## Reproduce
+Run these in PowerShell from the application folder. They check types, lint, four test suites, dependency alignment, project health, advisory status and Android export in sequence.
+```powershell
+Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npx.cmd expo install --check
+npx.cmd --yes expo-doctor@latest
+npm.cmd audit
+npx.cmd expo export --platform android
+```
+
 # Verification • v0.3.0
 16 December 2026. TypeScript, ESLint, Expo package compatibility, Expo Doctor (20/20) and Android production export passed. All 20 Node tests passed. The exported Hermes bundle contained FIVE-QUESTION PAUSE and UNHAUL IT and omitted DEV CLOCK and Preview resets. npm audit retained six moderate findings in the previous dependency chains. No forced downgrades.
 

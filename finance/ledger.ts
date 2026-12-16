@@ -1,3 +1,4 @@
+import { impactSchema } from "../impact/schema.ts";
 import { schema } from "../pause/schema.ts";
 export const classes = ["Essential", "Intentional want", "Impulse purchase"];
 export const methods = [
@@ -87,7 +88,7 @@ export function migrate(db: DB) {
   const v = db.getFirstSync<{ user_version: number }>(
     "PRAGMA user_version",
   )!.user_version;
-  if (v > 2) throw Error("Newer schema");
+  if (v > 3) throw Error("Newer schema");
   if (v === 0)
     db.withTransactionSync(() => {
       db.execSync(`
@@ -113,6 +114,7 @@ PRAGMA user_version=1;`);
         db.runSync("INSERT INTO motivations(name) VALUES(?)", m);
     });
   if (v < 2) db.withTransactionSync(() => db.execSync(schema));
+  if (v < 3) db.withTransactionSync(() => db.execSync(impactSchema));
 }
 export type Draft = {
   kind: "income" | "expense";

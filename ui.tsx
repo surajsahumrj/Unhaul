@@ -85,6 +85,7 @@ export function Page({
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       >
         <ScrollView
+          removeClippedSubviews={false}
           keyboardShouldPersistTaps="handled"
           contentContainerStyle={{
             flexGrow: 1,

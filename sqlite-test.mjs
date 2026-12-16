@@ -22,7 +22,11 @@ export function connect(path = ":memory:", legacy = false) {
   if (legacy) {
     const run = db.execSync;
     db.execSync = (s) => {
-      if (!s.includes("CREATE TABLE wants(")) run(s);
+      if (
+        !(legacy === true && s.includes("CREATE TABLE wants(")) &&
+        !s.includes("CREATE TABLE receipts(")
+      )
+        run(s);
     };
     migrate(db);
     db.execSync = run;

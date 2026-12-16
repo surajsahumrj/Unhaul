@@ -49,7 +49,7 @@ test("migration repeats safely and empty reports have no invented budget", () =>
     [r.rows.length, r.remaining, r.spent, r.income],
     [0, null, 0, 0],
   );
-  db.execSync("PRAGMA user_version=3");
+  db.execSync("PRAGMA user_version=4");
   assert.throws(() => migrate(db));
   db.close();
 });

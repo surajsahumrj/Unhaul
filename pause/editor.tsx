@@ -7,6 +7,30 @@ import { useFinance } from "../finance/context";
 import { options, decimal } from "../finance/ledger";
 import { photo, product, Form, Want, urgency } from "./model";
 import { Five, Rating, useWrite } from "./shared";
+export async function pickPhoto(attach: (s: string) => void) {
+  try {
+    const r = await Picker.launchImageLibraryAsync({
+      mediaTypes: ["images"],
+      base64: true,
+      quality: 0.45,
+      allowsEditing: true,
+      aspect: [1, 1],
+    });
+    if (r.canceled) return;
+    const data = r.assets[0]?.base64;
+    if (!data || data.length > 1200000)
+      return Alert.alert(
+        "Choose a smaller image",
+        "Try cropping the photo or choosing a smaller screenshot.",
+      );
+    attach(data);
+  } catch {
+    Alert.alert(
+      "Photo unavailable",
+      "Check photo access or continue without a picture.",
+    );
+  }
+}
 export function Picture({ data }: { data: string }) {
   return data ? (
     <Image
@@ -47,30 +71,6 @@ export function Editor({
   const [initial, answer] = useState<string[] | null>(null);
   const change = (k: keyof Form) => (v: string) =>
     set((old) => ({ ...old, [k]: v }));
-  async function pick() {
-    try {
-      const r = await Picker.launchImageLibraryAsync({
-        mediaTypes: ["images"],
-        base64: true,
-        quality: 0.45,
-        allowsEditing: true,
-        aspect: [1, 1],
-      });
-      if (r.canceled) return;
-      const data = r.assets[0]?.base64;
-      if (!data || data.length > 1200000)
-        return Alert.alert(
-          "Choose a smaller image",
-          "Try cropping the photo or choosing a smaller screenshot.",
-        );
-      attach(data);
-    } catch {
-      Alert.alert(
-        "Photo unavailable",
-        "Check photo access or continue without a picture.",
-      );
-    }
-  }
   function submit() {
     if (lock.current) return;
     lock.current = true;
@@ -94,7 +94,7 @@ export function Editor({
         plain
         icon="image"
         title={image ? "Replace photo" : "Choose photo · optional"}
-        onPress={pick}
+        onPress={() => pickPhoto(attach)}
       />
       {!!image && (
         <Action

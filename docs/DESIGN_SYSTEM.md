@@ -6,3 +6,6 @@ Use lime progress on ink with text for actual utilisation and the amount remaini
 
 ## PAUSE
 Ink panels carry the 7-column × 3-row elapsed-day grid. Lime fill marks elapsed days, a lime outline marks today and ticks indicate saved milestone notes. Day, percentage and remaining time appear as text. Potential and avoided values use separate labels. Every decision asks for confirmation. No responsibility score.
+
+## RETHINK
+Use a black masthead with the lime Cycle Breaker mark and Anton wordmark. The warm-paper receipt uses perforation lines, an item list, a lime estimate strip, barcode motif and campaign sign-off. Keep privacy controls outside the captured view. Trigger comparisons use lime for recorded motivations and paper for purchases with numeric labels. Review feedback suggests a next step without awarding scores.

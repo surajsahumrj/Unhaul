@@ -1,17 +1,48 @@
-import { cart } from "../../pause/model";
+import { router } from "expo-router";
+import { Page, Label, Title, Action } from "../../ui";
 import { useFinance } from "../../finance/context";
-import { inr } from "../../finance/ledger";
-import { Guide } from "../../Guide";
-export default function Screen() {
+import { metrics } from "../../impact/analytics";
+import { Figures, Triggers } from "../../impact/charts";
+export default function Impact() {
+  const { db } = useFinance();
+  const m = metrics(db);
   return (
-    <Guide
-      label="IMPACT"
-      title="RETHINK IT."
-      intro="Estimated spending avoided is the value of purchases you decide against. It does not put money into your account."
-      empty={inr(cart(useFinance().db).avoided) + " estimated spending avoided"}
-      phase={4}
-      features="receipts, reuse logs and cost per use."
-      question="CAN YOU REPAIR IT OR WEAR IT AGAIN?"
-    />
+    <Page>
+      <Label>UNHAUL. / IMPACT</Label>
+      <Title>RETHINK IT.</Title>
+      <Label>YOUR IMPACT / ALL TIME</Label>
+      <Figures m={m}>
+        <Action
+          title="UNHAUL receipts"
+          icon="file-text"
+          onPress={() => router.push("/receipts")}
+        />
+        <Action
+          title="Monthly reports & triggers"
+          plain
+          icon="bar-chart-2"
+          onPress={() => router.push("/insights")}
+        />
+        <Action
+          title="Real Cost Calculator"
+          plain
+          icon="percent"
+          onPress={() => router.push("/calculator")}
+        />
+        <Action
+          title="Use What You Own"
+          plain
+          icon="refresh-cw"
+          onPress={() => router.push("/reuse")}
+        />
+        <Action
+          title="Purchase reflections"
+          plain
+          icon="message-circle"
+          onPress={() => router.push("/reviews")}
+        />
+      </Figures>
+      <Triggers m={m} />
+    </Page>
   );
 }

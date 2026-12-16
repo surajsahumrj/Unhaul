@@ -65,3 +65,14 @@ npx.cmd expo install expo-image-picker
 Camera and microphone plugin permissions disabled. The app requests a library image only on user action. No new service or account. TypeScript uses explicit .ts imports for shared Node tests. The existing SQLite package remains 58.0.19.
 - app/want.tsx and pause/editor.tsx handle details and optional image selection. pause/shared.tsx supplies progress, checklist, recent decisions and ratings. pause/reflection.tsx, decision.tsx and purchase.tsx handle the journey.
 - Updated app tabs, stack, version, schema, migration, manifest, package files and test adapter. pause.test.mjs adds simulated clock and database cases. See ARCHITECTURE.md for data rules and PHONE_CHECKLIST.md for device acceptance.
+
+## Phase 4 • 16 December 2026
+Reviewed the campaign specification, Phase 1–3 handovers and migration path. The following one-time dependency setup selected SDK 58 packages. Existing installs need no extra command.
+```powershell
+Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
+npx.cmd expo install react-native-view-shot expo-sharing expo-file-system
+```
+Installed react-native-view-shot 6.1.1 for receipt capture, expo-sharing 58.0.24 for file sharing and expo-file-system 58.0.18 for Android folder export. Remaining dependencies stay on the previous versions. Node 22.23.4 and npm 10.9.9 used.
+- app/(tabs)/impact.tsx and five new app routes (receipts, calculator, reuse, reviews, insights) use impact/analytics.ts, charts.tsx, records.ts, receipt.ts and ticket.tsx. app/_layout.tsx protects routes behind onboarding. Profile and manifests carry the version.
+- Shared the existing photo picker in pause/editor.tsx. Updated expense deletion wording and kept scroll content mounted for receipt capture in ui.tsx.
+- Added impact/schema.ts, migration in finance/ledger.ts, upgraded test fixtures in sqlite-test.mjs and previous tests, added impact.test.mjs. Updated package lock, Expo sharing config and phase documents.

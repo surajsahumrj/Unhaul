@@ -2,7 +2,7 @@
   "expo": {
     "name": "UNHAUL",
     "slug": "unhaul-app",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "scheme": "unhaul",
     "userInterfaceStyle": "light",
     "plugins": [
@@ -24,7 +24,8 @@
           "microphonePermission": false,
           "photosPermission": "Choose a product photo for your private Pause Cart."
         }
-      ]
+      ],
+      "expo-sharing"
     ]
   }
 }

@@ -1,4 +1,9 @@
 # Changes
+## v0.4.0 • 2026-12-16
+- Added privacy controls, receipt snapshots, PNG export and voluntary native sharing.
+- Added all-time and monthly reports, linked trigger analysis and a standalone cost-per-use calculator.
+- Added six activity types, inventory and optional post-purchase reviews. Migrated SQLite to v3.
+- Added nine automated cases and Phase 4 device instructions.
 ## v0.3.0 • 2026-12-16
 - Added SQLite v2, cart, product photos, independent timers, seven milestone notes, initial and final checklists and a development clock.
 - Added four choices, urgency exemptions, decision history, linked purchases and live Home and Impact estimates.

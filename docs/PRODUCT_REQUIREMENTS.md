@@ -17,3 +17,6 @@ Track income by source and date, set one positive budget per month and classify 
 
 ## Phase 3 • delivered
 Pause Cart → optional pre-start checklist → individual timed challenge → milestone notes and final checklist → decision → Archive or a fresh round. Initial and final reflections are optional. Early non-purchase, explicit override, urgent and essential exemptions are supported. Price is potential until a qualifying decision. A buy decision requires separate payment confirmation to affect Spend. Impact shows the same estimate while receipts and reuse tools stay in Phase 4.
+
+## Phase 4 • delivered
+Impact → all-time dashboard, receipt selection/history, monthly report with privacy-conscious text export, three-month trigger comparison, calculator, six activity logs, Already Own and voluntary 7/30-day reviews. Receipts support local PNG export on Android and optional native sharing. No invented savings or environmental conversion factors. Phase 5 remains separate.

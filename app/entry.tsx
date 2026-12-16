@@ -138,7 +138,7 @@ export default function Editor() {
               row.name +
                 " · " +
                 inr(row.amount) +
-                " will be removed permanently.",
+                " will be removed permanently, including any saved purchase reviews.",
               [
                 { text: "Cancel", style: "cancel" },
                 {

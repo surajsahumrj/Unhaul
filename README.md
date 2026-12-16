@@ -1,5 +1,5 @@
-# UNHAUL. • v0.3.0
-Offline-first React Native campaign companion. Phase 3 adds the Pause Cart, individual 21-day challenges and purchase decisions alongside local expense tracking. No accounts or financial permissions.
+# UNHAUL. • v0.4.0
+Offline-first React Native campaign companion. Phase 4 adds receipts, monthly impact reports, trigger patterns, activity logs, inventory, cost per use and purchase reviews. No accounts or financial permissions.
 
 ## Run on Android
 Use a PowerShell terminal in VS Code. Each command block starts by selecting the project directory. The double quotes protect the space and apostrophe.
@@ -46,4 +46,9 @@ All financial records live in local SQLite. No data sync or device-data backup i
 ## Pause a want
 Home → Pause a want or Pause → Pause a want. Enter the details, optionally choose a photo and reflect before starting. Use Active for open wants and Archive for exemptions and final choices. Open a product to review progress, reflections and decisions. BUY INTENTIONALLY lets you record an actual payment or link an existing expense.
 
-See [Android acceptance checklist](docs/PHONE_CHECKLIST.md) for launch commands, simulation and expected results. Preview time is temporary. Anything saved in preview is real data. The database now uses version 2. Opening it with an older app version is unsupported.
+See [Android acceptance checklist](docs/PHONE_CHECKLIST.md) for launch commands, simulation and expected results. Preview time is temporary. Anything saved in preview is real data. The database now uses version 3. Opening it with an older app version is unsupported.
+
+## Rethink
+Open Impact for all-time figures and the five tools. [Android instructions and test cases](docs/PHASE4_PHONE.md) cover receipts, file export and sharing. Only saved decisions determine spending avoided. Receipt history stores the preview explicitly saved, including any visible personal details. Deleting the source product does not delete history copies, shared copies or PNGs. Remove those separately.
+
+This version upgrades SQLite to schema 3. Avoid downgrading over the same phone data. Source archives and Git bundles do not contain local records or photos.
