@@ -1,5 +1,5 @@
 import { Finance } from "../finance/context";
-import { Stack, type ErrorBoundaryProps } from "expo-router";
+import { router, Stack, type ErrorBoundaryProps } from "expo-router";
 import { useState, useEffect } from "react";
 import { View, Text, Alert, Pressable, ActivityIndicator } from "react-native";
 import { useFonts } from "expo-font";
@@ -164,9 +164,10 @@ function PreferencesRoot({
             <Stack.Screen name="privacy" />
             <Stack.Screen name="help" />
             <Stack.Screen name="account" />
-            <Stack.Screen name="reset-password" />
           </Stack.Protected>
+          <Stack.Screen name="reset-password" />
         </Stack>
+        <RecoveryRoute />
       </Finance>
     </Context.Provider>
   );
@@ -227,4 +228,12 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
       </Pressable>
     </View>
   );
+}
+
+function RecoveryRoute() {
+  const { recovering } = useAuth();
+  useEffect(() => {
+    if (recovering) router.replace("/reset-password");
+  }, [recovering]);
+  return null;
 }

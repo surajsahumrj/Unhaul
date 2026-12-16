@@ -1,10 +1,17 @@
-import { AndroidImportance } from "expo-notifications";
+// Local modules only. The SDK 58 barrel also loads remote token registration.
+import { AndroidImportance } from "expo-notifications/build/NotificationChannelManager.types";
+import { SchedulableTriggerInputTypes, type NotificationTriggerInput } from "expo-notifications/build/Notifications.types";
+import { getPermissionsAsync, requestPermissionsAsync } from "expo-notifications/build/NotificationPermissions";
+import { setNotificationChannelAsync } from "expo-notifications/build/setNotificationChannelAsync";
+import { setNotificationHandler } from "expo-notifications/build/NotificationsHandler";
+import { scheduleNotificationAsync } from "expo-notifications/build/scheduleNotificationAsync";
+import { getAllScheduledNotificationsAsync } from "expo-notifications/build/getAllScheduledNotificationsAsync";
+import { cancelScheduledNotificationAsync } from "expo-notifications/build/cancelScheduledNotificationAsync";
 import { Platform } from "react-native";
-import * as N from "expo-notifications";
 import { type DB } from "../finance/ledger";
 import { settings, plan, enabled, changes } from "./planner";
 const channelId = "unhaul";
-N.setNotificationHandler({
+setNotificationHandler({
   handleNotification: async () => ({
     shouldShowBanner: true,
     shouldShowList: true,
@@ -14,26 +21,26 @@ N.setNotificationHandler({
 });
 export async function permission() {
   if (Platform.OS === "android")
-    await N.setNotificationChannelAsync(channelId, {
+    await setNotificationChannelAsync(channelId, {
       name: "Mindful reminders",
       importance: AndroidImportance.DEFAULT,
     });
-  return (await N.requestPermissionsAsync()).granted;
+  return (await requestPermissionsAsync()).granted;
 }
 let queue: Promise<unknown> = Promise.resolve();
 async function reconcile(db: DB) {
   const p = settings(db);
-  const allowed = enabled(p) && (await N.getPermissionsAsync()).granted;
+  const allowed = enabled(p) && (await getPermissionsAsync()).granted;
   const events = allowed ? plan(db, p) : [];
   const jobs = new Map<
     string,
-    { body: string; trigger: N.NotificationTriggerInput }
+    { body: string; trigger: NotificationTriggerInput }
   >();
   for (const e of events)
     jobs.set(e.id, {
       body: e.body,
       trigger: {
-        type: N.SchedulableTriggerInputTypes.DATE,
+        type: SchedulableTriggerInputTypes.DATE,
         date: new Date(e.at),
         channelId,
       },
@@ -43,23 +50,23 @@ async function reconcile(db: DB) {
     jobs.set("unhaul-daily-" + p.time + "-" + p.message, {
       body: p.message,
       trigger: {
-        type: N.SchedulableTriggerInputTypes.DAILY,
+        type: SchedulableTriggerInputTypes.DAILY,
         hour,
         minute,
         channelId,
       },
     });
   }
-  const pending = await N.getAllScheduledNotificationsAsync();
+  const pending = await getAllScheduledNotificationsAsync();
   const { missing, cancel } = changes(
     pending.map((row) => row.identifier),
     [...jobs.keys()],
     allowed && p.finish,
   );
-  for (const id of cancel) await N.cancelScheduledNotificationAsync(id);
+  for (const id of cancel) await cancelScheduledNotificationAsync(id);
   for (const identifier of missing) {
     const job = jobs.get(identifier)!;
-    await N.scheduleNotificationAsync({
+    await scheduleNotificationAsync({
       identifier,
       content: { title: "UNHAUL.", body: job.body },
       trigger: job.trigger,
@@ -74,15 +81,15 @@ export function sync(db: DB) {
 }
 export async function completion(db: DB) {
   try {
-    if (settings(db).finish && (await N.getPermissionsAsync()).granted)
-      await N.scheduleNotificationAsync({
+    if (settings(db).finish && (await getPermissionsAsync()).granted)
+      await scheduleNotificationAsync({
         identifier: "unhaul-achievement-" + Date.now(),
         content: {
           title: "UNHAUL.",
           body: "Challenge complete. Take a moment to notice what worked.",
         },
         trigger: {
-          type: N.SchedulableTriggerInputTypes.TIME_INTERVAL,
+          type: SchedulableTriggerInputTypes.TIME_INTERVAL,
           seconds: 2,
           channelId,
         },

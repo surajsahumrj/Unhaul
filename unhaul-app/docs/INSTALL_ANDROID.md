@@ -1,6 +1,6 @@
 # Install UNHAUL • v1.0.0-rc.2
 
-No APK has been generated. Before requesting a build, apply the database migration and pass the two-account RLS checks in [Supabase setup](SUPABASE_SETUP.md), then confirm that your Expo account has free Android build allowance. Do not start a build if it requires a paid plan or charge. This guide is for one privately distributed preview APK only; do not use the production profile or publish the app.
+Before requesting a build, apply the database migration and pass the two-account RLS checks in [Supabase setup](SUPABASE_SETUP.md), then confirm that your Expo account has free Android build allowance. Do not start a build if it requires a paid plan or charge. This guide is for one privately distributed preview APK only; do not use the production profile or publish the app.
 
 ## 1. Check your Windows setup
 Use PowerShell from VS Code. The quotes protect spaces and the apostrophe. All blocks assume the working copy below. If restoring from the ZIP, extract into a new folder and substitute its path. Install Git for Windows and Node 22.23.4 with npm if needed.
@@ -37,15 +37,36 @@ npx.cmd --yes eas-cli@28.4.1 project:info
 ```
 Verify the output matches the existing account and project. The preview profile selects EAS environment `preview`; before building, add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to that environment in Expo's project settings. These are public client configuration values, not a service-role key. Check build quota in the Expo dashboard. EAS builds upload source to Expo.
 
-## 4. Generate a directly installable preview APK — only after the release gate
-Run only after database security verification, and only if the Expo dashboard confirms the build fits the available free allowance with no paid upgrade or charge. Running this command uploads source and starts a remote build. Keep the internal build link private. The profile is configured for internal distribution, an APK, no development client and the `preview` environment.
+## 4. Prepare a Windows preview build
+
+Git for Windows 2.56.0 failed with exit 128 when EAS used a file URL containing the apostrophe in Shalu's Project. Quoting the shell command and URL encoding did not fix the Git transport. A direct local clone to a short path worked. Keep the working repository where it is. Use a fresh local clone for each new build so old copies never supply stale code.
+
+First save all intended application updates in Git. In PowerShell, create an isolated copy from the **outer** repository. A clean working tree ensures the clone contains the latest source. Run these steps after the upload exclusions and this guide have been committed.
 
 ```powershell
-Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
-npx.cmd --yes eas-cli@28.4.1 build --platform android --profile preview
+Set-Location "D:\Projects\Shalu's Project\Unhaul"
+if (git status --porcelain) { throw 'Review and commit intended source changes first.' }
+$rev = git rev-parse HEAD
+$dir = "D:\UnhaulBuild-$(Get-Date -Format yyyyMMdd-HHmmss)"
+git clone --no-hardlinks . $dir
+if ($LASTEXITCODE -or (git -C $dir rev-parse HEAD) -ne $rev) { throw 'Check the clone.' }
+Set-Location "$dir\unhaul-app"
+npm.cmd ci --no-audit --no-fund
+if ($LASTEXITCODE) { throw 'Dependency installation failed.' }
+npx.cmd --yes eas-cli@28.4.1 build:inspect -p android -s archive -e preview -o "$dir-inspect"
+Get-ChildItem -Recurse -Force -File "$dir-inspect" | Select-Object FullName
+npx.cmd --yes eas-cli@28.4.1 account:usage surajsahumrj --non-interactive
 ```
 
-For a new package choose **Generate new keystore** when prompted. If updating a previously distributed build, use its original signing credentials. EAS can manage them. Preserve access to the owner account. Use the following interactive manager to inspect or securely back up Android credentials. Store any downloaded files outside this project in a secure location.
+Check the archive for the app source, lockfile, configuration and branding. Verify that credentials, environment files, databases, photos from users, backups, dependencies, Git metadata and build outputs are absent. The outer .easignore supersedes Git ignore rules for EAS. Keep its literal .git entry without a trailing slash. The build gets both client variables from the preview environment. Do not copy .env.local into the clone.
+
+Only run the following in that same clone after approval and confirming free Android capacity. The command uploads source, starts one internal APK job and requires the existing signing configuration. Keep the resulting link private. Verify cloud access rules separately before using real account data.
+
+```powershell
+npx.cmd --yes eas-cli@28.4.1 build --platform android --profile preview --non-interactive --freeze-credentials
+```
+
+Use the following interactive manager to inspect or securely back up Android credentials. Store any downloaded files outside this project in a secure location.
 ```powershell
 Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
 npx.cmd --yes eas-cli@28.4.1 credentials --platform android

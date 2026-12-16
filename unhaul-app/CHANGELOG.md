@@ -1,11 +1,15 @@
 # Changes
-## v1.0.0-rc.2 • 2026-12-16 (pre-release audit)
+## v1.0.0-rc.2 • 2026-12-17 (release stabilisation)
 - Brand: official logo and symbol now drive the launcher, adaptive, themed (monochrome), notification and splash assets and all in-app marks; originals kept byte-for-byte. Deep Navy #1F253D replaces #111111 everywhere.
 - Design system: central tokens in theme.ts (palette, Anton/Montserrat type scale, spacing, radius, 48 dp touch size, fluid headlines); new shared components (Statement, Heading, BackLink, Input, Notice, Empty, Bar, Toggle, Logo, useHardwareBack).
 - UI/UX: refreshed tabs, Home, Spend, Pause, Impact, Profile, receipts, account and privacy screens; danger tone for destructive actions; checkmarks no longer rely on a glyph missing from the fonts.
 - Fixes: app no longer hangs if fonts fail to load; privacy copy is now true for account users and the erase dialog states the cloud effect; internal admin text removed from login; friendly auth errors; cloud sync debounced; Android back closes editors and asks before discarding a new want; switch rows no longer wrap at 320 dp and announce their visible label; export reports schema 5; Android primary colour is navy.
+- Authentication: added field validation, password visibility controls, secure PKCE support with Expo Crypto, and sanitized error diagnostics; corrected the EAS preview publishable-key configuration. Passwords and tokens are not included in diagnostics.
+- Supabase and sync: added the repeatable database setup SQL and strengthened account-scoped offline sync/reset coverage. Live migration, RLS isolation, email delivery, and cloud sync remain unverified.
+- Dependencies: aligned Expo SDK 58 patch versions and added the Expo Crypto dependency used by PKCE.
 - Removed unused Guide.tsx and the old placeholder mark (recoverable from tag pre-audit-checkpoint-2026-12-16).
-- Tests: 50 (was 46) including brand asset rules and account-reset cloud deletes. Android versionCode 2.
+- Verification: 50/50 pre-release automated tests passed; the authentication suite passed 10/10 after the auth fixes. TypeScript and Android production export passed. The internal EAS preview APK build completed with app version 1.0.0, Android versionCode 2, and package `app.unhaul.cyclebreaker`; physical Android acceptance remains pending.
+- Security and limitations: the Gradle advisory GHSA-586q-8676-p43g was reviewed; the affected precompiled Kotlin DSL plugin configuration is not used, and no Gradle override was made without certified Expo/RN compatibility. Supabase's default email delivery remains restricted; custom SMTP and recovery links are not verified. Six moderate npm advisories were recorded in the existing dependency audit; no forced downgrade was applied.
 ## Unreleased • Final campaign identity
 - Applied approved local logo and symbol assets, deep navy theme, native launcher and splash branding.
 - Added a receipt image readiness check and branding regression coverage.

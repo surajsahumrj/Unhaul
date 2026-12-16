@@ -1,9 +1,8 @@
+import { validate, authCallback } from "./auth/validation.ts";
+import { friendlyAuthError } from "./auth/errors.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  accountDatabaseName,
-  accountPreferencesKey,
-} from "./auth/identity.ts";
+import { accountDatabaseName, accountPreferencesKey } from "./auth/identity.ts";
 import { activateSync } from "./personal/sync-schema.ts";
 import { connect } from "./sqlite-test.mjs";
 import { preferences } from "./storage.ts";
@@ -19,10 +18,7 @@ test("Guest keeps the original database and preference names", () => {
 test("different accounts receive isolated local database and preference names", () => {
   assert.notEqual(accountDatabaseName(userA), accountDatabaseName(userB));
   assert.notEqual(accountPreferencesKey(userA), accountPreferencesKey(userB));
-  assert.equal(
-    accountDatabaseName(userA),
-    `unhaul-${userA}.db`,
-  );
+  assert.equal(accountDatabaseName(userA), `unhaul-${userA}.db`);
 });
 
 test("account file names reject non-UUID input", () => {
@@ -65,7 +61,10 @@ test("SQLite sync migration preserves guest rows without queueing an upload", ()
   assert.equal(db.getFirstSync("SELECT enabled FROM sync_state").enabled, 0);
   assert.equal(db.getFirstSync("SELECT count(*) n FROM sync_queue").n, 0);
   assert.ok(db.getFirstSync("SELECT sync_id FROM entries").sync_id);
-  assert.equal(db.getFirstSync("SELECT name FROM entries").name, "Guest salary");
+  assert.equal(
+    db.getFirstSync("SELECT name FROM entries").name,
+    "Guest salary",
+  );
   db.close();
 });
 
@@ -85,7 +84,10 @@ test("sync queue records account-scoped upserts, deletes and account ownership",
   assert.equal(queued.operation, "upsert");
   assert.equal(JSON.parse(queued.payload).name, "Salary");
 
-  db.runSync("UPDATE entries SET name='Updated salary' WHERE id=?", original.id);
+  db.runSync(
+    "UPDATE entries SET name='Updated salary' WHERE id=?",
+    original.id,
+  );
   assert.equal(
     JSON.parse(
       db.getFirstSync(
@@ -134,11 +136,60 @@ test("account reset queues cloud deletes for parents and cascaded children", asy
   );
   db.execSync("DELETE FROM sync_queue");
   reset(db);
-  const deletes = db.getAllSync(
-    "SELECT entity FROM sync_queue WHERE operation='delete' ORDER BY entity",
-  ).map((r) => r.entity);
+  const deletes = db
+    .getAllSync(
+      "SELECT entity FROM sync_queue WHERE operation='delete' ORDER BY entity",
+    )
+    .map((r) => r.entity);
   assert.ok(want > 0);
   assert.ok(deletes.includes("wants"), deletes.join());
   assert.ok(deletes.includes("photos"), deletes.join());
   assert.ok(deletes.includes("entries"), deletes.join());
+});
+
+test("auth validates only the fields required for the current flow", () => {
+  const email = "test@example.com";
+  assert.deepEqual(Object.keys(validate("register", "", "", "")), [
+    "email",
+    "password",
+    "confirmation",
+  ]);
+  assert.ok(validate("recovery", "a@bad..example").email);
+  assert.deepEqual(validate("login", email, "short"), {});
+  assert.ok(validate("register", email, "short", "short").password);
+  assert.ok(validate("reset", "", "abcdefgh", "no").confirmation);
+  assert.deepEqual(validate("reset", "", "abcdefgh", "abcdefgh"), {});
+});
+
+test("callbacks restrict origins and distinguish recovery from verification", () => {
+  assert.equal(authCallback("https://example.org/account?code=test"), null);
+  assert.equal(authCallback("unhaul://account"), null);
+  assert.equal(authCallback("unhaul://account?code=test").recovery, false);
+  assert.equal(
+    authCallback("unhaul:///reset-password?type=recovery&token_hash=test")
+      .recovery,
+    true,
+  );
+  assert.throws(() =>
+    authCallback("unhaul://account?type=recovery&token_hash=test"),
+  );
+  assert.throws(() =>
+    authCallback("unhaul://reset-password#error=access_denied"),
+  );
+});
+
+test("auth messages avoid enumeration and never echo server details", () => {
+  const message = (code) =>
+    friendlyAuthError({ code, message: "sensitive detail" }, "Try again.");
+  assert.equal(message("user_already_exists"), message("user_not_found"));
+  assert.equal(message("unexpected_failure"), "Try again.");
+  assert.match(message("email_address_not_authorized"), /provider/);
+  assert.match(message("email_not_confirmed"), /Verify/);
+  assert.match(message("session_expired"), /expired/);
+  assert.match(message("over_email_send_rate_limit"), /Too many/);
+  assert.match(friendlyAuthError({ status: 503 }, ""), /temporarily/);
+  assert.match(
+    friendlyAuthError(Error("Network request failed"), ""),
+    /offline/,
+  );
 });

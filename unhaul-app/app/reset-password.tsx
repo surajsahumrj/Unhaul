@@ -1,98 +1,89 @@
 import { useState } from "react";
 import { router } from "expo-router";
-import { Back } from "../finance/components";
 import { useAuth } from "../auth/context";
-import { AccountPasswordInput } from "../auth/components";
+import { AuthField, AuthProgress, useAuthForm } from "../auth/components";
 import { supabase } from "../auth/supabase";
-import { friendlyAuthError } from "../auth/errors";
-import { Action, Copy, Notice, Page, Title } from "../ui";
+import { Action, Copy, Logo, Notice, Page, Title } from "../ui";
+import { usePrefs } from "../preferences";
 
 export default function ResetPassword() {
   const auth = useAuth();
-  const [password, setPassword] = useState("");
-  const [confirmation, setConfirmation] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-
-  async function updatePassword() {
-    if (busy || !supabase) return;
-    setError("");
-    setMessage("");
-    if (!auth.user) {
-      setError("Open a valid password recovery link before changing the password.");
-      return;
-    }
-    if (password.length < 8) {
-      setError("Use a password with at least 8 characters.");
-      return;
-    }
-    if (password !== confirmation) {
-      setError("The passwords do not match.");
-      return;
-    }
-    setBusy(true);
-    try {
-      const { error: updateError } = await supabase.auth.updateUser({
-        password,
-      });
-      if (updateError) throw updateError;
-      setMessage("Password updated for this account.");
-      setPassword("");
-      setConfirmation("");
-      router.replace("/account");
-    } catch (cause) {
-      setError(friendlyAuthError(cause, "Could not update the password. Try again."));
-    } finally {
-      setBusy(false);
-    }
+  const { prefs } = usePrefs();
+  const form = useAuthForm(auth.notify);
+  const [password, change] = useState("");
+  const [confirmation, confirm] = useState("");
+  const busy = form.busy || auth.checkingLink;
+  function leave() {
+    auth.finishRecovery();
+    router.replace(prefs.complete ? "/account" : "/welcome");
   }
-
+  function update() {
+    if (!supabase || busy || !auth.recovering || !auth.user) return;
+    if (!form.check("reset", "", password, confirmation)) return;
+    const client = supabase.auth;
+    void form.run(async () => {
+      const { data, error } = await client.updateUser({ password });
+      if (error) throw error;
+      if (!data.user) throw Error();
+      change("");
+      confirm("");
+      leave();
+      return "Password updated. Use the new password next time you log in.";
+    });
+  }
   return (
     <Page full>
-      <Back />
+      <Logo />
       <Title>RESET PASSWORD.</Title>
-      {auth.user ? (
+      {busy && <AuthProgress />}
+      {auth.recovering && auth.user ? (
         <>
           <Copy>Choose a new password for {auth.user.email}.</Copy>
-          <AccountPasswordInput
+          <AuthField
+            form={form}
+            field="password"
             label="NEW PASSWORD"
             value={password}
-            change={setPassword}
+            change={change}
+            creating
+            next="confirmation"
           />
-          <AccountPasswordInput
+          <AuthField
+            form={form}
+            field="confirmation"
             label="CONFIRM NEW PASSWORD"
             value={confirmation}
-            change={setConfirmation}
+            change={confirm}
+            creating
+            submit={update}
           />
           <Action
             disabled={busy}
             title={busy ? "Updating…" : "Update password"}
             icon="lock"
-            onPress={() => void updatePassword()}
+            onPress={update}
           />
         </>
       ) : (
-        <Notice tone="warning">
-          Open the reset link from your email on this phone to choose a new
-          password. If it has expired, request a new one from Account.
-        </Notice>
+        !busy && (
+          <Notice tone="warning">
+            Open the latest password recovery link on the phone where you
+            requested it.
+          </Notice>
+        )
       )}
-      {!!auth.linkError && (
-        <Notice tone="error">
-          {friendlyAuthError(
-            Error(auth.linkError),
-            "That reset link has expired or was already used. Request a new one from Account.",
-          )}
-        </Notice>
-      )}
-      {!!error && <Notice tone="error">{error}</Notice>}
-      {!!message && <Notice tone="success">{message}</Notice>}
       <Action
-        title="Back to account"
+        disabled={busy}
+        title={
+          !prefs.complete
+            ? "Continue"
+            : auth.user
+              ? "Back to account"
+              : "Back to log in"
+        }
         plain
         icon="arrow-left"
-        onPress={() => router.replace("/account")}
+        onPress={leave}
       />
     </Page>
   );

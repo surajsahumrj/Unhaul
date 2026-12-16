@@ -53,6 +53,7 @@ export function Finance({
   );
   const [syncError, setSyncError] = useState<string | null>(null);
   const [syncRequest, requestSync] = useState(0);
+  const retryAfter = useRef(0);
   const handledRequest = useRef(0);
   useEffect(() => {
     function tick() {
@@ -114,7 +115,8 @@ export function Finance({
   useEffect(() => {
     if (!db || !userId || !preferences) return;
     let active = true;
-    const run = () => {
+    const run = (manual = false) => {
+      if (!active || (!manual && Date.now() < retryAfter.current)) return;
       void Promise.resolve()
         .then(() => {
           if (active) setSyncStatus("syncing");
@@ -122,14 +124,24 @@ export function Finance({
         })
         .then(() => {
           if (!active) return;
+          retryAfter.current = 0;
           setSyncError(null);
           setSyncStatus("synced");
         })
         .catch((cause: unknown) => {
           if (!active) return;
-          console.error("Cloud sync failed; local changes remain queued.", cause);
+          const code =
+            cause && typeof cause === "object" && "code" in cause
+              ? String(cause.code)
+              : "";
+          const missingSchema = ["PGRST205", "PGRST204", "PGRST202", "42P01"].includes(code);
+          // Edits and reconnects must not hammer an unconfigured project.
+          // Explicit Sync now always bypasses the cooldown.
+          retryAfter.current = Date.now() + (missingSchema ? 15 * 60_000 : 60_000);
           setSyncError(
-            cause instanceof Error ? cause.message : "Cloud sync failed.",
+            missingSchema
+              ? "schema-unavailable"
+              : cause instanceof Error ? cause.message : "Cloud sync failed.",
           );
           setSyncStatus("error");
         });
@@ -138,7 +150,7 @@ export function Finance({
     // round-trip per write. Foreground and reconnect events sync at once.
     const manual = handledRequest.current !== syncRequest;
     handledRequest.current = syncRequest;
-    const timer = setTimeout(run, manual ? 0 : syncDelayMs);
+    const timer = setTimeout(() => run(manual), manual ? 0 : syncDelayMs);
     const sub = AppState.addEventListener("change", (state) => {
       if (state === "active") run();
     });

@@ -43,3 +43,4 @@ UNHAUL-*.json
 *.aab
 *.zip
 *.bundle
+/releases/
