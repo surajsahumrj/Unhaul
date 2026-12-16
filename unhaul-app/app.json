@@ -44,7 +44,7 @@
     "icon": "./assets/branding/app-icon.png",
     "android": {
       "package": "app.unhaul.cyclebreaker",
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/branding/adaptive-icon-foreground.png",
