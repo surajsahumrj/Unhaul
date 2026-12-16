@@ -85,6 +85,7 @@ export default function Layout() {
             <Stack.Screen name="about" />
             <Stack.Screen name="entry" />
             <Stack.Screen name="history" />
+            <Stack.Screen name="want" />
           </Stack.Protected>
         </Stack>
       </Finance>

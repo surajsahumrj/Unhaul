@@ -3,3 +3,6 @@ Anton headlines, Montserrat body. Ink #111111 on paper #F4EBDD or lime #C5F040. 
 
 ## TRACK
 Use lime progress on ink with text for actual utilisation and the amount remaining or above budget. Cap only the bar at 100%. Use labelled proportional bars on paper for spending shares and motivation frequency. Choices have selected state, heavier type and lime fill. Transaction rows show sign, date, category or source and a detail affordance.
+
+## PAUSE
+Ink panels carry the 7-column × 3-row elapsed-day grid. Lime fill marks elapsed days, a lime outline marks today and ticks indicate saved milestone notes. Day, percentage and remaining time appear as text. Potential and avoided values use separate labels. Every decision asks for confirmation. No responsibility score.

@@ -1,4 +1,8 @@
 # Changes
+## v0.3.0 • 2026-12-16
+- Added SQLite v2, cart, product photos, independent timers, seven milestone notes, initial and final checklists and a development clock.
+- Added four choices, urgency exemptions, decision history, linked purchases and live Home and Impact estimates.
+- Added database regression tests and Android acceptance checklist.
 ## v0.2.0 • 2026-12-16
 - Added SQLite migration v1, income and expense management, custom categories and monthly budgets.
 - Added monthly selection, transaction details, filters, charts and real Home totals.

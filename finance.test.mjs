@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { DatabaseSync } from "node:sqlite";
+import { connect } from "./sqlite-test.mjs";
 import { mkdtempSync, unlinkSync, rmdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,28 +20,6 @@ import {
   clear,
   classes,
 } from "./finance/ledger.ts";
-function connect(path = ":memory:") {
-  const sql = new DatabaseSync(path);
-  const db = {
-    execSync: (s) => sql.exec(s),
-    getFirstSync: (s, ...a) => sql.prepare(s).get(...a) ?? null,
-    getAllSync: (s, ...a) => sql.prepare(s).all(...a),
-    runSync: (s, ...a) => sql.prepare(s).run(...a),
-    withTransactionSync: (fn) => {
-      sql.exec("BEGIN");
-      try {
-        fn();
-        sql.exec("COMMIT");
-      } catch (e) {
-        sql.exec("ROLLBACK");
-        throw e;
-      }
-    },
-    close: () => sql.close(),
-  };
-  migrate(db);
-  return db;
-}
 const month = "2026-12";
 const lunch = {
   kind: "expense",
@@ -71,7 +49,7 @@ test("migration repeats safely and empty reports have no invented budget", () =>
     [r.rows.length, r.remaining, r.spent, r.income],
     [0, null, 0, 0],
   );
-  db.execSync("PRAGMA user_version=2");
+  db.execSync("PRAGMA user_version=3");
   assert.throws(() => migrate(db));
   db.close();
 });

@@ -1,3 +1,10 @@
+# Verification • v0.3.0
+16 December 2026. TypeScript, ESLint, Expo package compatibility, Expo Doctor (20/20) and Android production export passed. All 20 Node tests passed. The exported Hermes bundle contained FIVE-QUESTION PAUSE and UNHAUL IT and omitted DEV CLOCK and Preview resets. npm audit retained six moderate findings in the previous dependency chains. No forced downgrades.
+
+Seven new tests exercise Node SQLite with the app SQL, including upgrade from a populated v1 schema, reopening a file, photo payload round-trip and removal, product editing and deletion, invalid input, two independent timers, simulated milestones 1/3/7/10/14/18/21, exact completion, both answer sets, extension and decision history, exemptions, early exit, override, expense creation, existing links and duplicate rejection. All 13 earlier tests remain.
+
+Pending native testing includes system picker, cropping, image decoding, Android navigation, Expo SQLite restart, layout and real on-screen updates. Follow [the full phone checklist](PHONE_CHECKLIST.md). The command block in the historical report still applies. npm.cmd test now runs all three suites.
+
 # Verification • v0.2.0
 
 ## Automated results • 16 December 2026

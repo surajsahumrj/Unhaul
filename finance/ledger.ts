@@ -1,3 +1,4 @@
+import { schema } from "../pause/schema.ts";
 export const classes = ["Essential", "Intentional want", "Impulse purchase"];
 export const methods = [
   "UPI",
@@ -40,7 +41,7 @@ export interface DB {
   withTransactionSync(work: () => void): void;
 }
 export class InputError extends Error {}
-function check(ok: unknown, message: string): asserts ok {
+export function check(ok: unknown, message: string): asserts ok {
   if (!ok) throw new InputError(message);
 }
 export function paise(raw: string) {
@@ -86,7 +87,7 @@ export function migrate(db: DB) {
   const v = db.getFirstSync<{ user_version: number }>(
     "PRAGMA user_version",
   )!.user_version;
-  if (v > 1) throw Error("Newer schema");
+  if (v > 2) throw Error("Newer schema");
   if (v === 0)
     db.withTransactionSync(() => {
       db.execSync(`
@@ -111,6 +112,7 @@ PRAGMA user_version=1;`);
       for (const m of motivations)
         db.runSync("INSERT INTO motivations(name) VALUES(?)", m);
     });
+  if (v < 2) db.withTransactionSync(() => db.execSync(schema));
 }
 export type Draft = {
   kind: "income" | "expense";

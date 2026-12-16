@@ -14,3 +14,6 @@ Phase 1 includes entry, dashboard layout, tab landing screens, name, settings an
 
 ## Phase 2 • delivered
 Track income by source and date, set one positive budget per month and classify purchases explicitly. Include all nine motivations and custom categories. Monthly reports use recorded dates, count motivations once per completed expense and keep income separate from budget. History supports inclusive ranges, transaction kind, category, classification and free text. Later phases own pause decisions, receipts, post-purchase reviews and cross-feature analytics.
+
+## Phase 3 • delivered
+Pause Cart → optional pre-start checklist → individual timed challenge → milestone notes and final checklist → decision → Archive or a fresh round. Initial and final reflections are optional. Early non-purchase, explicit override, urgent and essential exemptions are supported. Price is potential until a qualifying decision. A buy decision requires separate payment confirmation to affect Spend. Impact shows the same estimate while receipts and reuse tools stay in Phase 4.

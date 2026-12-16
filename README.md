@@ -1,5 +1,5 @@
-# UNHAUL. • v0.2.0
-Offline-first React Native campaign companion. Phase 2 adds local income, budgets, expenses, charts and searchable history. No accounts or financial permissions.
+# UNHAUL. • v0.3.0
+Offline-first React Native campaign companion. Phase 3 adds the Pause Cart, individual 21-day challenges and purchase decisions alongside local expense tracking. No accounts or financial permissions.
 
 ## Run on Android
 Use a PowerShell terminal in VS Code. Each command block starts by selecting the project directory. The double quotes protect the space and apostrophe.
@@ -42,3 +42,8 @@ Spend opens the current month. Use arrows to change months and tap the month to 
 Tap a recent item or open Transaction history to view, edit or delete it. Filters combine within the selected month. Tap a selected chip again to clear it. Home always shows the current month. A new category becomes available when the expense is saved. It stays available if that expense is deleted.
 
 All financial records live in local SQLite. No data sync or device-data backup is included. Use test amounts until you have verified your device. Do not clear Expo Go storage to troubleshoot.
+
+## Pause a want
+Home → Pause a want or Pause → Pause a want. Enter the details, optionally choose a photo and reflect before starting. Use Active for open wants and Archive for exemptions and final choices. Open a product to review progress, reflections and decisions. BUY INTENTIONALLY lets you record an actual payment or link an existing expense.
+
+See [Android acceptance checklist](docs/PHONE_CHECKLIST.md) for launch commands, simulation and expected results. Preview time is temporary. Anything saved in preview is real data. The database now uses version 2. Opening it with an older app version is unsupported.

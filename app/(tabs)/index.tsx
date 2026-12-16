@@ -1,3 +1,6 @@
+import { cart } from "../../pause/model";
+import { Spotlight, Decisions, openWant } from "../../pause/shared";
+import { inr } from "../../finance/ledger";
 import { Summary, Recent } from "../../finance/components";
 import { useFinance, useReport } from "../../finance/context";
 import { router } from "expo-router";
@@ -27,7 +30,8 @@ const prompts = [
   "BUY LESS. MEAN IT.",
 ];
 export default function Home() {
-  const { today: day } = useFinance();
+  const { today: day, db } = useFinance();
+  const { active, avoided } = cart(db);
   const data = useReport(day.slice(0, 7));
   const { prefs } = usePrefs();
   const today = new Date(day + "T12:00:00");
@@ -58,10 +62,10 @@ export default function Home() {
             gap: 12,
           }}
         >
-          {["Estimated spending avoided", "Products on pause"].map((s, i) => (
+          {["Estimated avoided · all time", "Products on pause"].map((s, i) => (
             <View key={s} style={{ flex: 1 }}>
               <Copy display size={30} color={lime}>
-                {i ? "0" : "₹0"}
+                {i ? active.length : inr(avoided)}
               </Copy>
               <Copy size={13} color={paper}>
                 {s}
@@ -70,22 +74,12 @@ export default function Home() {
           ))}
         </View>
       </Panel>
-      <Panel backgroundColor={lime}>
-        <Label>21-DAY PAUSE</Label>
-        <Copy display size={28}>
-          NO ACTIVE CHALLENGE
-        </Copy>
-        <View style={{ flexDirection: "row", gap: 3 }}>
-          {Array.from({ length: 21 }, (_, i) => (
-            <View key={i} style={{ height: 15, flex: 1, borderWidth: 1 }} />
-          ))}
-        </View>
-      </Panel>
+      <Spotlight item={active[0]} />
       <Label>QUICK ACTIONS</Label>
       <Action
-        title="Explore the Pause Cart"
+        title="Pause a want"
         icon="pause-circle"
-        onPress={() => router.navigate("/pause")}
+        onPress={() => openWant()}
       />
       <Action
         plain
@@ -106,6 +100,7 @@ export default function Home() {
           </Copy>
         </>
       )}
+      <Decisions />
       <Recent rows={data.rows} />
     </Page>
   );

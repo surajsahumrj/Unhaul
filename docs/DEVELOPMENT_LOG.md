@@ -55,3 +55,13 @@ npm.cmd install --save-exact react-dom@19.3.0
 The first command selected expo-sqlite 58.0.19. npm reported a peer mismatch with React DOM 19.3.1. The second command aligned React DOM with React and completed installation. Existing checkouts use npm ci only when restoring packages.
 
 Updated Home, Spend, Profile version, root stack, manifest, package files, ignore rules and documentation. Added entry and history routes, finance modules and finance.test.mjs. See ARCHITECTURE.md for the schema. Remaining packages as in Phase 1.
+
+## Phase 3 • 16 December 2026
+Reviewed the master prompt and both handovers. Installed expo-image-picker 58.0.10 (SDK 58) using the following one-time setup from PowerShell. The existing lockfile already includes it.
+```powershell
+Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
+npx.cmd expo install expo-image-picker
+```
+Camera and microphone plugin permissions disabled. The app requests a library image only on user action. No new service or account. TypeScript uses explicit .ts imports for shared Node tests. The existing SQLite package remains 58.0.19.
+- app/want.tsx and pause/editor.tsx handle details and optional image selection. pause/shared.tsx supplies progress, checklist, recent decisions and ratings. pause/reflection.tsx, decision.tsx and purchase.tsx handle the journey.
+- Updated app tabs, stack, version, schema, migration, manifest, package files and test adapter. pause.test.mjs adds simulated clock and database cases. See ARCHITECTURE.md for data rules and PHONE_CHECKLIST.md for device acceptance.
