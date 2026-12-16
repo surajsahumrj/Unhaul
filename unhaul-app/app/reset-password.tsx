@@ -4,7 +4,8 @@ import { Back } from "../finance/components";
 import { useAuth } from "../auth/context";
 import { AccountPasswordInput } from "../auth/components";
 import { supabase } from "../auth/supabase";
-import { BrandHeader, colors, Action, Copy, Page, Title } from "../ui";
+import { friendlyAuthError } from "../auth/errors";
+import { Action, Copy, Notice, Page, Title } from "../ui";
 
 export default function ResetPassword() {
   const auth = useAuth();
@@ -19,9 +20,7 @@ export default function ResetPassword() {
     setError("");
     setMessage("");
     if (!auth.user) {
-      setError(
-        "Open a valid password recovery link before changing the password.",
-      );
+      setError("Open a valid password recovery link before changing the password.");
       return;
     }
     if (password.length < 8) {
@@ -43,11 +42,7 @@ export default function ResetPassword() {
       setConfirmation("");
       router.replace("/account");
     } catch (cause) {
-      setError(
-        cause instanceof Error
-          ? cause.message
-          : "Could not update the password.",
-      );
+      setError(friendlyAuthError(cause, "Could not update the password. Try again."));
     } finally {
       setBusy(false);
     }
@@ -56,7 +51,6 @@ export default function ResetPassword() {
   return (
     <Page full>
       <Back />
-      <BrandHeader label="ACCOUNT" />
       <Title>RESET PASSWORD.</Title>
       {auth.user ? (
         <>
@@ -72,22 +66,28 @@ export default function ResetPassword() {
             change={setConfirmation}
           />
           <Action
+            disabled={busy}
             title={busy ? "Updating…" : "Update password"}
             icon="lock"
             onPress={() => void updatePassword()}
           />
         </>
       ) : (
-        <Copy>
-          The recovery link has not established a secure session. Return to
-          Account and request a new link.
-        </Copy>
+        <Notice tone="warning">
+          Open the reset link from your email on this phone to choose a new
+          password. If it has expired, request a new one from Account.
+        </Notice>
       )}
       {!!auth.linkError && (
-        <Copy color={colors.error}>Recovery link error: {auth.linkError}</Copy>
+        <Notice tone="error">
+          {friendlyAuthError(
+            Error(auth.linkError),
+            "That reset link has expired or was already used. Request a new one from Account.",
+          )}
+        </Notice>
       )}
-      {!!error && <Copy color={colors.error}>{error}</Copy>}
-      {!!message && <Copy color={colors.success}>{message}</Copy>}
+      {!!error && <Notice tone="error">{error}</Notice>}
+      {!!message && <Notice tone="success">{message}</Notice>}
       <Action
         title="Back to account"
         plain

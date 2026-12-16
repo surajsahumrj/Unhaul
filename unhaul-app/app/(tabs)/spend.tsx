@@ -1,14 +1,6 @@
 import { router } from "expo-router";
-import {
-  BrandHeader,
-  Page,
-  Title,
-  Label,
-  Panel,
-  Action,
-  ink,
-  paper,
-} from "../../ui";
+import { Page, Title, Label, Panel, Action, ink } from "../../ui";
+import { colors } from "../../theme";
 import { useFinance, useReport } from "../../finance/context";
 import { Month, Summary, Breakdown, Recent } from "../../finance/components";
 export default function Spend() {
@@ -19,11 +11,11 @@ export default function Spend() {
   }
   return (
     <Page>
-      <BrandHeader label="SPEND" />
+      <Label>UNHAUL / TRACK</Label>
       <Title>TRACK IT.</Title>
       <Month />
       <Panel backgroundColor={ink}>
-        <Label color={paper}>MONTHLY SPENDING</Label>
+        <Label color={colors.mutedOnDark}>SPENT THIS MONTH</Label>
         <Summary data={data} />
       </Panel>
       <Action title="Add expense" icon="plus" onPress={() => open("expense")} />
@@ -41,7 +33,7 @@ export default function Spend() {
       />
       <Action
         plain
-        title="Transaction history"
+        title="Search transaction history"
         icon="search"
         onPress={() => router.push("/history")}
       />

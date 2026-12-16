@@ -1,4 +1,11 @@
 # Changes
+## v1.0.0-rc.2 • 2026-12-16 (pre-release audit)
+- Brand: official logo and symbol now drive the launcher, adaptive, themed (monochrome), notification and splash assets and all in-app marks; originals kept byte-for-byte. Deep Navy #1F253D replaces #111111 everywhere.
+- Design system: central tokens in theme.ts (palette, Anton/Montserrat type scale, spacing, radius, 48 dp touch size, fluid headlines); new shared components (Statement, Heading, BackLink, Input, Notice, Empty, Bar, Toggle, Logo, useHardwareBack).
+- UI/UX: refreshed tabs, Home, Spend, Pause, Impact, Profile, receipts, account and privacy screens; danger tone for destructive actions; checkmarks no longer rely on a glyph missing from the fonts.
+- Fixes: app no longer hangs if fonts fail to load; privacy copy is now true for account users and the erase dialog states the cloud effect; internal admin text removed from login; friendly auth errors; cloud sync debounced; Android back closes editors and asks before discarding a new want; switch rows no longer wrap at 320 dp and announce their visible label; export reports schema 5; Android primary colour is navy.
+- Removed unused Guide.tsx and the old placeholder mark (recoverable from tag pre-audit-checkpoint-2026-12-16).
+- Tests: 50 (was 46) including brand asset rules and account-reset cloud deletes. Android versionCode 2.
 ## Unreleased • Final campaign identity
 - Applied approved local logo and symbol assets, deep navy theme, native launcher and splash branding.
 - Added a receipt image readiness check and branding regression coverage.

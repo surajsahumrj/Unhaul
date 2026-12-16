@@ -1,17 +1,17 @@
 import { Back } from "../finance/components";
-import { Wordmark, Page, Title, Label, Panel, Copy, lime } from "../ui";
+import { Page, Title, Label, Panel, Copy, Logo, ink, lime } from "../ui";
 export default function About() {
   return (
     <Page full>
       <Back />
-      <Wordmark width={200} />
+      <Logo width={170} />
       <Title>DON’T BUY THE HYPE.</Title>
       <Copy size={18}>
         A haul video can make someone else’s shopping list feel like yours.
         UNHAUL gives you a moment to ask what you actually need.
       </Copy>
       <Panel backgroundColor={lime}>
-        <Label>UN SUSTAINABLE DEVELOPMENT GOAL 12</Label>
+        <Label color={ink}>UN SUSTAINABLE DEVELOPMENT GOAL 12</Label>
         <Copy display size={28}>
           RESPONSIBLE CONSUMPTION AND PRODUCTION
         </Copy>
@@ -25,7 +25,8 @@ export default function About() {
         Our 21-day pause is a campaign challenge. Choose what works for you,
         including buying something you need.
       </Copy>
-      <Label>PAUSE. QUESTION. CHOOSE.</Label>
+      <Label color={ink}>TRACK. PAUSE. RETHINK.</Label>
+      <Label color={ink}>BUY LESS. MEAN IT.</Label>
     </Page>
   );
 }

@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
+import { View } from "react-native";
+import { colors } from "../../theme";
 import {
-  BrandHeader,
   Page,
   Title,
   Label,
@@ -28,16 +29,28 @@ export default function Pause() {
   const list = tab === "Active" ? active : archive;
   return (
     <Page>
-      <BrandHeader label="PAUSE CART" />
+      <Label>UNHAUL / PAUSE</Label>
       <Title>YOUR CART CAN WAIT.</Title>
       <Panel backgroundColor={ink}>
         <Label color={lime}>ON PAUSE / {active.length} ACTIVE</Label>
-        <Copy display size={38} color={paper}>
+        <Copy display size={36} color={paper}>
           {inr(pending)}
         </Copy>
-        <Copy color={paper}>Potential spending, still undecided.</Copy>
+        <Copy color={colors.mutedOnDark}>
+          Potential spending, still undecided. Nothing has been bought.
+        </Copy>
+        <View
+          style={{
+            borderTopWidth: 1,
+            borderColor: colors.trackOnDark,
+            paddingTop: 10,
+          }}
+        >
+          <Copy color={lime} bold>
+            {inr(avoided)} estimated spending avoided
+          </Copy>
+        </View>
       </Panel>
-      <Copy bold>{inr(avoided)} estimated spending avoided</Copy>
       <Action title="Pause a want" icon="plus" onPress={() => openWant()} />
       <Choices
         label="YOUR PRODUCTS"

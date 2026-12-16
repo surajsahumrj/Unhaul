@@ -1,16 +1,6 @@
 import { Share, Alert } from "react-native";
 import { useState } from "react";
-import {
-  colors,
-  Page,
-  Label,
-  Title,
-  Copy,
-  Action,
-  Panel,
-  Row,
-  ink,
-} from "../ui";
+import { Page, Label, Title, Copy, Action, Panel, Row, ink } from "../ui";
 import {
   Back,
   Month,
@@ -20,6 +10,7 @@ import {
 } from "../finance/components";
 
 import { shift } from "../finance/ledger";
+import { colors } from "../theme";
 import { useFinance } from "../finance/context";
 import { metrics, monthly, summary } from "../impact/analytics";
 import { Figures, Triggers } from "../impact/charts";
@@ -39,13 +30,13 @@ export default function Insights() {
       <Title>MONTHLY REPORT.</Title>
       <Month />
       <Panel backgroundColor={ink}>
-        <Label color={colors.background}>MONTHLY SPENDING</Label>
+        <Label color={colors.mutedOnDark}>SPENT THIS MONTH</Label>
         <Summary data={finance} />
       </Panel>
       <Figures m={impact} />
       <Triggers m={impact} />
       <Panel>
-        <Label>THREE MONTHS / URGES VS PURCHASES</Label>
+        <Label color={ink}>THREE MONTHS / URGES VS PURCHASES</Label>
         {[-2, -1, 0].map((n) => {
           const period = shift(month, n),
             m = n ? metrics(db, period) : impact;
@@ -61,7 +52,7 @@ export default function Insights() {
         })}
       </Panel>
       <Breakdown data={finance} />
-      <Label>SHARE A SUMMARY</Label>
+      <Label color={ink}>SHARE A SUMMARY</Label>
       <Choices
         label="INCLUDE IN TEXT"
         items={["Counts only", "Include totals"]}

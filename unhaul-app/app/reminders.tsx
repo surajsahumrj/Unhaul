@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, Switch, Linking } from "react-native";
+import { Alert, Linking } from "react-native";
 import { Back, Choices, Field } from "../finance/components";
 import { useFinance } from "../finance/context";
 import { InputError } from "../finance/ledger";
@@ -12,7 +12,7 @@ import {
   Settings,
 } from "../personal/planner";
 import { permission, sync } from "../personal/notifications";
-import { Title, Copy, Action, Row, Page, lime, ink } from "../ui";
+import { Toggle, Title, Copy, Action, Page } from "../ui";
 export default function Reminders() {
   const { db } = useFinance();
   const [p, set] = useState(() => settings(db)),
@@ -65,17 +65,13 @@ export default function Reminders() {
           "Daily mindful reminder",
         ][i];
         return (
-          <Row key={k}>
-            <Copy bold>{label}</Copy>
-            <Switch
-              disabled={busy}
-              accessibilityLabel={label}
-              value={p[k]}
-              trackColor={{ true: lime }}
-              thumbColor={ink}
-              onValueChange={(v) => set({ ...p, [k]: v })}
-            />
-          </Row>
+          <Toggle
+            key={k}
+            label={label}
+            disabled={busy}
+            value={p[k]}
+            change={(v) => set({ ...p, [k]: v })}
+          />
         );
       })}
       {(p.daily || p.reviews) && (

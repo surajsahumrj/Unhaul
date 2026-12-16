@@ -1,20 +1,23 @@
 import { Finance } from "../finance/context";
 import { Stack, type ErrorBoundaryProps } from "expo-router";
 import { useState, useEffect } from "react";
-import { View, Text, Alert } from "react-native";
+import { View, Text, Alert, Pressable, ActivityIndicator } from "react-native";
 import { useFonts } from "expo-font";
 import { Anton_400Regular } from "@expo-google-fonts/anton/400Regular";
 import { Montserrat_500Medium } from "@expo-google-fonts/montserrat/500Medium";
+import { Montserrat_600SemiBold } from "@expo-google-fonts/montserrat/600SemiBold";
 import { Montserrat_700Bold } from "@expo-google-fonts/montserrat/700Bold";
 import Feather from "@expo/vector-icons/Feather";
 import { AuthProvider, useAuth } from "../auth/context";
 import { accountDatabaseName } from "../auth/identity";
 import { accountPreferences, Context, Preferences } from "../preferences";
-import { Action, ink, Mark, Page, paper } from "../ui";
+import { Action, ink, lime, Mark, Page, paper } from "../ui";
+import { colors } from "../theme";
 export default function Layout() {
   const [fonts, fontError] = useFonts({
     Anton: Anton_400Regular,
     Body: Montserrat_500Medium,
+    Semi: Montserrat_600SemiBold,
     Bold: Montserrat_700Bold,
     ...Feather.font,
   });
@@ -22,26 +25,6 @@ export default function Layout() {
     <AuthProvider>
       <RootLayout fonts={fonts} fontError={fontError} />
     </AuthProvider>
-  );
-}
-
-function Loading({ error = false }: { error?: boolean }) {
-  return (
-    <View
-      style={{
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: ink,
-      }}
-    >
-      <Mark size={138} />
-      {error && (
-        <Text style={{ color: paper, padding: 20 }}>
-          Fonts unavailable. Restart the app.
-        </Text>
-      )}
-    </View>
   );
 }
 
@@ -54,14 +37,16 @@ function RootLayout({
 }) {
   const auth = useAuth();
   const userId = auth.user?.id ?? null;
-  if (!fonts || !auth.ready) return <Loading error={!!fontError} />;
+  // Missing fonts must never block the app: continue with system fonts.
+  if ((!fonts && !fontError) || !auth.ready) return <Splash />;
   if (auth.sessionError)
     return (
       <Page dark full>
         <Mark size={90} />
-        <Text style={{ color: paper }}>
-          {auth.sessionError} Account data will not open until session
-          restoration succeeds.
+        <Text style={{ color: paper, fontSize: 17, lineHeight: 25 }}>
+          We couldn’t restore your secure sign-in ({auth.sessionError}). Your
+          account records stay locked until it is restored. Guest records are
+          kept separately.
         </Text>
         <Action title="Retry secure session" onPress={auth.retry} />
         <Action
@@ -87,6 +72,9 @@ function PreferencesRoot({
   userId: string | null;
   fontError: Error | null;
 }) {
+  useEffect(() => {
+    if (fontError) console.warn("Brand fonts unavailable; using system fonts.", fontError);
+  }, [fontError]);
   const [prefs, setPrefs] = useState<Preferences>();
   const [error, fail] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -121,17 +109,14 @@ function PreferencesRoot({
       setBusy(false);
     }
   }
-  if (!prefs && !error && !fontError) return <Loading />;
+  if (!prefs && !error) return <Splash />;
   if (!prefs)
     return (
       <Page dark full>
         <Mark size={100} />
-        <Text style={{ color: paper }}>
-          {error
-            ? "Could not read local settings."
-            : fontError
-              ? "Fonts unavailable. Restart the app."
-              : null}
+        <Text style={{ color: paper, fontSize: 17, lineHeight: 25 }}>
+          Could not read your settings on this device. Your records have not
+          been changed.
         </Text>
         {error && (
           <Action
@@ -187,7 +172,27 @@ function PreferencesRoot({
   );
 }
 
+/** Brand loading screen, matching the native navy splash. */
+function Splash() {
+  return (
+    <View
+      accessibilityLabel="Opening UNHAUL"
+      style={{
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        gap: 28,
+        backgroundColor: ink,
+      }}
+    >
+      <Mark size={150} />
+      <ActivityIndicator color={lime} />
+    </View>
+  );
+}
+
 export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
+  // Uses only system text so it still renders if fonts failed to load.
   return (
     <View
       style={{
@@ -199,20 +204,27 @@ export function ErrorBoundary({ retry }: ErrorBoundaryProps) {
       }}
     >
       <Mark size={90} />
-      <Text accessibilityRole="header" style={{ fontSize: 24, color: paper }}>
-        Screen unavailable
+      <Text accessibilityRole="header" style={{ fontSize: 26, color: paper, fontWeight: "700" }}>
+        Something went wrong.
       </Text>
-      <Text style={{ color: paper, fontSize: 17 }}>
-        We could not display this screen. Try again or restart the app. Keep
-        your device data intact.
+      <Text style={{ color: colors.mutedOnDark, fontSize: 17, lineHeight: 25 }}>
+        This screen could not be displayed. Your saved records are untouched.
+        Try again, or close and reopen UNHAUL.
       </Text>
-      <Text
+      <Pressable
         accessibilityRole="button"
         onPress={retry}
-        style={{ backgroundColor: paper, color: ink, padding: 18 }}
+        style={({ pressed }) => ({
+          backgroundColor: lime,
+          minHeight: 56,
+          borderRadius: 6,
+          justifyContent: "center",
+          paddingHorizontal: 18,
+          opacity: pressed ? 0.7 : 1,
+        })}
       >
-        Try again
-      </Text>
+        <Text style={{ color: ink, fontSize: 16, fontWeight: "700" }}>Try again</Text>
+      </Pressable>
     </View>
   );
 }

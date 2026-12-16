@@ -3,17 +3,8 @@ import { Alert, Platform, View } from "react-native";
 import { captureRef } from "react-native-view-shot";
 import * as Sharing from "expo-sharing";
 import * as FS from "expo-file-system/legacy";
-import {
-  Copy,
-  Row,
-  Wordmark,
-  colors,
-  Label,
-  Action,
-  ink,
-  lime,
-  paper,
-} from "../ui";
+import { Copy, Row, Logo, Label, Action, ink, lime, paper } from "../ui";
+import { colors } from "../theme";
 import { inr } from "../finance/ledger";
 import { Slip, total, output, writePNG } from "./receipt";
 function Perforation() {
@@ -84,24 +75,18 @@ export function Ticket({ slip }: { slip: Slip }) {
         collapsable={false}
         style={{ backgroundColor: paper, borderWidth: 2, borderColor: ink }}
       >
-        <View
-          style={{
-            padding: 22,
-            alignItems: "center",
-            backgroundColor: colors.surface,
-          }}
-        >
-          <Wordmark
-            width={228}
+        <View style={{ padding: 16, paddingBottom: 12, gap: 8, alignItems: "flex-start" }}>
+          <Logo
+            width={200}
             onLoad={() => setLogo("ready")}
             onError={() => setLogo("error")}
           />
         </View>
-        <View style={{ padding: 16, backgroundColor: ink }}>
-          <Label color={paper}>THE RECEIPT OF NOT BUYING</Label>
+        <View style={{ paddingHorizontal: 16, paddingVertical: 10, backgroundColor: ink }}>
+          <Label color={lime}>THE RECEIPT OF NOT BUYING</Label>
         </View>
         <View style={{ padding: 16, gap: 10 }}>
-          {!!slip.date && <Label>ISSUED / {slip.date}</Label>}
+          {!!slip.date && <Label color={ink}>ISSUED / {slip.date}</Label>}
           <Perforation />
           {slip.lines.map((l, i) => (
             <Row key={i}>
@@ -113,12 +98,12 @@ export function Ticket({ slip }: { slip: Slip }) {
           ))}
           <Perforation />
           <Row>
-            <Label>PURCHASES RECONSIDERED</Label>
+            <Label color={ink}>PURCHASES RECONSIDERED</Label>
             <Copy bold>{slip.lines.length}</Copy>
           </Row>
           {sum !== null && (
             <View style={{ backgroundColor: lime, padding: 12, gap: 4 }}>
-              <Label>ESTIMATED SPENDING AVOIDED</Label>
+              <Label color={ink}>ESTIMATED SPENDING AVOIDED</Label>
               <Copy display size={32}>
                 {inr(sum)}
               </Copy>
@@ -127,7 +112,7 @@ export function Ticket({ slip }: { slip: Slip }) {
           <Copy display size={24}>
             {"I DIDN'T BUY THE HYPE."}
           </Copy>
-          <Label>PAUSE. QUESTION. CHOOSE.</Label>
+          <Label color={ink}>PAUSE. QUESTION. CHOOSE.</Label>
           <View style={{ flexDirection: "row", height: 23, gap: 3 }}>
             {Array.from({ length: 46 }, (_, i) => (
               <View
@@ -140,13 +125,9 @@ export function Ticket({ slip }: { slip: Slip }) {
         </View>
       </View>
       {logo !== "ready" ? (
-        <Copy>
-          {logo === "error"
-            ? "Logo unavailable. Reopen this receipt to retry."
-            : "Loading receipt…"}
-        </Copy>
+        <Copy>{logo === "error" ? "Logo unavailable. Reopen this receipt to retry." : "Loading receipt…"}</Copy>
       ) : working ? (
-        <Copy>Preparing image…</Copy>
+        <Copy color={colors.muted}>Preparing image…</Copy>
       ) : (
         <>
           {Platform.OS === "android" && (

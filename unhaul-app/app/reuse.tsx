@@ -10,6 +10,7 @@ import {
   Copy,
   Empty,
   Row,
+  ink,
   lime,
 } from "../ui";
 import { Back, Month, Field, Choices } from "../finance/components";
@@ -42,7 +43,7 @@ export default function Reuse() {
         ? "Its photo, usage and alternative links will also be removed."
         : "Only this local record will be removed.",
       [
-        { text: "Cancel" },
+        { text: "Cancel", style: "cancel" },
         {
           text: "Delete",
           style: "destructive",
@@ -77,7 +78,7 @@ export default function Reuse() {
         <>
           <Month />
           <Panel backgroundColor={lime}>
-            <Label>{list.length} ACTIVITIES THIS MONTH</Label>
+            <Label color={ink}>{list.length} ACTIVITIES THIS MONTH</Label>
             {kinds.map((k) => (
               <Row key={k}>
                 <Copy>{k}</Copy>
@@ -93,8 +94,8 @@ export default function Reuse() {
           )}
           {list.map((a) => (
             <Panel key={a.id}>
-              <Label>
-                {a.date} / {a.kind}
+              <Label color={ink}>
+                {a.date} / {a.kind.toUpperCase()}
               </Label>
               <Copy bold>{a.item}</Copy>
               {!!a.notes && <Copy>{a.notes}</Copy>}
@@ -120,6 +121,7 @@ export default function Reuse() {
                 plain
                 title="Delete activity"
                 icon="trash-2"
+                tone="danger"
                 onPress={() => remove("actions", a.id)}
               />
             </Panel>
@@ -163,6 +165,7 @@ export default function Reuse() {
                 plain
                 title="Remove from inventory"
                 icon="trash-2"
+                tone="danger"
                 onPress={() => remove("possessions", p.id)}
               />
             </Panel>

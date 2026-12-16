@@ -5,22 +5,21 @@ import { Summary, Recent } from "../../finance/components";
 import { useFinance, useReport } from "../../finance/context";
 import { router } from "expo-router";
 import { View } from "react-native";
-
 import {
-  Wordmark,
-  colors,
   Page,
-  Title,
+  Statement,
   Label,
   Copy,
   Panel,
   Row,
   Action,
   Mark,
+  Logo,
   ink,
   paper,
   lime,
 } from "../../ui";
+import { colors } from "../../theme";
 import { usePrefs } from "../../preferences";
 const prompts = [
   "TREND ≠ NEED.",
@@ -40,50 +39,56 @@ export default function Home() {
   return (
     <Page>
       <Row>
-        <Wordmark width={150} />
+        <Logo width={120} />
         <Label>
           {today
             .toLocaleDateString("en-IN", { month: "short", year: "numeric" })
             .toUpperCase()}
         </Label>
       </Row>
-      {!prefs.discreet && prefs.name && <Copy bold>Hello, {prefs.name}</Copy>}
-      <Title>BUY LESS.{"\n"}MEAN IT.</Title>
+      {!prefs.discreet && prefs.name ? (
+        <Copy bold size={17}>
+          Hello, {prefs.name}.
+        </Copy>
+      ) : null}
+      <Statement>BUY LESS.{"\n"}MEAN IT.</Statement>
       {!prefs.discreet && (
         <>
           <Panel backgroundColor={ink}>
             <Row>
-              <Label color={paper}>MONTHLY SPENDING</Label>
-              <Mark />
+              <Label color={colors.mutedOnDark}>SPENT THIS MONTH</Label>
+              <Mark size={34} />
             </Row>
             <Summary data={data} />
             <View
               style={{
                 borderTopWidth: 1,
-                borderColor: colors.divider,
+                borderColor: colors.trackOnDark,
                 paddingTop: 14,
                 flexDirection: "row",
-                gap: 12,
+                flexWrap: "wrap",
+                gap: 16,
               }}
             >
-              {["Estimated avoided · all time", "Products on pause"].map(
-                (s, i) => (
-                  <View key={s} style={{ flex: 1 }}>
-                    <Copy display size={30} color={lime}>
-                      {i ? active.length : inr(avoided)}
-                    </Copy>
-                    <Copy size={13} color={paper}>
-                      {s}
-                    </Copy>
-                  </View>
-                ),
-              )}
+              {[
+                [inr(avoided), "Estimated spending avoided · all time"],
+                [String(active.length), "Products on pause"],
+              ].map(([figure, caption]) => (
+                <View key={caption} style={{ flexGrow: 1, flexBasis: 130 }}>
+                  <Copy display size={28} color={lime}>
+                    {figure}
+                  </Copy>
+                  <Copy size={13} color={colors.mutedOnDark}>
+                    {caption}
+                  </Copy>
+                </View>
+              ))}
             </View>
           </Panel>
           <Spotlight item={active[0]} />
         </>
       )}
-      <Label>QUICK ACTIONS</Label>
+      <Label color={ink}>QUICK ACTIONS</Label>
       <Action
         title="Pause a want"
         icon="pause-circle"
@@ -107,15 +112,20 @@ export default function Home() {
         onPress={() => router.push("/challenges")}
       />
       {prefs.reminder && (
-        <>
-          <Label>TODAY’S REMINDER</Label>
-          <Copy display size={32}>
-            {prompts[today.getDay()]}
-          </Copy>
-        </>
+        <Panel backgroundColor={lime}>
+          <Label color={ink}>TODAY’S REMINDER</Label>
+          <Statement>{prompts[today.getDay()]}</Statement>
+        </Panel>
       )}
       {!prefs.discreet && <Decisions />}
       {!prefs.discreet && <Recent rows={data.rows} />}
+      {prefs.discreet && (
+        <Copy size={13} color={colors.muted}>
+          Discreet Home is on. Spending and products are hidden here; turn it
+          off in Profile → Privacy & data.
+        </Copy>
+      )}
+      <View style={{ height: 4, backgroundColor: paper }} />
     </Page>
   );
 }

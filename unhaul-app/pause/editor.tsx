@@ -1,7 +1,16 @@
 import { useState, useRef } from "react";
 import { Image, Alert } from "react-native";
 import * as Picker from "expo-image-picker";
-import { Page, Label, Title, Action, Copy } from "../ui";
+import {
+  Page,
+  Label,
+  Title,
+  Action,
+  BackLink,
+  Copy,
+  ink,
+  useHardwareBack,
+} from "../ui";
 import { Choices, Field } from "../finance/components";
 import { useFinance } from "../finance/context";
 import { options, decimal } from "../finance/ledger";
@@ -37,7 +46,7 @@ export function Picture({ data }: { data: string }) {
       accessibilityLabel="Product photo"
       source={{ uri: "data:image/jpeg;base64," + data }}
       resizeMode="contain"
-      style={{ width: "100%", height: 210 }}
+      style={{ width: "100%", aspectRatio: 1, maxHeight: 260, borderRadius: 8 }}
     />
   ) : null;
 }
@@ -71,6 +80,18 @@ export function Editor({
   const [initial, answer] = useState<string[] | null>(null);
   const change = (k: keyof Form) => (v: string) =>
     set((old) => ({ ...old, [k]: v }));
+  const pristine = useRef(JSON.stringify(d) + image);
+  function cancel() {
+    if (item || JSON.stringify(d) + image === pristine.current) return close();
+    Alert.alert("Discard this want?", "What you typed will not be saved.", [
+      { text: "Keep editing", style: "cancel" },
+      { text: "Discard", style: "destructive", onPress: close },
+    ]);
+  }
+  useHardwareBack(() => {
+    cancel();
+    return true;
+  });
   function submit() {
     if (lock.current) return;
     lock.current = true;
@@ -79,7 +100,7 @@ export function Editor({
   }
   return (
     <Page full>
-      <Action plain title="Cancel" icon="arrow-left" onPress={close} />
+      <BackLink title="Cancel" onPress={cancel} />
       <Title>{item ? "EDIT WANT." : "PAUSE IT."}</Title>
       <Field label="PRODUCT NAME" value={d.name} change={change("name")} />
       <Field label="PRICE (₹)" money value={d.price} change={change("price")} />
@@ -151,7 +172,7 @@ export function Editor({
           {initial && <Five values={initial} change={answer} />}
         </>
       )}
-      <Label>PAUSE. QUESTION. CHOOSE.</Label>
+      <Label color={ink}>PAUSE. QUESTION. CHOOSE.</Label>
       <Action
         icon="check"
         title={

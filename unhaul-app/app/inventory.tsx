@@ -1,7 +1,18 @@
 import { useState } from "react";
 import { Alert } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Page, Title, Label, Copy, Action, Empty, Panel } from "../ui";
+import {
+  Page,
+  Title,
+  Label,
+  Copy,
+  Action,
+  BackLink,
+  Empty,
+  Panel,
+  ink,
+  useHardwareBack,
+} from "../ui";
 import { Back, Field, Choices } from "../finance/components";
 import { useFinance } from "../finance/context";
 import { options, decimal, inr } from "../finance/ledger";
@@ -37,15 +48,19 @@ export default function Inventory() {
     [date, when] = useState(""),
     [limit, more] = useState(20);
   const cats = options(db, "categories");
+  useHardwareBack(() => {
+    if (id === null) return false;
+    set(blank);
+    edit(null);
+    return true;
+  });
   const change = (k: keyof ItemForm) => (s: string) =>
     set((old) => ({ ...old, [k]: s }));
   if (id !== null)
     return (
       <Page full key="editor">
-        <Action
-          plain
+        <BackLink
           title="Cancel"
-          icon="arrow-left"
           onPress={() => {
             set(blank);
             edit(null);
@@ -134,8 +149,8 @@ export default function Inventory() {
       )}
       {list.slice(0, limit).map((p) => (
         <Panel key={p.id}>
-          <Label>
-            {p.category} / {p.condition}
+          <Label color={ink}>
+            {p.category.toUpperCase()} / {p.condition.toUpperCase()}
           </Label>
           <Copy bold size={20}>
             {p.name}
@@ -189,10 +204,10 @@ export default function Inventory() {
                 }}
               />
               {db
-                .getAllSync<{ day: string; id: number }>(
-                  "SELECT day,id FROM uses WHERE item=? ORDER BY day DESC,id DESC LIMIT 10",
-                  p.id,
-                )
+                .getAllSync<{
+                  day: string;
+                  id: number;
+                }>("SELECT day,id FROM uses WHERE item=? ORDER BY day DESC,id DESC LIMIT 10", p.id)
                 .map((u) => (
                   <Action
                     plain
@@ -201,7 +216,7 @@ export default function Inventory() {
                     icon="x"
                     onPress={() =>
                       Alert.alert("Remove this use?", u.day, [
-                        { text: "Cancel" },
+                        { text: "Cancel", style: "cancel" },
                         {
                           text: "Remove",
                           style: "destructive",
@@ -237,12 +252,13 @@ export default function Inventory() {
             plain
             title="Delete item"
             icon="trash-2"
+            tone="danger"
             onPress={() =>
               Alert.alert(
                 "Delete " + p.name + "?",
                 "Its photo, usage and alternative links will be removed. Pauses and activities stay.",
                 [
-                  { text: "Cancel" },
+                  { text: "Cancel", style: "cancel" },
                   {
                     text: "Delete",
                     style: "destructive",

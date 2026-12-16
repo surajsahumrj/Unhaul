@@ -1,7 +1,8 @@
 import { Tabs } from "expo-router";
 import Feather from "@expo/vector-icons/Feather";
 import { View, useWindowDimensions } from "react-native";
-import { ink, paper, lime } from "../../ui";
+import { ink, lime } from "../../ui";
+import { colors, fonts } from "../../theme";
 const routes = [
   ["index", "Home", "home"],
   ["spend", "Spend", "credit-card"],
@@ -16,12 +17,19 @@ export default function Navigation() {
       backBehavior="history"
       screenOptions={{
         headerShown: false,
-        tabBarStyle: { backgroundColor: ink, borderTopWidth: 0 },
+        // Bottom tabs add the system navigation inset (gesture or 3-button).
+        tabBarStyle: {
+          backgroundColor: ink,
+          borderTopWidth: 0,
+          minHeight: 60,
+        },
+        tabBarItemStyle: { minHeight: 52, paddingTop: 4 },
         tabBarAllowFontScaling: true,
-        tabBarShowLabel: width / 5 > 43 * fontScale,
-        tabBarLabelStyle: { fontFamily: "Bold", fontSize: 11 },
+        // Hide labels only when five labels would not fit at this text size.
+        tabBarShowLabel: width / 5 > 46 * fontScale,
+        tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 11 },
         tabBarActiveTintColor: lime,
-        tabBarInactiveTintColor: paper,
+        tabBarInactiveTintColor: colors.mutedOnDark,
         tabBarLabelPosition: "below-icon",
       }}
     >
@@ -38,17 +46,22 @@ export default function Navigation() {
                   name === "pause"
                     ? {
                         backgroundColor: lime,
-                        paddingHorizontal: 12,
-                        paddingVertical: 3,
-                        borderRadius: 5,
+                        paddingHorizontal: 14,
+                        paddingVertical: 4,
+                        borderRadius: 999,
                       }
-                    : undefined
+                    : {
+                        // Non-colour active cue for the selected tab.
+                        borderBottomWidth: 2,
+                        borderColor: focused ? lime : "transparent",
+                        paddingBottom: 2,
+                      }
                 }
               >
                 <Feather
                   name={icon}
                   size={21}
-                  color={name === "pause" ? ink : focused ? lime : paper}
+                  color={name === "pause" ? ink : focused ? lime : colors.mutedOnDark}
                 />
               </View>
             ),

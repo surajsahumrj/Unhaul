@@ -9,8 +9,11 @@ import {
   Action,
   Row,
   Empty,
+  Bar,
+  ink,
   lime,
 } from "../ui";
+import { colors } from "../theme";
 import { Back, Choices, Field } from "../finance/components";
 import { useFinance } from "../finance/context";
 import {
@@ -45,14 +48,16 @@ function Challenge({ run }: { run: Run }) {
   const waiting = spec.steps.length === 7 && rows[n - 1]?.day >= today;
   return (
     <Panel>
-      <Label>
-        {run.title} / {n} OF {spec.steps.length}
+      <Label color={ink}>
+        {run.title.toUpperCase()} / {n} OF {spec.steps.length}
       </Label>
       <Copy>{spec.description}</Copy>
-      <Copy size={13}>Started {stamp(run.started)}</Copy>
+      <Copy size={13} color={colors.muted}>
+        Started {stamp(run.started)}
+      </Copy>
       {rows.map((r) => (
         <Copy key={r.step} size={14}>
-          ✓ {r.day} · {spec.steps[r.step - 1]}
+          Done {r.day} · {spec.steps[r.step - 1]}
           {r.note ? " — " + r.note : ""}
         </Copy>
       ))}
@@ -71,6 +76,7 @@ function Challenge({ run }: { run: Run }) {
         </>
       ) : (
         <>
+          <Bar ratio={n / spec.steps.length} />
           {waiting ? (
             <Copy bold>Next check-in opens tomorrow.</Copy>
           ) : (
@@ -104,13 +110,14 @@ function Challenge({ run }: { run: Run }) {
           )}
           <Action
             plain
+            icon="x-circle"
             title="End early"
             onPress={() =>
               Alert.alert(
                 "End this challenge?",
                 "Your existing milestones stay in History.",
                 [
-                  { text: "Keep going" },
+                  { text: "Keep going", style: "cancel" },
                   {
                     text: "End",
                     onPress: () =>
@@ -158,7 +165,7 @@ export default function Challenges() {
       {tab === "Explore" ? (
         <>
           <Panel backgroundColor={lime}>
-            <Label>21-Day Pause</Label>
+            <Label color={ink}>21-DAY PAUSE</Label>
             <Copy>
               Choose a want, reflect at seven milestones and decide after 21
               days. Essential needs can go ahead.
@@ -169,7 +176,7 @@ export default function Challenges() {
             <Panel key={c.title}>
               <Copy bold>{c.title}</Copy>
               <Copy>{c.description}</Copy>
-              <Label>
+              <Label color={colors.muted}>
                 {c.steps.length === 7
                   ? "ONE CHECK-IN PER DAY · MISSED DAYS ARE OK"
                   : "THREE PRIVATE MILESTONES"}

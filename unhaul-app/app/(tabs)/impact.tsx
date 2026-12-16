@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { BrandHeader, Page, Label, Title, Action } from "../../ui";
+import { Page, Label, Title, Action, ink } from "../../ui";
 import { useFinance } from "../../finance/context";
 import { metrics } from "../../impact/analytics";
 import { Figures, Triggers } from "../../impact/charts";
@@ -8,9 +8,9 @@ export default function Impact() {
   const m = metrics(db);
   return (
     <Page>
-      <BrandHeader label="IMPACT" />
+      <Label>UNHAUL / RETHINK</Label>
       <Title>RETHINK IT.</Title>
-      <Label>YOUR IMPACT / ALL TIME</Label>
+      <Label color={ink}>YOUR IMPACT / ALL TIME</Label>
       <Figures m={m}>
         <Action
           title="UNHAUL receipts"

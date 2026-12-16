@@ -1,6 +1,7 @@
 import { Artwork } from "../Artwork";
 import { useState, useEffect } from "react";
-import { View, BackHandler, Pressable } from "react-native";
+import { View, BackHandler, Pressable, useWindowDimensions } from "react-native";
+import { colors } from "../theme";
 import {
   Page,
   Action,
@@ -8,8 +9,8 @@ import {
   Title,
   Label,
   Mark,
-  Wordmark,
-  colors,
+  Logo,
+  Statement,
   Row,
   NameField,
   lime,
@@ -18,7 +19,7 @@ import {
 } from "../ui";
 import { usePrefs } from "../preferences";
 const slides = [
-  ["", "Pause. Question. Choose."],
+  ["UNHAUL.", "Pause. Question. Choose."],
   [
     "DON’T BUY\nTHE HYPE.",
     "A flash sale. A haul video. A sudden urge. Take a breath and ask what made you want it.",
@@ -38,6 +39,7 @@ const slides = [
 ];
 export default function Welcome() {
   const [i, go] = useState(0);
+  const { width } = useWindowDimensions();
   const [name, change] = useState("");
   const { prefs, save, busy } = usePrefs();
   useEffect(() => {
@@ -48,7 +50,7 @@ export default function Welcome() {
     });
     return () => sub.remove();
   }, [i]);
-  const dark = i === 2;
+  const dark = i === 0 || i === 2;
   const color = dark ? paper : ink;
   const finish = (value: string) =>
     save({ ...prefs, complete: true, name: value.trim() });
@@ -56,23 +58,42 @@ export default function Welcome() {
     <Page key={i} dark={dark} full>
       <Row>
         <Label color={color}>
-          {i === 0 ? "CYCLE BREAKER" : i === 4 ? "PROFILE" : "0" + i + " / 03"}
+          {i === 0
+            ? "TRACK. PAUSE. RETHINK."
+            : i === 4
+              ? "ALMOST THERE"
+              : "0" + i + " / 03"}
         </Label>
         {i < 4 && (
           <Pressable
             accessibilityRole="button"
+            accessibilityLabel="Skip intro"
             onPress={() => go(4)}
-            style={{ paddingVertical: 16 }}
+            hitSlop={8}
+            style={{ minHeight: 48, justifyContent: "center" }}
           >
             <Label color={color}>SKIP INTRO →</Label>
           </Pressable>
         )}
       </Row>
       <View style={{ flex: 1, justifyContent: "center", gap: 18 }}>
-        {dark ? <Mark size={132} /> : <Wordmark width={i ? 132 : 320} />}
-        {(i === 1 || i === 3) && <Artwork reuse={i === 3} />}
-        {i > 0 && <Title dark={dark}>{slides[i][0]}</Title>}
-        <Copy color={color} size={18}>
+        {i === 0 ? (
+          <Mark size={Math.min(200, width * 0.5)} />
+        ) : i === 4 ? (
+          <Logo width={Math.min(220, width * 0.6)} />
+        ) : dark ? (
+          <Mark size={120} />
+        ) : (
+          <View style={{ alignSelf: "flex-start", transform: [{ rotate: "-8deg" }] }}>
+            <Artwork reuse={i === 3} />
+          </View>
+        )}
+        {i === 0 ? (
+          <Statement color={paper}>{slides[i][0]}</Statement>
+        ) : (
+          <Title dark={dark}>{slides[i][0]}</Title>
+        )}
+        <Copy color={dark ? colors.mutedOnDark : ink} size={17}>
           {slides[i][1]}
         </Copy>
         {i === 4 && <NameField value={name} change={change} />}
@@ -85,7 +106,9 @@ export default function Welcome() {
               style={{
                 flex: 1,
                 height: 5,
-                backgroundColor: n <= i ? (dark ? lime : ink) : colors.divider,
+                borderRadius: 3,
+                backgroundColor:
+                  n <= i ? (dark ? lime : ink) : dark ? colors.trackOnDark : colors.track,
               }}
             />
           ))}
@@ -110,7 +133,9 @@ export default function Welcome() {
           onPress={() => finish("")}
         />
       ) : (
-        <Label color={color}>NO ACCOUNT REQUIRED</Label>
+        <Label color={dark ? colors.mutedOnDark : colors.muted}>
+          NO ACCOUNT REQUIRED · WORKS OFFLINE
+        </Label>
       )}
     </Page>
   );

@@ -1,6 +1,6 @@
 {
   "name": "unhaul-app",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "description": "",
   "main": "expo-router/entry",
   "directories": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "start": "expo start --go",
-    "test": "node --experimental-strip-types --test storage.test.mjs finance.test.mjs pause.test.mjs impact.test.mjs release.test.mjs auth.test.mjs sync.test.mjs",
+    "test": "node --experimental-strip-types --test storage.test.mjs finance.test.mjs pause.test.mjs impact.test.mjs release.test.mjs auth.test.mjs sync.test.mjs brand.test.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },

@@ -1,17 +1,20 @@
-import { TextInput, Pressable, View } from "react-native";
+import { Pressable, View, useWindowDimensions } from "react-native";
 import { router } from "expo-router";
+import Feather from "@expo/vector-icons/Feather";
 import {
-  colors,
   Copy,
   Label,
   Panel,
   Row,
   Empty,
-  Action,
+  Bar,
+  BackLink,
+  Input,
   ink,
   lime,
   paper,
 } from "../ui";
+import { colors, fluid, radius, type } from "../theme";
 import { Entry, inr, report, shift } from "./ledger";
 import { useFinance } from "./context";
 export function Field({
@@ -21,6 +24,7 @@ export function Field({
   money = false,
   max = 80,
   hint = "",
+  error,
 }: {
   label: string;
   value: string;
@@ -28,31 +32,19 @@ export function Field({
   money?: boolean;
   max?: number;
   hint?: string;
+  error?: string;
 }) {
   return (
-    <View style={{ gap: 6 }}>
-      <Label>{label}</Label>
-      <TextInput
-        accessibilityLabel={label}
-        value={value}
-        onChangeText={change}
-        keyboardType={money ? "decimal-pad" : "default"}
-        maxLength={max}
-        placeholder={hint}
-        placeholderTextColor={colors.textSecondary}
-        multiline={max === 500}
-        style={{
-          fontFamily: "Body",
-          fontSize: 17,
-          color: ink,
-          padding: 12,
-          borderWidth: 1.5,
-          borderColor: colors.border,
-          borderRadius: 5,
-          minHeight: 52,
-        }}
-      />
-    </View>
+    <Input
+      label={label}
+      value={value}
+      change={change}
+      keyboardType={money ? "decimal-pad" : "default"}
+      max={max}
+      hint={hint}
+      multiline={max === 500}
+      error={error}
+    />
   );
 }
 export function Choices({
@@ -67,132 +59,143 @@ export function Choices({
   change: (v: string) => void;
 }) {
   return (
-    <View style={{ gap: 9 }}>
-      <Label>{label}</Label>
-      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 7 }}>
-        {items.map((item) => (
-          <Pressable
-            key={item}
-            accessibilityRole="button"
-            accessibilityState={{ selected: item === value }}
-            onPress={() => change(item)}
-            style={{
-              borderWidth: 1,
-              borderColor: colors.border,
-              borderRadius: 4,
-              paddingHorizontal: 12,
-              minHeight: 48,
-              justifyContent: "center",
-              backgroundColor: item === value ? lime : paper,
-              maxWidth: "100%",
-            }}
-          >
-            <Copy size={14} bold={item === value}>
-              {item}
-            </Copy>
-          </Pressable>
-        ))}
+    <View style={{ gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel={label}>
+      <Label color={ink}>{label}</Label>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+        {items.map((item) => {
+          const selected = item === value;
+          return (
+            <Pressable
+              key={item}
+              accessibilityRole="radio"
+              accessibilityLabel={item}
+              accessibilityState={{ selected, checked: selected }}
+              onPress={() => change(item)}
+              style={({ pressed }) => ({
+                borderWidth: 1.5,
+                borderColor: ink,
+                borderRadius: radius.pill,
+                paddingHorizontal: 14,
+                minHeight: 44,
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 6,
+                backgroundColor: selected ? ink : pressed ? lime : "transparent",
+                maxWidth: "100%",
+              })}
+            >
+              {selected && (
+                <Feather accessible={false} name="check" size={15} color={lime} />
+              )}
+              <Copy size={14} bold={selected} color={selected ? paper : ink}>
+                {item}
+              </Copy>
+            </Pressable>
+          );
+        })}
       </View>
     </View>
   );
 }
 export function Month() {
   const { month, select, today } = useFinance();
-  return (
-    <Row>
-      {[-1, 0, 1].map((d) => (
-        <Pressable
-          key={d}
-          accessibilityRole="button"
-          accessibilityLabel={
-            d === 0
-              ? "Go to current month"
-              : d < 0
-                ? "Previous month"
-                : "Next month"
-          }
-          onPress={() =>
-            select(
-              d && shift(month, d) !== today.slice(0, 7) ? shift(month, d) : "",
-            )
-          }
-          style={{
-            minWidth: 48,
-            minHeight: 48,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor: d ? ink : paper,
-          }}
-        >
-          {d ? (
-            <Copy color={lime} bold size={20}>
-              {d < 0 ? "←" : "→"}
-            </Copy>
-          ) : (
-            <>
-              <Copy bold>
-                {new Date(month + "-01T12:00:00").toLocaleDateString("en-IN", {
-                  month: "long",
-                  year: "numeric",
-                })}
-              </Copy>
-              {month !== today.slice(0, 7) && <Label>BACK TO THIS MONTH</Label>}
-            </>
-          )}
-        </Pressable>
-      ))}
-    </Row>
-  );
-}
-type Report = ReturnType<typeof report>;
-function Bar({ ratio, dark = false }: { ratio: number; dark?: boolean }) {
-  return (
-    <View
-      style={{
-        height: 9,
-        backgroundColor: dark ? colors.track : colors.trackLight,
-      }}
+  const current = month === today.slice(0, 7);
+  const go = (d: number) =>
+    select(shift(month, d) !== today.slice(0, 7) ? shift(month, d) : "");
+  const arrow = (d: number) => (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={d < 0 ? "Previous month" : "Next month"}
+      onPress={() => go(d)}
+      style={({ pressed }) => ({
+        width: 48,
+        height: 48,
+        borderRadius: radius.sm,
+        alignItems: "center",
+        justifyContent: "center",
+        backgroundColor: pressed ? lime : ink,
+      })}
     >
-      <View
-        style={{
-          height: 9,
-          width: `${Math.min(100, ratio * 100)}%`,
-          backgroundColor: dark ? lime : ink,
-        }}
-      />
+      {({ pressed }) => (
+        <Feather
+          accessible={false}
+          name={d < 0 ? "chevron-left" : "chevron-right"}
+          size={22}
+          color={pressed ? ink : lime}
+        />
+      )}
+    </Pressable>
+  );
+  return (
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 10 }}>
+      {arrow(-1)}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={
+          current ? "Current month" : "Go back to the current month"
+        }
+        disabled={current}
+        onPress={() => select("")}
+        style={{ flex: 1, minHeight: 48, justifyContent: "center", alignItems: "center" }}
+      >
+        <Copy bold size={16} align="center">
+          {new Date(month + "-01T12:00:00").toLocaleDateString("en-IN", {
+            month: "long",
+            year: "numeric",
+          })}
+        </Copy>
+        {!current && <Label>TAP FOR THIS MONTH</Label>}
+      </Pressable>
+      {arrow(1)}
     </View>
   );
 }
+type Report = ReturnType<typeof report>;
 export function Summary({ data }: { data: Report }) {
   const { spent, income, limit, remaining } = data;
+  const { width } = useWindowDimensions();
+  const figure = inr(spent);
+  const big = fluid(width, type.figure.small, type.figure.large, 0.1);
   return (
     <>
-      <Copy display size={inr(spent).length > 9 ? 29 : 46} color={paper}>
-        {inr(spent)}
+      <Copy display size={figure.length > 10 ? type.figure.small : big} color={paper}>
+        {figure}
       </Copy>
-      <Bar dark ratio={limit ? spent / limit : 0} />
+      <Bar
+        dark
+        ratio={limit ? spent / limit : 0}
+        color={remaining !== null && remaining < 0 ? colors.white : lime}
+      />
       {remaining === null ? (
-        <Copy color={paper}>No monthly budget set</Copy>
+        <Copy color={colors.mutedOnDark}>No monthly budget set</Copy>
       ) : (
         <>
-          <Copy color={paper}>
+          <Copy color={colors.mutedOnDark}>
             {((spent / limit) * 100).toLocaleString("en-IN", {
               maximumFractionDigits: 1,
             })}
-            % of {inr(limit)} used
+            % of {inr(limit)} budget used
           </Copy>
           <Copy color={lime} bold>
             {inr(Math.abs(remaining))}{" "}
-            {remaining < 0 ? "above budget" : "remaining"}
+            {remaining < 0 ? "over budget" : "left this month"}
           </Copy>
         </>
       )}
-      <Row>
-        <Label color={paper}>INCOME</Label>
-        <Copy color={paper} bold>
-          {inr(income)}
-        </Copy>
-      </Row>
+      <View
+        style={{
+          borderTopWidth: 1,
+          borderColor: colors.trackOnDark,
+          paddingTop: 10,
+        }}
+      >
+        <Row>
+          <Label color={colors.mutedOnDark}>INCOME THIS MONTH</Label>
+          <Copy color={paper} bold>
+            {inr(income)}
+          </Copy>
+        </Row>
+      </View>
     </>
   );
 }
@@ -209,7 +212,7 @@ export function Breakdown({ data }: { data: Report }) {
     <>
       {[data.types, data.groups, data.triggers].map((map, i) => (
         <Panel key={i}>
-          <Label>
+          <Label color={ink}>
             {
               [
                 "SPENDING BY CHOICE",
@@ -236,42 +239,68 @@ export function Breakdown({ data }: { data: Report }) {
 }
 export function Transactions({ rows }: { rows: Entry[] }) {
   return (
-    <View>
-      {rows.map((r) => (
-        <Pressable
-          key={r.id}
-          accessibilityRole="button"
-          onPress={() =>
-            router.push({ pathname: "/entry", params: { id: r.id } })
-          }
-          style={({ pressed }) => ({
-            paddingVertical: 14,
-            borderTopWidth: 1,
-            borderColor: colors.border,
-            backgroundColor: pressed ? lime : paper,
-            gap: 6,
-          })}
-        >
-          <Row>
-            <Copy bold>{r.name}</Copy>
-            <Copy bold>
-              {r.kind === "income" ? "+" : "−"}
-              {inr(r.amount)} ›
+    <View style={{ borderTopWidth: 1, borderColor: colors.hairline }}>
+      {rows.map((r) => {
+        const income = r.kind === "income";
+        const amount = (income ? "+" : "−") + inr(r.amount);
+        return (
+          <Pressable
+            key={r.id}
+            accessibilityRole="button"
+            accessibilityLabel={`${r.name}, ${income ? "income" : "expense"} ${inr(r.amount)}, ${r.date}`}
+            accessibilityHint="Opens the transaction"
+            onPress={() =>
+              router.push({ pathname: "/entry", params: { id: r.id } })
+            }
+            style={({ pressed }) => ({
+              paddingVertical: 12,
+              paddingHorizontal: 4,
+              minHeight: 56,
+              borderBottomWidth: 1,
+              borderColor: colors.hairline,
+              backgroundColor: pressed ? lime : "transparent",
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 12,
+            })}
+          >
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                alignItems: "center",
+                justifyContent: "center",
+                backgroundColor: income ? lime : ink,
+              }}
+            >
+              <Feather
+                accessible={false}
+                name={income ? "arrow-down-left" : "arrow-up-right"}
+                size={18}
+                color={income ? ink : lime}
+              />
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Copy bold>{r.name}</Copy>
+              <Copy size={13} color={colors.muted}>
+                {r.date} · {r.category || "Income"}
+                {r.classification ? " · " + r.classification : ""}
+              </Copy>
+            </View>
+            <Copy bold color={income ? colors.success : ink}>
+              {amount}
             </Copy>
-          </Row>
-          <Copy size={13}>
-            {r.date} · {r.category || "Income"}{" "}
-            {r.classification ? " / " + r.classification : ""}
-          </Copy>
-        </Pressable>
-      ))}
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
 export function Recent({ rows }: { rows: Entry[] }) {
   return (
     <>
-      <Label>RECENT ACTIVITY</Label>
+      <Label color={ink}>RECENT ACTIVITY</Label>
       {rows.length ? (
         <Transactions rows={rows.slice(0, 4)} />
       ) : (
@@ -285,10 +314,7 @@ export function Recent({ rows }: { rows: Entry[] }) {
 }
 export function Back() {
   return (
-    <Action
-      plain
-      title="Back"
-      icon="arrow-left"
+    <BackLink
       onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
     />
   );

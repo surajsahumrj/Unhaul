@@ -48,3 +48,15 @@ personal/model.ts handles participation, inventory, export and reset. Pause roun
 Guest mode retains the original unhaul.db and preference key; it never queues cloud uploads. Each authenticated UUID maps to a separate SQLite file and preference key. SQLite v5 adds per-row sync IDs, an offline change queue, tombstones, conflict versions and an owner lock. Account data is queued only in that account's database. Cloud pulls run with trigger suppression to avoid echoing remote writes. Conflicts use a deterministic last-writer-wins tuple of modification time and device ID. Preferences use the same ordering. Photos are uploaded to the private unhaul-private-photos bucket under the account UUID. Supabase Auth sessions use expo-secure-store. Never embed a service-role key.
 
 The single SQL migration in supabase/migrations creates account-owned tables, RLS policies and the private photo bucket. It has not been applied or tested against the live project yet. Direct two-account API isolation checks and native sign-in/link flows remain release gates. Local SQLite and queue behavior are covered by automated tests; that is not proof of deployed RLS.
+
+## Pre-release audit additions (rc.2)
+- **Design tokens.** `theme.ts` is the only place that defines colours, fonts, type sizes, spacing, radius and touch sizes. `ui.tsx` re-exports `ink`, `lime` and `paper` aliases for older screens. Screens import components, not raw values.
+- **Startup.** `app/_layout.tsx` waits for fonts *or* a font error, and for auth readiness, behind a branded splash. A font failure falls back to system fonts instead of blocking. The root error boundary uses system text so it renders even without fonts.
+- **Auth errors.** `auth/errors.ts#friendlyAuthError` turns Supabase and network failures into user-facing sentences. Screens never render raw error messages.
+- **Sync scheduling.** `finance/context.tsx` debounces write-triggered cloud sync by 2 s (`syncDelayMs`). A manual "Sync now" bypasses the delay.
+- **In-screen editors.** The want and inventory editors are component state inside their routes. `useHardwareBack` (ui.tsx) catches Android back to close them, and a changed new-want draft asks before it is discarded.
+- **Export.** `personal/model.ts#exportData` reports `schema: 5`, matching SQLite `user_version` 5.
+- **Erase while signed in.** `reset()` deletes through the SQLite sync triggers, so every removed row, including foreign-key cascades, is queued as a cloud delete for the next sync (covered by `auth.test.mjs`).
+- **Brand assets.** `scripts/generate-brand-assets.py` derives every launcher, splash and in-app image from the two official PNGs. `brand.test.mjs` checks them.
+
+Security review and open risks: [pre-release audit 06](pre-release-audit/06_SECURITY_AND_DATABASE_AUDIT.md).

@@ -286,7 +286,7 @@ export function reset(db: DB) {
   });
 }
 export function* exportData(db: DB, preferences: unknown) {
-  yield '{"schema":4,"preferences":' + JSON.stringify(preferences);
+  yield '{"schema":5,"preferences":' + JSON.stringify(preferences);
   for (const table of tables) {
     yield ',"' + table + '":[';
     let cursor = 0;

@@ -82,3 +82,11 @@ Reviewed the master specification, campaign, previous implementation and reports
 
 ## Final identity • 16 December 2026
 Created recovery branch backup/pre-final-brand-a4b3ddd. Preserved both supplied masters and downsampled local artwork with alpha weighting. Replaced temporary marks, centralised navy and applied the official identity across launch, onboarding, authentication, tabs and receipt export. An isolated Android prebuild revealed a default blue theme value. Set Expo primaryColor to navy and verified the regenerated resources. No APK or publication.
+
+## Pre-release audit • 16 December 2026
+Started from commit a4b3ddd, tagged locally as `pre-audit-checkpoint-2026-12-16`. Every tracked file was reviewed ([inventory](pre-release-audit/01_PROJECT_INVENTORY.md)). No dependencies were added, removed or upgraded. Only the root version string in package-lock.json changed. Brand assets were generated with Python 3 and Pillow from the official PNGs (`scripts/generate-brand-assets.py`).
+- Added `theme.ts`, `auth/errors.ts`, `brand.test.mjs`, the brand script and `assets/branding/`. Regenerated the launcher, adaptive, monochrome, notification, splash and favicon assets.
+- Reworked `ui.tsx` and `finance/components.tsx` on the tokens. Updated every route for the brand, copy, accessibility and the fixes listed in [code review](pre-release-audit/02_CODE_REVIEW.md).
+- Removed the unused `Guide.tsx` and `assets/pause.png`.
+- app.json changes: navy splash and adaptive background, monochrome icon, favicon, portrait orientation, `primaryColor`, versionCode 2. package.json is now 1.0.0-rc.2.
+- Verification used Linux, Node 22.23.5, the Node test suites, `expo export`, a throwaway `expo prebuild` and a throwaway react-native-web preview for screenshots and scripted flows. The preview packages were installed only in that scratch copy. No EAS build was run, and no APK or AAB was made.

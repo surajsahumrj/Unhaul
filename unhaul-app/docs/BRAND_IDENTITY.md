@@ -18,12 +18,12 @@ The connected UN and return arrow interrupt the buying cycle. The full wordmark 
 ![Official full logo](../assets/branding/wordmark.png)
 
 ## Colour and type
-Use ui.tsx for interface colours. Deep Navy #1F253D anchors text, navigation, panels, borders and native backgrounds. Acid Lime #C5F040 marks actions, current states and progress. Warm Beige #F4EBDD is the page background. White #FFFFFF supports receipt and secondary surfaces. Use navy text on lime. Render errors and positive feedback with text as well as colour. The supplied artwork retains its embedded colours, including #C3DA45 and #1E253D.
+Use theme.ts for interface colours. Deep Navy #1F253D anchors text, navigation, panels, borders and native backgrounds. Acid Lime #C5F040 marks actions, current states and progress. Warm Beige #F4EBDD is the page background. White #FFFFFF supports receipt and secondary surfaces. Use navy text on lime. Render errors and positive feedback with text as well as colour. The supplied artwork retains its embedded colours, including #C3DA45 and #1E253D.
 
 Use Anton for campaign headlines and Montserrat for body, numeric and control text. Keep the wordmark as an image. Text should remain scalable.
 
 ## Placement and space
-Use Wordmark on Welcome, light onboarding pages, Home, section headers, account and password screens, About and receipt. Use Mark on navy during launch, dark onboarding, Home and the Profile badge. Retain conventional icons for navigation. Prefer a clear margin of one fifth of the displayed artwork height around the logo and keep the arrow unobstructed. Let the header wrap when space is tight. Both components use contain fitting, original aspect ratios and local sources. Keep related text accessible without relying on the lime shape alone.
+Use Logo on Welcome, light onboarding pages, Home, section headers, account and password screens, About and receipt. Use Mark on navy during launch, dark onboarding, Home and the Profile badge. Retain conventional icons for navigation. Prefer a clear margin of one fifth of the displayed artwork height around the logo and keep the arrow unobstructed. Let the header wrap when space is tight. Both components use contain fitting, original aspect ratios and local sources. Keep related text accessible without relying on the lime shape alone.
 
 Never rotate, stretch, trace, crop, split, retype or tint the artwork. Avoid shadows, gradients and placing the full logo on navy. Only the two system masks use white silhouette pixels. Preserve their alpha geometry.
 

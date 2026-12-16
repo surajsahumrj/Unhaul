@@ -1,28 +1,29 @@
-import { Alert, Switch, Modal, View, ActivityIndicator } from "react-native";
+import { Alert, Modal, View, ActivityIndicator } from "react-native";
 import { useState } from "react";
 import { Directory, FileMode } from "expo-file-system";
 import { usePrefs } from "../preferences";
 import {
-  BrandHeader,
+  Toggle,
   Page,
   Title,
   Label,
   Copy,
   Action,
-  Row,
   Panel,
-  lime,
   ink,
   paper,
 } from "../ui";
 import { Back } from "../finance/components";
 import { useFinance } from "../finance/context";
+import { useAuth } from "../auth/context";
+import { colors } from "../theme";
 import { exportData, reset } from "../personal/model";
 import { sync } from "../personal/notifications";
 export default function Privacy() {
   const { prefs, save, busy } = usePrefs(),
     { db, refresh, select } = useFinance();
   const [loading, set] = useState(false);
+  const { user } = useAuth();
   async function download() {
     set(true);
     try {
@@ -83,43 +84,48 @@ export default function Privacy() {
   return (
     <Page full>
       <Back />
-      <BrandHeader label="PRIVACY" />
       <Title>YOUR DATA.</Title>
-      <Copy>
-        Records stay in this app on your device. There is no UNHAUL account,
-        cloud sync or recovery service. Your phone lock helps keep your data
-        private.
-      </Copy>
+      {user ? (
+        <Copy>
+          You are signed in as {user.email ?? "your account"}. Records are saved
+          on this phone and backed up privately to your account, where only you
+          can read them. Guest records on this phone stay separate and are never
+          uploaded.
+        </Copy>
+      ) : (
+        <Copy>
+          You are using Guest mode. Records stay in this app on this phone and
+          are not backed up anywhere. Your phone lock helps keep them private.
+          Create an account in Profile if you want a private cloud backup.
+        </Copy>
+      )}
       <Panel>
         {(["discreet", "mask"] as const).map((key, i) => {
           const title = i
             ? "Hide receipt details by default"
             : "Keep Home discreet";
           return (
-            <Row key={key}>
-              <Copy bold>{title}</Copy>
-              <Switch
-                accessibilityLabel={title}
-                disabled={busy}
-                value={!!prefs[key]}
-                trackColor={{ true: lime }}
-                thumbColor={ink}
-                onValueChange={(value) => save({ ...prefs, [key]: value })}
-              />
-            </Row>
+            <Toggle
+              key={key}
+              label={title}
+              disabled={busy}
+              value={!!prefs[key]}
+              change={(value) => save({ ...prefs, [key]: value })}
+            />
           );
         })}
-        <Copy size={13}>
+        <Copy size={13} color={colors.muted}>
           Discreet Home hides your greeting, financial details, products and
           activity. Other screens remain accessible. Receipt privacy starts new
           previews without names, dates or amounts.
         </Copy>
       </Panel>
-      <Label>PORTABLE JSON</Label>
+      <Label color={ink}>EXPORT A COPY</Label>
       <Copy>
-        The full export includes your name, notes, photos, financial records and
-        preferences. It is unencrypted. Choose a private local folder. There is
-        no in-app import yet.
+        Saves everything as a JSON file: your name, notes, photos, financial
+        records and preferences. The file is not encrypted, so anyone who can
+        open it can read your personal information. Choose a private folder and
+        don’t share it. There is no in-app import yet.
       </Copy>
       <Action
         title="Export all records"
@@ -128,18 +134,25 @@ export default function Privacy() {
           Alert.alert(
             "Save private data outside the app?",
             "Other apps with folder access may read this file.",
-            [{ text: "Cancel" }, { text: "Choose folder", onPress: download }],
+            [
+              { text: "Cancel", style: "cancel" },
+              { text: "Choose folder", onPress: download },
+            ],
           )
         }
       />
+      <Label color={colors.danger}>DANGER ZONE</Label>
       <Action
-        plain
-        title="Erase data & reset"
+        tone="danger"
+        title={user ? "Erase this account’s data" : "Erase Guest data & reset"}
         icon="trash-2"
         onPress={() =>
           Alert.alert(
             "Erase all UNHAUL data?",
-            "This permanently deletes your local records, photos, saved receipts, challenge history, goals and settings. Reminders will be cancelled. Copies you exported or shared remain outside the app.",
+            (user
+              ? "This permanently deletes this account’s records, photos, saved receipts, challenge history, goals and settings on this phone AND in your cloud backup the next time it syncs. "
+              : "This permanently deletes your Guest records, photos, saved receipts, challenge history, goals and settings on this phone. ") +
+              "Reminders will be cancelled. This cannot be undone. Copies you exported or shared remain outside the app.",
             [
               { text: "Cancel", style: "cancel" },
               {
@@ -160,8 +173,8 @@ export default function Privacy() {
             backgroundColor: paper,
           }}
         >
-          <ActivityIndicator color={ink} />
-          <Copy>Updating your data…</Copy>
+          <ActivityIndicator color={ink} size="large" />
+          <Copy>Working on your data… please keep UNHAUL open.</Copy>
         </View>
       </Modal>
     </Page>
