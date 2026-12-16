@@ -1,19 +1,20 @@
 import { usePrefs } from "../preferences";
 import { useState } from "react";
-import { Alert, Pressable, Switch } from "react-native";
+import { Alert, Pressable, View } from "react-native";
+import Feather from "@expo/vector-icons/Feather";
+import { colors } from "../theme";
 import { Back } from "../finance/components";
 import { useFinance } from "../finance/context";
 import {
+  Toggle,
   Page,
   Label,
   Title,
   Panel,
-  Row,
   Action,
   Copy,
   Empty,
   ink,
-  lime,
 } from "../ui";
 import { stamp, useWrite } from "../pause/shared";
 import {
@@ -76,6 +77,7 @@ export default function Receipts() {
             <Pressable
               key={i}
               accessibilityRole="checkbox"
+              accessibilityLabel={line.name}
               accessibilityState={{ checked: !excluded.includes(i) }}
               onPress={() =>
                 exclude(
@@ -86,43 +88,46 @@ export default function Receipts() {
               }
               style={{
                 minHeight: 48,
-                justifyContent: "center",
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 12,
                 borderBottomWidth: 1,
+                borderColor: colors.hairline,
               }}
             >
-              <Copy bold>
-                {excluded.includes(i) ? "−  " : "✓  "}
-                {line.name}
-              </Copy>
+              <Feather
+                accessible={false}
+                name={excluded.includes(i) ? "square" : "check-square"}
+                size={22}
+                color={ink}
+              />
+              <View style={{ flex: 1 }}>
+                <Copy bold={!excluded.includes(i)}>{line.name}</Copy>
+              </View>
             </Pressable>
           ))}
           <Panel>
             {(["names", "prices", "date"] as (keyof Privacy)[]).map(
               (key, i) => (
-                <Row key={key}>
-                  <Copy>
-                    {
-                      [
-                        "Show product names",
-                        "Show amounts and total",
-                        "Show receipt date",
-                      ][i]
-                    }
-                  </Copy>
-                  <Switch
-                    accessibilityLabel={"Show " + key}
-                    value={show[key]}
-                    trackColor={{ true: lime }}
-                    thumbColor={ink}
-                    onValueChange={(v) => change({ ...show, [key]: v })}
-                  />
-                </Row>
+                <Toggle
+                  key={key}
+                  bold={false}
+                  label={
+                    [
+                      "Show product names",
+                      "Show amounts and total",
+                      "Show receipt date",
+                    ][i]
+                  }
+                  value={show[key]}
+                  change={(v) => change({ ...show, [key]: v })}
+                />
               ),
             )}
           </Panel>
           {slip.lines.length ? (
             <>
-              <Label>IMAGE PREVIEW</Label>
+              <Label color={ink}>IMAGE PREVIEW</Label>
               <Ticket key={JSON.stringify(slip)} slip={slip} />
               <Action
                 plain
@@ -144,13 +149,14 @@ export default function Receipts() {
             <Action
               plain
               icon="trash-2"
+              tone="danger"
               title="Delete this saved copy"
               onPress={() =>
                 Alert.alert(
                   "Remove this receipt?",
                   "Product decisions will stay unchanged.",
                   [
-                    { text: "Cancel" },
+                    { text: "Cancel", style: "cancel" },
                     {
                       text: "Delete",
                       style: "destructive",
@@ -178,8 +184,8 @@ export default function Receipts() {
           detail="UNHAUL IT and REUSE INSTEAD decisions will appear here."
         />
       )}
-      <Label>RECEIPT HISTORY / {history.length}</Label>
-      <Copy size={13}>
+      <Label color={ink}>RECEIPT HISTORY / {history.length}</Label>
+      <Copy size={13} color={colors.muted}>
         Saved copies keep the visible details even if a product is later
         deleted. Remove copies here separately.
       </Copy>

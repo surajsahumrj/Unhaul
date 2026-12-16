@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Action, Panel, Label, Copy, lime } from "../ui";
+import { Action, Panel, Label, Copy, ink, lime } from "../ui";
+import { colors } from "../theme";
 import { Field, Choices } from "../finance/components";
 import { inr } from "../finance/ledger";
 import { useFinance, useReport } from "../finance/context";
@@ -86,12 +87,12 @@ export function Journey({
           </Copy>
         </Panel>
       )}
-      <Label>CHECK-INS / {done.length} OF 7 REFLECTED</Label>
+      <Label color={ink}>CHECK-INS / {done.length} OF 7 REFLECTED</Label>
       {milestones.map(([day, prompt]) => {
         const key = String(day);
         return day > t.day ? (
-          <Copy key={day} size={13}>
-            Day {day} · {prompt}
+          <Copy key={day} size={13} color={colors.muted}>
+            Day {day} opens later · {prompt}
           </Copy>
         ) : (
           <Panel
@@ -99,7 +100,7 @@ export function Journey({
             backgroundColor={done.includes(day) ? lime : undefined}
           >
             <Label>
-              DAY {day} {done.includes(day) ? "✓ REFLECTED" : ""}
+              DAY {day} {done.includes(day) ? "· REFLECTED" : ""}
             </Label>
             <Copy>{prompt}</Copy>
             {day === 1 && (
@@ -140,7 +141,7 @@ export function Journey({
           </Panel>
         );
       })}
-      <Label>FIVE-QUESTION PAUSE</Label>
+      <Label color={ink}>FIVE-QUESTION PAUSE</Label>
       {["Initial", "Final"].map((key) => (
         <Panel key={key}>
           <Action

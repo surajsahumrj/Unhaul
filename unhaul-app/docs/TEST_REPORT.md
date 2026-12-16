@@ -1,3 +1,14 @@
+# Release candidate verification • v1.0.0-rc.2
+16 December 2026 • Linux container • Node 22.23.5 • Expo SDK 58.1.3. Full matrix: [pre-release audit 08](pre-release-audit/08_COMPLETE_TEST_REPORT.md).
+
+- TypeScript (strict, `--noUnusedLocals`) and ESLint passed. **50/50** Node tests passed (46 before the audit; added 3 brand-asset tests and 1 account-reset sync test; the export test now asserts schema 5).
+- `expo export --platform android` bundled 1,523 modules into a 4,022,114-byte Hermes bundle with 33 assets. A string scan found no JWT, service-role key, admin text, DEV CLOCK or placeholder text.
+- `npm audit`: 6 moderate advisories, 0 high or critical (css-what via react-native-svg; minimatch in Expo build tooling). `--force` was not used.
+- expo-doctor: 18/20. Two checks were blocked because the Expo API hosts are not reachable from this environment; re-run on Windows.
+- Throwaway prebuild: permissions, backup rules, adaptive and monochrome icon, navy splash and versionCode 2 confirmed.
+- Web-preview flows (react-native-web, Chromium, not native): 23/23 PASS. Overflow was 0 px on 21 routes at 320, 360, 412 and 600 dp.
+- BLOCKED: every Supabase cloud and RLS test (no credentials). NOT TESTED: every native device behaviour. See [manual plan](pre-release-audit/10_MANUAL_ANDROID_TEST_PLAN.md).
+
 # Release candidate verification • v1.0.0-rc.1
 16 December 2026 • Windows • Node 22.23.4 • Expo SDK 58
 

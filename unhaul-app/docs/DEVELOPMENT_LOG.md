@@ -79,3 +79,11 @@ Installed react-native-view-shot 6.1.1 for receipt capture, expo-sharing 58.0.24
 
 ## Phase 5 • 16 December 2026
 Reviewed the master specification, campaign, previous implementation and reports. Added migration 4, private challenges, expanded possessions, Expo local reminders, personal preferences, JSON export and confirmed reset. Integrated campaign routes, launcher assets, system UI and EAS profiles. Verified the candidate with Node, Expo tooling, native prebuild and Metro. See TEST_REPORT.md for release gates. Stopped before cloud builds because EAS was signed out.
+
+## Pre-release audit • 16 December 2026
+Started from commit a4b3ddd, tagged locally as `pre-audit-checkpoint-2026-12-16`. Every tracked file was reviewed ([inventory](pre-release-audit/01_PROJECT_INVENTORY.md)). No dependencies were added, removed or upgraded. Only the root version string in package-lock.json changed. Brand assets were generated with Python 3 and Pillow from the official PNGs (`scripts/generate-brand-assets.py`).
+- Added `theme.ts`, `auth/errors.ts`, `brand.test.mjs`, the brand script and `assets/branding/`. Regenerated the launcher, adaptive, monochrome, notification, splash and favicon assets.
+- Reworked `ui.tsx` and `finance/components.tsx` on the tokens. Updated every route for the brand, copy, accessibility and the fixes listed in [code review](pre-release-audit/02_CODE_REVIEW.md).
+- Removed the unused `Guide.tsx` and `assets/pause.png`.
+- app.json changes: navy splash and adaptive background, monochrome icon, favicon, portrait orientation, `primaryColor`, versionCode 2. package.json is now 1.0.0-rc.2.
+- Verification used Linux, Node 22.23.5, the Node test suites, `expo export`, a throwaway `expo prebuild` and a throwaway react-native-web preview for screenshots and scripted flows. The preview packages were installed only in that scratch copy. No EAS build was run, and no APK or AAB was made.

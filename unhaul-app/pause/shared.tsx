@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { View, Alert, AppState, Pressable } from "react-native";
 import { router } from "expo-router";
-import { Copy, Label, Row, Panel, Action, ink, paper, lime } from "../ui";
+import Feather from "@expo/vector-icons/Feather";
+import { Copy, Label, Row, Panel, Action, Bar, ink, paper, lime } from "../ui";
+import { colors } from "../theme";
 import { InputError, inr } from "../finance/ledger";
 import { Choices } from "../finance/components";
 import { useFinance } from "../finance/context";
@@ -98,7 +100,7 @@ export function Progress({
   return (
     <Panel backgroundColor={ink}>
       <Label color={lime}>21-DAY PAUSE / ROUND {item.round}</Label>
-      <Copy color={paper} bold>
+      <Copy color={paper} bold size={17}>
         {item.name}
       </Copy>
       <Row>
@@ -106,11 +108,17 @@ export function Progress({
           DAY {String(t.day).padStart(2, "0")} / 21
         </Copy>
         <Copy color={lime} bold>
-          {t.percent}%
+          {t.percent}% waited
         </Copy>
       </Row>
+      <Bar dark ratio={t.percent / 100} />
       {[0, 7, 14].map((offset) => (
-        <View key={offset} style={{ flexDirection: "row", gap: 5 }}>
+        <View
+          key={offset}
+          style={{ flexDirection: "row", gap: 5 }}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
           {Array.from({ length: 7 }, (_, i) => {
             const n = i + offset + 1,
               filled = n < t.day || t.ready,
@@ -121,25 +129,31 @@ export function Progress({
                 style={{
                   flex: 1,
                   minHeight: 32,
+                  borderRadius: 4,
                   alignItems: "center",
                   justifyContent: "center",
                   backgroundColor: filled ? lime : ink,
                   borderWidth: n === t.day ? 2 : 1,
-                  borderColor: n === t.day ? lime : "#746F65",
+                  borderColor: n === t.day ? lime : colors.trackOnDark,
                 }}
               >
-                <Copy color={filled ? ink : paper} size={12}>
-                  {marked ? "✓" : n}
-                </Copy>
+                {marked ? (
+                  <Feather name="check" size={14} color={filled ? ink : lime} />
+                ) : (
+                  <Copy color={filled ? ink : paper} size={12}>
+                    {n}
+                  </Copy>
+                )}
               </View>
             );
           })}
         </View>
       ))}
-      <Copy color={paper}>
+      <Copy color={paper} bold>
         {t.ready ? "Ready for your decision" : t.remaining + " days remaining"}
+        {done.length ? " · " + done.length + " of 7 check-ins reflected" : ""}
       </Copy>
-      <Copy size={13} color={paper}>
+      <Copy size={13} color={colors.mutedOnDark}>
         Started {stamp(item.start!)}
         {"\n"}Completion {stamp(t.end)}
       </Copy>
@@ -162,9 +176,13 @@ export function Spotlight({ item }: { item?: Want }) {
     </>
   ) : (
     <Panel backgroundColor={lime}>
-      <Label>21-DAY PAUSE</Label>
-      <Copy display size={27}>
-        NO ACTIVE CHALLENGE
+      <Label color={ink}>21-DAY PAUSE</Label>
+      <Copy display size={26}>
+        NOTHING ON PAUSE RIGHT NOW
+      </Copy>
+      <Copy>
+        Next time something catches your eye, add it to your Pause Cart and
+        give it 21 days.
       </Copy>
     </Panel>
   );
@@ -176,12 +194,14 @@ export function Decisions() {
   );
   return rows.length ? (
     <>
-      <Label>RECENT DECISIONS</Label>
+      <Label color={ink}>RECENT DECISIONS</Label>
       {rows.map((d) => (
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={d.name + ", " + d.choice}
           key={d.want + "-" + d.round}
           onPress={() => openWant(d.want)}
+          style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
         >
           <Panel>
             <Label>
@@ -197,16 +217,29 @@ export function Decisions() {
 export function Item({ item, now }: { item: Want; now: number }) {
   const t = item.status === "Active" ? clock(item.start!, now) : null;
   return (
-    <Pressable accessibilityRole="button" onPress={() => openWant(item.id)}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${item.name}, ${inr(item.price)}, ${
+        t ? (t.ready ? "ready to decide" : `day ${t.day} of 21`) : item.status
+      }`}
+      onPress={() => openWant(item.id)}
+      style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+    >
       <Panel>
         <Row>
-          <Copy bold>{item.name}</Copy>
-          <Copy display size={23}>
-            {inr(item.price)} ›
+          <View style={{ flex: 1, minWidth: 140 }}>
+            <Copy bold size={17}>
+              {item.name}
+            </Copy>
+          </View>
+          <Copy display size={22}>
+            {inr(item.price)}
           </Copy>
         </Row>
-        <Copy size={13}>{item.motivation}</Copy>
-        <Label>
+        <Copy size={13} color={colors.muted}>
+          Trigger · {item.motivation}
+        </Copy>
+        <Label color={t?.ready ? colors.success : ink}>
           {t
             ? (t.ready
                 ? "READY TO DECIDE"
@@ -220,17 +253,7 @@ export function Item({ item, now }: { item: Want; now: number }) {
               "%"
             : item.status}
         </Label>
-        {t && (
-          <View style={{ height: 7, backgroundColor: "#D8CDBC" }}>
-            <View
-              style={{
-                width: `${t.percent}%`,
-                height: 7,
-                backgroundColor: ink,
-              }}
-            />
-          </View>
-        )}
+        {t && <Bar ratio={t.percent / 100} />}
       </Panel>
     </Pressable>
   );

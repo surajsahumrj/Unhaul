@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Alert } from "react-native";
-import { Page, Title, Panel, Copy, Label, Action, Empty, lime } from "../ui";
+import { Page, Title, Panel, Copy, Label, Action, Empty, ink, lime } from "../ui";
 import { Back, Choices } from "../finance/components";
 import { useFinance } from "../finance/context";
 import { inr } from "../finance/ledger";
@@ -25,8 +25,8 @@ function Card({ r }: { r: Slot }) {
   const date = due(r.date, r.days);
   return (
     <Panel>
-      <Label>
-        {r.days} DAYS / PURCHASED {r.date}
+      <Label color={ink}>
+        {r.days}-DAY CHECK / PURCHASED {r.date}
       </Label>
       <Copy bold>
         {r.name} · {inr(r.amount)}
@@ -46,12 +46,13 @@ function Card({ r }: { r: Slot }) {
             plain
             title="Delete review"
             icon="trash-2"
+            tone="danger"
             onPress={() =>
               Alert.alert(
                 "Delete this review?",
                 "Your expense stays in Spend.",
                 [
-                  { text: "Cancel" },
+                  { text: "Cancel", style: "cancel" },
                   {
                     text: "Delete",
                     style: "destructive",
@@ -122,8 +123,8 @@ export default function Reviews() {
       <Back />
       <Title>WORTH IT?</Title>
       <Copy>
-        Check in after 7 and 30 days. Both reflections are optional and stay on
-        this device.
+        Check in after 7 and 30 days. Both reflections are optional and
+        private to you.
       </Copy>
       <Choices
         label="PURCHASE REVIEWS"

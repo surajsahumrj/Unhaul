@@ -106,3 +106,39 @@ test("sync queue records account-scoped upserts, deletes and account ownership",
   assert.throws(() => activateSync(db, userB), /different account/);
   db.close();
 });
+
+test("account reset queues cloud deletes for parents and cascaded children", async () => {
+  const { product } = await import("./pause/model.ts");
+  const { reset } = await import("./personal/model.ts");
+  const { options } = await import("./finance/ledger.ts");
+  const db = connect();
+  activateSync(db, userA);
+  const want = product(
+    db,
+    {
+      name: "Disposable test want",
+      price: "100",
+      urgency: "Can wait",
+      urge: null,
+      reason: "Synthetic audit check",
+      link: "",
+      motivation: options(db, "motivations")[0],
+      category: options(db, "categories")[0],
+    },
+    undefined,
+    "aGVsbG8=",
+    [],
+  );
+  db.runSync(
+    "INSERT INTO entries(kind,name,amount,date) VALUES('income','Test',1000,'2026-01-01')",
+  );
+  db.execSync("DELETE FROM sync_queue");
+  reset(db);
+  const deletes = db.getAllSync(
+    "SELECT entity FROM sync_queue WHERE operation='delete' ORDER BY entity",
+  ).map((r) => r.entity);
+  assert.ok(want > 0);
+  assert.ok(deletes.includes("wants"), deletes.join());
+  assert.ok(deletes.includes("photos"), deletes.join());
+  assert.ok(deletes.includes("entries"), deletes.join());
+});

@@ -1,7 +1,8 @@
 import { useState, useRef } from "react";
 import { Alert, Platform, ToastAndroid } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Page, Title, Panel, Action, Copy, Label, lime } from "../ui";
+import { Page, Title, Panel, Action, Copy, Label, Row, lime } from "../ui";
+import { colors } from "../theme";
 import { Back, Field, Choices } from "../finance/components";
 import { useFinance, useReport } from "../finance/context";
 import {
@@ -71,7 +72,7 @@ export default function Editor() {
       refresh();
       if (Platform.OS === "android")
         ToastAndroid.show(
-          deleting ? "Deleted" : "Saved on this device",
+          deleting ? "Deleted" : "Saved",
           ToastAndroid.SHORT,
         );
       if (router.canGoBack()) router.back();
@@ -105,6 +106,7 @@ export default function Editor() {
             {row.name}
           </Copy>
           <Copy display size={32}>
+            {row.kind === "income" ? "+" : "−"}
             {inr(row.amount)}
           </Copy>
         </Panel>
@@ -116,9 +118,10 @@ export default function Editor() {
               ["Choice", row.classification],
               ["Motivation", row.motivation],
             ].map(([label, value]) => (
-              <Copy key={label}>
-                {label} · {value}
-              </Copy>
+              <Row key={label}>
+                <Copy color={colors.muted}>{label}</Copy>
+                <Copy bold>{value}</Copy>
+              </Row>
             ))}
           </Panel>
         )}
@@ -130,7 +133,7 @@ export default function Editor() {
         />
         <Action
           title="Delete transaction"
-          plain
+          tone="danger"
           icon="trash-2"
           onPress={() =>
             Alert.alert(

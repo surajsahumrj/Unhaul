@@ -1,5 +1,5 @@
 import { Share, Alert } from "react-native";
-import { Page, Title, Label, Panel, Copy, Action } from "../ui";
+import { Page, Title, Label, Panel, Copy, Action, Heading, ink } from "../ui";
 import { Back } from "../finance/components";
 const faq = [
   [
@@ -20,7 +20,11 @@ const faq = [
   ],
   [
     "Who sees my progress?",
-    "Only people who can access your device or a copy you choose to share. There is no public feed.",
+    "Only you. There is no public feed. With an account, your backup is private to your sign-in. Anyone who can unlock your phone, or a copy you choose to share, can also see it.",
+  ],
+  [
+    "Do I need an account?",
+    "No. Guest mode works fully offline on this phone. An account adds a private cloud backup so you can restore your records after reinstalling or on a new phone. Guest records are never uploaded.",
   ],
   [
     "Why didn’t I get an alert?",
@@ -28,7 +32,7 @@ const faq = [
   ],
   [
     "Will I lose records if I uninstall?",
-    "Yes. Export a private copy from Profile first. Updates signed with the same app identity normally preserve local data. Expo Go data is separate.",
+    "Guest records: yes, unless you export a copy first (Profile → Privacy & data). Account records: changes that finished backing up come back when you sign in again; check Account shows “up to date” before uninstalling. Installing an update of the same app keeps your data.",
   ],
 ];
 export default function Help() {
@@ -38,11 +42,11 @@ export default function Help() {
       <Title>NEED HELP?</Title>
       {faq.map(([q, a]) => (
         <Panel key={q}>
-          <Copy bold>{q}</Copy>
+          <Heading>{q}</Heading>
           <Copy>{a}</Copy>
         </Panel>
       ))}
-      <Label>TAKE THE CAMPAIGN WITH YOU</Label>
+      <Label color={ink}>TAKE THE CAMPAIGN WITH YOU</Label>
       <Action
         title="Share campaign message"
         icon="share-2"

@@ -2,7 +2,8 @@ import { alternative } from "../personal/model";
 import { useState, memo } from "react";
 import { Alert } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Action, Page, Panel, Copy, Label, Row, lime } from "../ui";
+import { Action, BackLink, Page, Panel, Copy, Label, Row, ink, lime } from "../ui";
+import { colors } from "../theme";
 import { useFinance } from "../finance/context";
 import { inr } from "../finance/ledger";
 import { get, erase, photo, Decision, Reflection } from "../pause/model";
@@ -28,7 +29,8 @@ export default function WantScreen() {
   if (id && !item)
     return (
       <Page full>
-        <Action title="Back to cart" onPress={back} />
+        <BackLink title="Back to Pause Cart" onPress={back} />
+        <Copy>This product is no longer available. It may have been deleted.</Copy>
       </Page>
     );
   if (!item || editing)
@@ -59,7 +61,7 @@ export default function WantScreen() {
   const now = previewTime(item, preview, live);
   return (
     <Page full key={item.status + item.round}>
-      <Action title="Back" plain icon="arrow-left" onPress={back} />
+      <BackLink onPress={back} />
       <Label>PAUSE CART / {item.status.toUpperCase()}</Label>
       <Panel backgroundColor={lime}>
         <Copy display size={32}>
@@ -67,14 +69,18 @@ export default function WantScreen() {
         </Copy>
         <Row>
           <Copy bold>{inr(item.price)}</Copy>
-          <Label>{item.category}</Label>
+          <Label color={ink}>{item.category}</Label>
         </Row>
         <ProductPhoto id={item.id} />
         <Copy>{item.reason}</Copy>
         <Copy bold>
           {item.motivation} · {item.urgency}
         </Copy>
-        {!!item.link && <Copy size={13}>{item.link}</Copy>}
+        {!!item.link && (
+          <Copy size={13} color={colors.muted}>
+            {item.link}
+          </Copy>
+        )}
         <Copy size={13}>
           Added {stamp(item.created)}
           {item.urge ? " · Initial urge " + item.urge + "/5" : ""}
@@ -101,7 +107,7 @@ export default function WantScreen() {
               "Unlink alternative?",
               "Your possession will stay in Already Own.",
               [
-                { text: "Cancel" },
+                { text: "Cancel", style: "cancel" },
                 {
                   text: "Unlink",
                   onPress: () => write(() => alternative(db, item.id, null)),
@@ -132,7 +138,7 @@ export default function WantScreen() {
         <Decide item={item} now={now} finished={() => simulate("Live")} />
       )}
       {item.status === "BUY INTENTIONALLY" && <Purchase item={item} />}
-      {history.length > 0 && <Label>DECISION HISTORY</Label>}
+      {history.length > 0 && <Label color={ink}>DECISION HISTORY</Label>}
       {history.map((d) => (
         <Panel key={d.round}>
           <Label>
@@ -154,13 +160,13 @@ export default function WantScreen() {
       <Action
         title="Delete product"
         icon="trash-2"
-        plain
+        tone="danger"
         onPress={() =>
           Alert.alert(
             "Delete " + item.name + "?",
             "This removes its photo, reflections, decisions and contribution to totals. Any expense stays in Spend.",
             [
-              { text: "Cancel" },
+              { text: "Cancel", style: "cancel" },
               {
                 text: "Delete",
                 style: "destructive",

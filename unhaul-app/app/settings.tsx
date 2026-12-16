@@ -1,8 +1,8 @@
 import { Field, Back } from "../finance/components";
 
 import { useState } from "react";
-import { Switch } from "react-native";
-import { Page, Title, NameField, Action, Copy, Row, lime, ink } from "../ui";
+import { Toggle, Page, Title, NameField, Action, Copy, Notice } from "../ui";
+import { colors } from "../theme";
 import { usePrefs } from "../preferences";
 export default function Settings() {
   const { prefs, save, busy } = usePrefs();
@@ -21,7 +21,9 @@ export default function Settings() {
           change(v);
         }}
       />
-      <Copy>Leave blank to use Guest.</Copy>
+      <Copy size={13} color={colors.muted}>
+        Leave blank to stay anonymous.
+      </Copy>
       <Field
         label="PERSONAL GOALS · OPTIONAL"
         hint="Use up what I have before replacing it"
@@ -32,23 +34,20 @@ export default function Settings() {
           goal(v);
         }}
       />
-      <Row>
-        <Copy bold>Daily reminder</Copy>
-        <Switch
-          accessibilityLabel="Daily reminder"
-          trackColor={{ true: lime }}
-          thumbColor={ink}
-          value={reminder}
-          onValueChange={(v) => {
-            mark(false);
-            toggle(v);
-          }}
-        />
-      </Row>
-      <Copy>
-        Show a campaign message on Home. This does not send notifications.
+      <Toggle
+        label="Campaign message on Home"
+        value={reminder}
+        change={(v) => {
+          mark(false);
+          toggle(v);
+        }}
+      />
+      <Copy size={13} color={colors.muted}>
+        Shows a daily campaign message on Home. This does not send
+        notifications; set those in Profile → Local reminders.
       </Copy>
       <Action
+        disabled={busy}
         title={busy ? "Saving…" : "Save settings"}
         icon="check"
         onPress={() => {
@@ -60,7 +59,9 @@ export default function Settings() {
         !busy &&
         (prefs.goals ?? "") === goals.trim() &&
         prefs.name === name.trim() &&
-        prefs.reminder === reminder && <Copy bold>Saved on this device.</Copy>}
+        prefs.reminder === reminder && (
+          <Notice tone="success">Settings saved.</Notice>
+        )}
     </Page>
   );
 }

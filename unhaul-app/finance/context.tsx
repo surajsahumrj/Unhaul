@@ -5,6 +5,7 @@ import {
   useState,
   useEffect,
   useMemo,
+  useRef,
   PropsWithChildren,
 } from "react";
 import { AppState } from "react-native";
@@ -15,6 +16,7 @@ import { DB, migrate, report, localDate } from "./ledger";
 import { syncAccount } from "../personal/sync";
 import type { Preferences } from "../storage";
 
+const syncDelayMs = 2000;
 type CloudSyncStatus = "guest" | "idle" | "syncing" | "synced" | "error";
 type State = {
   db: DB;
@@ -51,6 +53,7 @@ export function Finance({
   );
   const [syncError, setSyncError] = useState<string | null>(null);
   const [syncRequest, requestSync] = useState(0);
+  const handledRequest = useRef(0);
   useEffect(() => {
     function tick() {
       date(localDate());
@@ -131,7 +134,11 @@ export function Finance({
           setSyncStatus("error");
         });
     };
-    run();
+    // Batch bursts of local edits into one sync instead of a full cloud
+    // round-trip per write. Foreground and reconnect events sync at once.
+    const manual = handledRequest.current !== syncRequest;
+    handledRequest.current = syncRequest;
+    const timer = setTimeout(run, manual ? 0 : syncDelayMs);
     const sub = AppState.addEventListener("change", (state) => {
       if (state === "active") run();
     });
@@ -142,6 +149,7 @@ export function Finance({
     );
     return () => {
       active = false;
+      clearTimeout(timer);
       sub.remove();
       network.remove();
     };
@@ -161,7 +169,8 @@ export function Finance({
         {failed ? (
           <>
             <Copy>
-              Unable to open local records. Check storage and app version.
+              We couldn’t open your records on this phone. Check that the phone
+              has free storage, then try again. Nothing has been deleted.
             </Copy>
             <Action
               title="Retry"

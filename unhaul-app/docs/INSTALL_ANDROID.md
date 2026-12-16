@@ -1,4 +1,4 @@
-# Install UNHAUL • v1.0.0-rc.1
+# Install UNHAUL • v1.0.0-rc.2
 
 No APK has been generated. Before requesting a build, apply the database migration and pass the two-account RLS checks in [Supabase setup](SUPABASE_SETUP.md), then confirm that your Expo account has free Android build allowance. Do not start a build if it requires a paid plan or charge. This guide is for one privately distributed preview APK only; do not use the production profile or publish the app.
 
@@ -51,10 +51,10 @@ Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
 npx.cmd --yes eas-cli@28.4.1 credentials --platform android
 ```
 
-Wait for Finished, then download the APK from your own build. Save it as `D:\Projects\Shalu's Project\Unhaul\releases\unhaul-v1.0.0-rc.1.apk`. Open it on your Android phone, approve installation for that source only if required, and revoke that permission after installation. Launch UNHAUL without Metro. Run [Android acceptance](ANDROID_TEST_PLAN.md) and record actual results in [PHONE_TEST_RESULTS.md](PHONE_TEST_RESULTS.md). Keep the RC filename until physical-device release checks pass. See [Expo APK instructions](https://docs.expo.dev/build-reference/apk/).
+Wait for Finished, then download the APK from your own build. Save it as `D:\Projects\Shalu's Project\Unhaul\releases\unhaul-v1.0.0-rc.2.apk`. Open it on your Android phone, approve installation for that source only if required, and revoke that permission after installation. Launch UNHAUL without Metro. Run [Android acceptance](ANDROID_TEST_PLAN.md) and record actual results in [PHONE_TEST_RESULTS.md](PHONE_TEST_RESULTS.md). Keep the RC filename until physical-device release checks pass. See [Expo APK instructions](https://docs.expo.dev/build-reference/apk/).
 
 ## Identity and updates
-- Android application ID `app.unhaul.cyclebreaker` is preserved. The app name is UNHAUL, native version 1.0.0, versionCode 1, source candidate v1.0.0-rc.1.
+- Android application ID `app.unhaul.cyclebreaker` is preserved. The app name is UNHAUL, native version 1.0.0, versionCode 2, source candidate v1.0.0-rc.2. Readiness status: [APK readiness report](pre-release-audit/09_APK_READINESS_REPORT.md).
 - EAS reads the local version. For each update increment android.versionCode in app.json, retain the package and signing identity and install over the previous build. Update visible version and release labels for subsequent releases. Do not downgrade a migrated database.
 - If installation reports a signature mismatch, verify the original signing key. Uninstalling removes records. A Play-signed installation may differ from an EAS preview. Use a separate test phone if necessary.
 - Login fails → check connectivity and account verification. Incompatible Expo Go → match SDK 58. QR fails → check private Wi-Fi, VPN and Windows firewall. Missing module → restore dependencies on a clean checkout and restart Metro. Native changes require a rebuilt APK. Inspect the first failed step in EAS logs before retrying.

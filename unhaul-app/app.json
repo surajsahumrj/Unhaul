@@ -3,17 +3,22 @@
     "name": "UNHAUL",
     "slug": "unhaul",
     "version": "1.0.0",
+    "orientation": "portrait",
     "scheme": "unhaul",
     "userInterfaceStyle": "light",
+    "primaryColor": "#1F253D",
+    "backgroundColor": "#F4EBDD",
+    "icon": "./assets/icon.png",
     "plugins": [
       "expo-router",
       "expo-font",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#111111",
-          "image": "./assets/pause.png",
-          "imageWidth": 140
+          "backgroundColor": "#1F253D",
+          "image": "./assets/splash.png",
+          "imageWidth": 150,
+          "resizeMode": "contain"
         }
       ],
       "expo-status-bar",
@@ -36,15 +41,14 @@
       ],
       "expo-secure-store"
     ],
-    "icon": "./assets/icon.png",
     "android": {
       "package": "app.unhaul.cyclebreaker",
-      "versionCode": 1,
+      "versionCode": 2,
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive.png",
-        "backgroundColor": "#111111",
-        "monochromeImage": "./assets/notification.png"
+        "backgroundColor": "#1F253D",
+        "monochromeImage": "./assets/adaptive-monochrome.png"
       },
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",
@@ -53,6 +57,9 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.SYSTEM_ALERT_WINDOW"
       ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
     },
     "extra": {
       "router": {

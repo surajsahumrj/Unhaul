@@ -1,5 +1,6 @@
 import { View } from "react-native";
-import { Panel, Label, Copy, Row, ink, paper, lime, Empty } from "../ui";
+import { Panel, Label, Copy, Row, Bar, ink, paper, lime, Empty } from "../ui";
+import { colors } from "../theme";
 import { inr } from "../finance/ledger";
 import { Metrics } from "./analytics";
 export function Figures({
@@ -16,14 +17,15 @@ export function Figures({
         <Copy display size={39} color={paper}>
           {inr(m.avoided)}
         </Copy>
-        <Copy color={paper}>
+        <Copy color={colors.mutedOnDark}>
           Based on {m.abandoned} unpurchased items, including {m.reused} reuse
-          decisions. No money is deposited.
+          decisions. This is an estimate of what you chose not to buy, not money
+          saved in your account.
         </Copy>
       </Panel>
       {children}
       <Panel>
-        <Label>PAUSE / DECISIONS</Label>
+        <Label color={ink}>PAUSE / DECISIONS</Label>
         {[
           ["Purchases abandoned", m.abandoned],
           ["Purchases delayed", m.delayed],
@@ -38,13 +40,13 @@ export function Figures({
             <Copy bold>{n}</Copy>
           </Row>
         ))}
-        <Copy size={13}>
+        <Copy size={13} color={colors.muted}>
           Each product entering a wait counts once as delayed. Extensions start
           new rounds. A decision to buy only becomes an expense once recorded.
         </Copy>
       </Panel>
       <Panel backgroundColor={lime}>
-        <Label>AVERAGE URGE / OUT OF 5</Label>
+        <Label color={ink}>AVERAGE URGE / OUT OF 5</Label>
         {m.pairs ? (
           <>
             <Copy display size={34}>
@@ -60,7 +62,7 @@ export function Figures({
         )}
       </Panel>
       <Panel>
-        <Label>USE WHAT YOU OWN / {m.actionCount} ACTIVITIES</Label>
+        <Label color={ink}>USE WHAT YOU OWN / {m.actionCount} ACTIVITIES</Label>
         {m.activities.map((a) => (
           <Row key={a.kind}>
             <Copy>{a.kind}</Copy>
@@ -69,19 +71,6 @@ export function Figures({
         ))}
       </Panel>
     </>
-  );
-}
-function Bar({ n, max, color }: { n: number; max: number; color: string }) {
-  return (
-    <View style={{ height: 9, backgroundColor: "#474644" }}>
-      <View
-        style={{
-          height: 9,
-          backgroundColor: color,
-          width: `${(100 * n) / Math.max(max, 1)}%`,
-        }}
-      />
-    </View>
   );
 }
 export function Triggers({ m }: { m: Metrics }) {
@@ -108,22 +97,22 @@ export function Triggers({ m }: { m: Metrics }) {
             <Row>
               <Copy color={paper}>{t.name}</Copy>
               <Copy color={lime} bold>
-                {t.urges} / {t.purchases}
+                {t.urges} urges / {t.purchases} bought
               </Copy>
             </Row>
-            <Bar color={lime} n={t.urges} max={max} />
-            <Bar color={paper} n={t.purchases} max={max} />
+            <Bar dark color={lime} ratio={t.urges / Math.max(max, 1)} />
+            <Bar dark color={paper} ratio={t.purchases / Math.max(max, 1)} height={5} />
           </View>
         ))}
-        <Copy color={paper} size={13}>
-          Urges first, purchases second. Paused items and standalone expenses
+        <Copy color={colors.mutedOnDark} size={13}>
+          Lime bar: urges. Light bar: purchases. Urges first, purchases second. Paused items and standalone expenses
           each count once as a motivation. Linked payments appear only in the
           purchase series on the payment date.
         </Copy>
       </Panel>
       {!!m.top.length && (
         <Panel>
-          <Label>MOST FREQUENT / {m.top.join(" · ")}</Label>
+          <Label color={ink}>MOST FREQUENT / {m.top.join(" · ")}</Label>
           <Copy>
             {m.top.includes("Discounts and sales")
               ? "Would you put it on your list at full price? Try checking the price per use."

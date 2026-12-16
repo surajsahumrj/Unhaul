@@ -187,6 +187,7 @@ test("export and local reset clear data and retain reference tables", () => {
     JSON.stringify({ ...defaults, daily: true }),
   );
   const json = JSON.parse([...exportData(db, { name: "शालू" })].join(""));
+  assert.equal(json.schema, 5);
   assert.equal(json.preferences.name, "शालू");
   assert.equal(json.checkins[0].note, "📝");
   assert.equal(json.possessions[0].photo, "base64");
@@ -214,7 +215,6 @@ test("release assets and EAS profiles", () => {
     expo.icon,
     expo.android.adaptiveIcon.foregroundImage,
     expo.android.adaptiveIcon.monochromeImage,
-    "assets/pause.png",
   ]) {
     const png = readFileSync(name);
     assert.equal(png.toString("ascii", 1, 4), "PNG");
