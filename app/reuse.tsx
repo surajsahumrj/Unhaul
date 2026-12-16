@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { useState } from "react";
 import { Alert } from "react-native";
 import {
@@ -30,14 +31,16 @@ export default function Reuse() {
     month + "%",
   );
   const inventory = db.getAllSync<{ id: number; name: string }>(
-    "SELECT * FROM possessions ORDER BY id DESC",
+    "SELECT id,name FROM possessions ORDER BY id DESC",
   );
   const change = (k: keyof Log) => (v: string) =>
     set((d) => ({ ...d, [k]: v }));
   function remove(table: "actions" | "possessions", id: number) {
     Alert.alert(
       "Delete this record?",
-      "Only this local record will be removed.",
+      table === "possessions"
+        ? "Its photo, usage and alternative links will also be removed."
+        : "Only this local record will be removed.",
       [
         { text: "Cancel" },
         {
@@ -129,7 +132,7 @@ export default function Reuse() {
             purpose.
           </Copy>
           <Field
-            label="POSSESSION"
+            label="QUICK ADD · POSSESSION"
             hint="Black jacket"
             value={name}
             change={label}
@@ -140,6 +143,11 @@ export default function Reuse() {
             onPress={() => {
               if (write(() => own(db, name))) label("");
             }}
+          />
+          <Action
+            title="Manage inventory & usage"
+            icon="package"
+            onPress={() => router.push("/inventory")}
           />
           {inventory.map((p) => (
             <Panel key={p.id}>

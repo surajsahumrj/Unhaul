@@ -11,3 +11,12 @@ expo-env.d.ts
 *.db-*
 *.sqlite
 *.sqlite-*
+*.jks
+*.keystore
+*.p8
+*.p12
+*.pem
+credentials.json
+*.aab
+*.apk
+UNHAUL-*.json

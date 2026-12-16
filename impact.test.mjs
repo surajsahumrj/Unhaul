@@ -71,7 +71,7 @@ test("v2 populated upgrade, reopen and receipt history remain independent", () =
   db.close();
   db = connect(path);
   migrate(db);
-  assert.equal(db.getFirstSync("PRAGMA user_version").user_version, 3);
+  assert.equal(db.getFirstSync("PRAGMA user_version").user_version, 4);
   assert.equal(monthly(db, "2024-01").finance.spent, 30000);
   const s = eligible(db);
   archive(db, s);

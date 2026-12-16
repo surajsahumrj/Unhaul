@@ -2,7 +2,7 @@
   "expo": {
     "name": "UNHAUL",
     "slug": "unhaul-app",
-    "version": "0.4.0",
+    "version": "1.0.0",
     "scheme": "unhaul",
     "userInterfaceStyle": "light",
     "plugins": [
@@ -25,7 +25,33 @@
           "photosPermission": "Choose a product photo for your private Pause Cart."
         }
       ],
-      "expo-sharing"
-    ]
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification.png",
+          "color": "#C5F040",
+          "sounds": []
+        }
+      ]
+    ],
+    "icon": "./assets/icon.png",
+    "android": {
+      "package": "app.unhaul.cyclebreaker",
+      "versionCode": 1,
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive.png",
+        "backgroundColor": "#111111",
+        "monochromeImage": "./assets/notification.png"
+      },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    }
   }
 }

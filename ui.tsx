@@ -33,6 +33,8 @@ export function Copy({
   return (
     <Text
       style={{
+        flexShrink: 1,
+        maxWidth: "100%",
         fontFamily: display ? "Anton" : bold ? "Bold" : "Body",
         fontSize: size,
         lineHeight: Math.ceil(size * (display ? 1.25 : 1.45)),
@@ -145,6 +147,7 @@ export function Action({
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={title}
       onPress={onPress}
       style={({ pressed }) => ({
         opacity: pressed ? 0.65 : 1,
@@ -161,7 +164,7 @@ export function Action({
       <View style={{ flex: 1 }}>
         <Copy bold>{title}</Copy>
       </View>
-      <Feather name={icon} size={21} />
+      <Feather accessible={false} name={icon} size={21} />
     </Pressable>
   );
 }

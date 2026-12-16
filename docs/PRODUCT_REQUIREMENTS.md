@@ -20,3 +20,6 @@ Pause Cart → optional pre-start checklist → individual timed challenge → m
 
 ## Phase 4 • delivered
 Impact → all-time dashboard, receipt selection/history, monthly report with privacy-conscious text export, three-month trigger comparison, calculator, six activity logs, Already Own and voluntary 7/30-day reviews. Receipts support local PNG export on Android and optional native sharing. No invented savings or environmental conversion factors. Phase 5 remains separate.
+
+## Current scope • Phase 5
+The [user guide](USER_GUIDE.md) covers the integrated journeys. Profile manages personal goals, Help, reminders, privacy, export and confirmed reset. Challenges combine 21-Day Pause with 7-Day Rewear, No-Hype Week, Use It Up, Repair Before Replace, Declutter Responsibly and My UNHAUL. Daily check-ins allow missed dates. Guided challenges use three steps. Private history can be shared voluntarily by title. Already Own supports usage, filters, photos and alternatives. Linking alone never changes avoided spending. Alerts are local and optional. No public participation metrics.

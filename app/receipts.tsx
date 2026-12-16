@@ -1,3 +1,4 @@
+import { usePrefs } from "../preferences";
 import { useState } from "react";
 import { Alert, Pressable, Switch } from "react-native";
 import { Back } from "../finance/components";
@@ -25,23 +26,30 @@ import {
 } from "../impact/receipt";
 import { Ticket } from "../impact/ticket";
 export default function Receipts() {
+  const initial = usePrefs().prefs.mask
+    ? { names: false, prices: false, date: false }
+    : full;
   const { db } = useFinance(),
     write = useWrite();
   const history = db.getAllSync<{
     id: number;
     created: number;
-    snapshot: string;
-  }>("SELECT * FROM receipts ORDER BY id DESC");
+  }>("SELECT id,created FROM receipts ORDER BY id DESC");
   const [existing, view] = useState<number | null>(null),
     [excluded, exclude] = useState<number[]>([]),
-    [show, change] = useState(full);
-  const saved = history.find((h) => h.id === existing);
+    [show, change] = useState(initial);
+  const saved = existing
+    ? db.getFirstSync<{ id: number; snapshot: string }>(
+        "SELECT id,snapshot FROM receipts WHERE id=?",
+        existing,
+      )
+    : null;
   const original: Slip = saved ? JSON.parse(saved.snapshot) : eligible(db);
   const slip = redact(original, excluded, show);
   function select(id: number | null) {
     view(id);
     exclude([]);
-    change(full);
+    change(initial);
   }
   return (
     <Page full key={existing ?? "current"}>

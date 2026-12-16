@@ -1,6 +1,15 @@
 import { router } from "expo-router";
 import { usePrefs } from "../../preferences";
 import { Page, Title, Label, Panel, Copy, Action, lime } from "../../ui";
+const links = [
+  ["Personal goals & settings", "settings", "settings"],
+  ["Challenges & history", "challenges", "award"],
+  ["Already Own", "inventory", "package"],
+  ["Local reminders", "reminders", "bell"],
+  ["Privacy & data", "privacy", "lock"],
+  ["Help & FAQ", "help", "help-circle"],
+  ["About UNHAUL & SDG 12", "about", "info"],
+] as const;
 export default function Profile() {
   const { prefs } = usePrefs();
   return (
@@ -12,21 +21,24 @@ export default function Profile() {
         <Copy bold size={24}>
           {prefs.name || "Guest"}
         </Copy>
+        {!!prefs.goals && (
+          <>
+            <Label>MY GOALS</Label>
+            <Copy>{prefs.goals}</Copy>
+          </>
+        )}
         <Copy>Daily dashboard reminder {prefs.reminder ? "on" : "off"}</Copy>
       </Panel>
-      <Action
-        title="Settings"
-        icon="settings"
-        plain
-        onPress={() => router.push("/settings")}
-      />
-      <Action
-        title="About UNHAUL & SDG 12"
-        icon="info"
-        plain
-        onPress={() => router.push("/about")}
-      />
-      <Label>UNHAUL / v0.4.0</Label>
+      {links.map(([title, path, icon], i) => (
+        <Action
+          key={path}
+          title={title}
+          icon={icon}
+          plain={i !== 1}
+          onPress={() => router.push("/" + path)}
+        />
+      ))}
+      <Label>UNHAUL / v1.0.0 · RC 1</Label>
     </Page>
   );
 }

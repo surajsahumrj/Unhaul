@@ -51,7 +51,7 @@ test("v1 to v2 preserves expense and budget, reopen retains photo, answers and c
   db.close();
   db = connect(file);
   migrate(db);
-  assert.equal(db.getFirstSync("PRAGMA user_version").user_version, 3);
+  assert.equal(db.getFirstSync("PRAGMA user_version").user_version, 4);
   assert.equal(report(db, "2025-01").remaining, 50050);
   const id = product(db, d, undefined, "/9j/2Q==", replies, start);
   db.close();

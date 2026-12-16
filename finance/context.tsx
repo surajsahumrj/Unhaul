@@ -1,3 +1,4 @@
+import { sync } from "../personal/notifications";
 import {
   createContext,
   useContext,
@@ -46,6 +47,17 @@ export function Finance({ children }: PropsWithChildren) {
       .catch(() => fail(true));
   }
   useEffect(load, []);
+  useEffect(() => {
+    if (!db) return;
+    const schedule = () => {
+      void sync(db).catch(() => {});
+    };
+    schedule();
+    const sub = AppState.addEventListener("change", (state) => {
+      if (state === "active") schedule();
+    });
+    return () => sub.remove();
+  }, [db, revision, today]);
   if (!db)
     return (
       <Page full>

@@ -1,3 +1,26 @@
+# Release candidate verification • v1.0.0-rc.1
+16 December 2026 • Windows • Node 22.23.4 • Expo SDK 58
+
+Run in PowerShell from unhaul-app after dependency installation. These check types, lint, Node tests, Expo compatibility, project health and Android JavaScript bundling respectively.
+
+```powershell
+npm.cmd run typecheck
+npm.cmd run lint
+npm.cmd test
+npx.cmd expo install --check
+npx.cmd --yes expo-doctor@latest
+npx.cmd expo export --platform android --output-dir dist/rc1
+```
+
+## Observed results
+- TypeScript and ESLint passed. All 38 Node tests passed including the previous 29. They cover preferences, paise calculations, budget boundaries, filtering, pause milestones, extensions, decisions, linked expenses, receipt totals, duplicate protection, calculator validation, reviews and database operations. SQLite ran via the Node adapter. Native integrations were isolated.
+- Nine release cases cover v3 upgrades and repeat migration preserving records, personal progress and duplicate check-ins, elapsed pause history, inventory validation and relationships, alert grouping and cancellation, Unicode export and reset, packaging contracts and synthetic load. The load fixture used 1,000 expenses totalling 1,001,000 paise and 15 pauses with 58 distinct scheduled events. No demo data was seeded.
+- Expo dependency check passed, Doctor passed 20/20 and npm ls --depth=0 succeeded. npm audit reported six moderate advisories. Node emitted experimental SQLite and module warnings. Metro emitted colour configuration warnings.
+- Android export produced a roughly 3.2 MB Hermes bundle. Spot checks found campaign, decision, spending, challenge, export and reminder text. DEV CLOCK and Preview resets were absent. Metro on port 8088 returned an Android bundle with HTTP 200 and the expected 1.0.0 manifest. Server stopped.
+- Isolated Android prebuild with --no-install succeeded after installing expo-system-ui. Inspected package, version, scheme, backup setting, splash and icon resources. EAS CLI 28.4.1 profile parsing resolved internal APK and store App Bundle. whoami reported signed out. No token, Android SDK, adb or Gradle detected.
+
+## Pending
+No signed APK or AAB, native launch, upgrade, OS permission, notification delivery, photo picker, file export, share sheet, device performance or accessibility result. Follow [Android acceptance](ANDROID_TEST_PLAN.md). Earlier reports below describe their own versions.
 # Verification • v0.4.0
 16 December 2026. All 29 Node tests passed. The 20 earlier preference, finance and pause cases passed with schema expectations updated. Strict TypeScript, ESLint, Expo dependency check and Expo Doctor (20/20) passed. Android export produced a 3 MB Hermes bundle. Production text checks found the receipt heading, activity screen, monthly spending and UNHAUL IT, with no DEV CLOCK marker. The local Expo Go manifest reported 0.4.0 and Metro served its Android development bundle with HTTP 200. The test server was stopped.
 

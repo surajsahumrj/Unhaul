@@ -24,7 +24,8 @@ export function connect(path = ":memory:", legacy = false) {
     db.execSync = (s) => {
       if (
         !(legacy === true && s.includes("CREATE TABLE wants(")) &&
-        !s.includes("CREATE TABLE receipts(")
+        !(legacy !== 3 && s.includes("CREATE TABLE receipts(")) &&
+        !s.includes("ALTER TABLE possessions")
       )
         run(s);
     };

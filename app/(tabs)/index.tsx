@@ -45,36 +45,42 @@ export default function Home() {
             .toUpperCase()}
         </Label>
       </Row>
-      {prefs.name && <Copy bold>Hello, {prefs.name}</Copy>}
+      {!prefs.discreet && prefs.name && <Copy bold>Hello, {prefs.name}</Copy>}
       <Title>BUY LESS.{"\n"}MEAN IT.</Title>
-      <Panel backgroundColor={ink}>
-        <Row>
-          <Label color={paper}>MONTHLY SPENDING</Label>
-          <Mark />
-        </Row>
-        <Summary data={data} />
-        <View
-          style={{
-            borderTopWidth: 1,
-            borderColor: "#595752",
-            paddingTop: 14,
-            flexDirection: "row",
-            gap: 12,
-          }}
-        >
-          {["Estimated avoided · all time", "Products on pause"].map((s, i) => (
-            <View key={s} style={{ flex: 1 }}>
-              <Copy display size={30} color={lime}>
-                {i ? active.length : inr(avoided)}
-              </Copy>
-              <Copy size={13} color={paper}>
-                {s}
-              </Copy>
+      {!prefs.discreet && (
+        <>
+          <Panel backgroundColor={ink}>
+            <Row>
+              <Label color={paper}>MONTHLY SPENDING</Label>
+              <Mark />
+            </Row>
+            <Summary data={data} />
+            <View
+              style={{
+                borderTopWidth: 1,
+                borderColor: "#595752",
+                paddingTop: 14,
+                flexDirection: "row",
+                gap: 12,
+              }}
+            >
+              {["Estimated avoided · all time", "Products on pause"].map(
+                (s, i) => (
+                  <View key={s} style={{ flex: 1 }}>
+                    <Copy display size={30} color={lime}>
+                      {i ? active.length : inr(avoided)}
+                    </Copy>
+                    <Copy size={13} color={paper}>
+                      {s}
+                    </Copy>
+                  </View>
+                ),
+              )}
             </View>
-          ))}
-        </View>
-      </Panel>
-      <Spotlight item={active[0]} />
+          </Panel>
+          <Spotlight item={active[0]} />
+        </>
+      )}
       <Label>QUICK ACTIONS</Label>
       <Action
         title="Pause a want"
@@ -92,6 +98,12 @@ export default function Home() {
           })
         }
       />
+      <Action
+        title="Personal challenges"
+        plain
+        icon="award"
+        onPress={() => router.push("/challenges")}
+      />
       {prefs.reminder && (
         <>
           <Label>TODAY’S REMINDER</Label>
@@ -100,8 +112,8 @@ export default function Home() {
           </Copy>
         </>
       )}
-      <Decisions />
-      <Recent rows={data.rows} />
+      {!prefs.discreet && <Decisions />}
+      {!prefs.discreet && <Recent rows={data.rows} />}
     </Page>
   );
 }

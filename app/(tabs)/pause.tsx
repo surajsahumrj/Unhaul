@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import {
   Page,
   Title,
@@ -17,10 +17,13 @@ import { inr } from "../../finance/ledger";
 import { cart } from "../../pause/model";
 import { useNow, Item, openWant } from "../../pause/shared";
 export default function Pause() {
-  const { db } = useFinance(),
+  const state = useFinance(),
     now = useNow();
   const [tab, set] = useState("Active");
-  const { active, archive, pending, avoided } = cart(db);
+  const { active, archive, pending, avoided } = useMemo(
+    () => cart(state.db),
+    [state],
+  );
   const list = tab === "Active" ? active : archive;
   return (
     <Page>

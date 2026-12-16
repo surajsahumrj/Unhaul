@@ -9,3 +9,6 @@ Ink panels carry the 7-column × 3-row elapsed-day grid. Lime fill marks elapsed
 
 ## RETHINK
 Use a black masthead with the lime Cycle Breaker mark and Anton wordmark. The warm-paper receipt uses perforation lines, an item list, a lime estimate strip, barcode motif and campaign sign-off. Keep privacy controls outside the captured view. Trigger comparisons use lime for recorded motivations and paper for purchases with numeric labels. Review feedback suggests a next step without awarding scores.
+
+## Phase 5
+Use assets/icon.png for the launcher, adaptive.png for adaptive foreground and notification.png for monochrome alerts. Retain the broken cycle and pause mark on the native splash. Preserve accessible tab names when visible labels collapse on narrow displays or large fonts. Keep share actions explicit and never show private notes in achievements. Validate text scaling and contrast on the installed APK.

@@ -1,4 +1,9 @@
 # Changes
+## v1.0.0-rc.1 • 2026-12-16
+- Added private challenges, milestones, optional sharing, inventory alternatives and usage.
+- Added reminder scheduling, goals, privacy, export, reset, FAQ and campaign links.
+- Migrated SQLite to v4. Updated Android branding, accessibility, EAS profiles and release tests.
+
 ## v0.4.0 • 2026-12-16
 - Added privacy controls, receipt snapshots, PNG export and voluntary native sharing.
 - Added all-time and monthly reports, linked trigger analysis and a standalone cost-per-use calculator.

@@ -280,9 +280,7 @@ export function Back() {
       plain
       title="Back"
       icon="arrow-left"
-      onPress={() =>
-        router.canGoBack() ? router.back() : router.replace("/spend")
-      }
+      onPress={() => (router.canGoBack() ? router.back() : router.replace("/"))}
     />
   );
 }

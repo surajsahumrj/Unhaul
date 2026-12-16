@@ -1,14 +1,9 @@
-import { router } from "expo-router";
-import { Page, Title, Label, Action, Panel, Copy, lime } from "../ui";
+import { Back } from "../finance/components";
+import { Page, Title, Label, Panel, Copy, lime } from "../ui";
 export default function About() {
   return (
     <Page full>
-      <Action
-        plain
-        title="Back"
-        icon="arrow-left"
-        onPress={() => router.back()}
-      />
+      <Back />
       <Label>ABOUT / UNHAUL.</Label>
       <Title>DON’T BUY THE HYPE.</Title>
       <Copy size={18}>

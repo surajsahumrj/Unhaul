@@ -1,0 +1,15 @@
+export const personalSchema = `
+ALTER TABLE possessions ADD COLUMN category TEXT NOT NULL DEFAULT 'Other';
+ALTER TABLE possessions ADD COLUMN condition TEXT NOT NULL DEFAULT 'Good';
+ALTER TABLE possessions ADD COLUMN purchased TEXT;
+ALTER TABLE possessions ADD COLUMN cost INTEGER CHECK(cost>=0);
+ALTER TABLE possessions ADD COLUMN photo TEXT NOT NULL DEFAULT '';
+ALTER TABLE possessions ADD COLUMN updated INTEGER;
+ALTER TABLE wants ADD COLUMN alternative INTEGER REFERENCES possessions(id) ON DELETE SET NULL;
+CREATE TABLE uses(id INTEGER PRIMARY KEY AUTOINCREMENT,item INTEGER NOT NULL REFERENCES possessions(id) ON DELETE CASCADE,day TEXT NOT NULL,created INTEGER NOT NULL);
+CREATE INDEX uses_item ON uses(item,day);
+CREATE TABLE challenges(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,started INTEGER NOT NULL,finished INTEGER,ended INTEGER);
+CREATE UNIQUE INDEX open_challenge ON challenges(title) WHERE ended IS NULL;
+CREATE TABLE checkins(challenge INTEGER NOT NULL REFERENCES challenges(id) ON DELETE CASCADE,step INTEGER NOT NULL,day TEXT NOT NULL,note TEXT NOT NULL,created INTEGER NOT NULL,PRIMARY KEY(challenge,step));
+CREATE TABLE reminders(id INTEGER PRIMARY KEY CHECK(id=1),settings TEXT NOT NULL);
+PRAGMA user_version=4;`;

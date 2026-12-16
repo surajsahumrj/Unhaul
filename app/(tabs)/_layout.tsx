@@ -1,6 +1,6 @@
 import { Tabs } from "expo-router";
 import Feather from "@expo/vector-icons/Feather";
-import { View } from "react-native";
+import { View, useWindowDimensions } from "react-native";
 import { ink, paper, lime } from "../../ui";
 const routes = [
   ["index", "Home", "home"],
@@ -10,12 +10,15 @@ const routes = [
   ["profile", "Profile", "user"],
 ] as const;
 export default function Navigation() {
+  const { fontScale, width } = useWindowDimensions();
   return (
     <Tabs
       backBehavior="history"
       screenOptions={{
         headerShown: false,
         tabBarStyle: { backgroundColor: ink, borderTopWidth: 0 },
+        tabBarAllowFontScaling: true,
+        tabBarShowLabel: width / 5 > 43 * fontScale,
         tabBarLabelStyle: { fontFamily: "Bold", fontSize: 11 },
         tabBarActiveTintColor: lime,
         tabBarInactiveTintColor: paper,
@@ -28,6 +31,7 @@ export default function Navigation() {
           name={name}
           options={{
             title,
+            tabBarAccessibilityLabel: title,
             tabBarIcon: ({ focused }) => (
               <View
                 style={

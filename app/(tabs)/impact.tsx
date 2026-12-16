@@ -41,6 +41,12 @@ export default function Impact() {
           icon="message-circle"
           onPress={() => router.push("/reviews")}
         />
+        <Action
+          title="Challenges & history"
+          plain
+          icon="award"
+          onPress={() => router.push("/challenges")}
+        />
       </Figures>
       <Triggers m={m} />
     </Page>

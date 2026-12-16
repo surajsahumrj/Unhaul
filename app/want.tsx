@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { alternative } from "../personal/model";
+import { useState, memo } from "react";
 import { Alert } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
 import { Action, Page, Panel, Copy, Label, Row, lime } from "../ui";
@@ -10,14 +11,16 @@ import { Editor, Picture } from "../pause/editor";
 import { Journey, Review, previewTime } from "../pause/reflection";
 import { Decide } from "../pause/decision";
 import { Purchase } from "../pause/purchase";
+const ProductPhoto = memo(function ProductPhoto({id}:{id:number}){const {db}=useFinance();return <Picture data={photo(db,id)}/>});
 export default function WantScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>(),
-    { db } = useFinance(),
+    state = useFinance(),
+    { db } = state,
     write = useWrite();
   const [editing, edit] = useState(false),
     [preview, simulate] = useState("Live");
   const live = useNow();
-  const item = id ? get(db, Number(id)) : null;
+  const item = id && /^[1-9]\d*$/.test(id) ? get(db, Number(id)) : null;
   function back() {
     if (router.canGoBack()) router.back();
     else router.replace("/pause");
@@ -49,6 +52,10 @@ export default function WantScreen() {
     "SELECT * FROM decisions WHERE want=? ORDER BY round DESC",
     item.id,
   );
+  const linked = db.getFirstSync<{ name: string }>(
+    "SELECT p.name FROM wants w JOIN possessions p ON p.id=w.alternative WHERE w.id=?",
+    item.id,
+  );
   const now = previewTime(item, preview, live);
   return (
     <Page full key={item.status + item.round}>
@@ -62,7 +69,7 @@ export default function WantScreen() {
           <Copy bold>{inr(item.price)}</Copy>
           <Label>{item.category}</Label>
         </Row>
-        <Picture data={photo(db, item.id)} />
+        <ProductPhoto id={item.id} />
         <Copy>{item.reason}</Copy>
         <Copy bold>
           {item.motivation} · {item.urgency}
@@ -73,6 +80,37 @@ export default function WantScreen() {
           {item.urge ? " · Initial urge " + item.urge + "/5" : ""}
         </Copy>
       </Panel>
+      {linked && <Copy bold>Already Own · {linked.name}</Copy>}
+      {active && (
+        <Action
+          plain
+          title={linked ? "Change alternative" : "Find an alternative I own"}
+          icon="package"
+          onPress={() =>
+            router.push({ pathname: "/inventory", params: { want: item.id } })
+          }
+        />
+      )}
+      {active && linked && (
+        <Action
+          plain
+          title="Unlink alternative"
+          icon="x"
+          onPress={() =>
+            Alert.alert(
+              "Unlink alternative?",
+              "Your possession will stay in Already Own.",
+              [
+                { text: "Cancel" },
+                {
+                  text: "Unlink",
+                  onPress: () => write(() => alternative(db, item.id, null)),
+                },
+              ],
+            )
+          }
+        />
+      )}
       {editable && (
         <Action
           title="Edit product"

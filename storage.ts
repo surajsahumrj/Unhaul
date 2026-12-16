@@ -1,5 +1,8 @@
 export type Preferences = {
   complete: boolean;
+  goals?: string;
+  discreet?: boolean;
+  mask?: boolean;
   name: string;
   reminder: boolean;
 };
