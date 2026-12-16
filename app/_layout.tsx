@@ -7,8 +7,10 @@ import { Anton_400Regular } from "@expo-google-fonts/anton/400Regular";
 import { Montserrat_500Medium } from "@expo-google-fonts/montserrat/500Medium";
 import { Montserrat_700Bold } from "@expo-google-fonts/montserrat/700Bold";
 import Feather from "@expo/vector-icons/Feather";
-import { Context, Preferences, read, write } from "../preferences";
-import { ink, Mark, paper } from "../ui";
+import { AuthProvider, useAuth } from "../auth/context";
+import { accountDatabaseName } from "../auth/identity";
+import { accountPreferences, Context, Preferences } from "../preferences";
+import { Action, ink, Mark, Page, paper } from "../ui";
 export default function Layout() {
   const [fonts, fontError] = useFonts({
     Anton: Anton_400Regular,
@@ -16,28 +18,23 @@ export default function Layout() {
     Bold: Montserrat_700Bold,
     ...Feather.font,
   });
-  const [prefs, set] = useState<Preferences>();
-  const [error, fail] = useState(false);
-  const [busy, setBusy] = useState(false);
-  function load() {
-    read()
-      .then(set)
-      .catch(() => fail(true));
-  }
-  useEffect(load, []);
-  async function save(p: Preferences) {
-    if (busy) return;
-    setBusy(true);
-    try {
-      await write(p);
-      set(p);
-    } catch {
-      Alert.alert("Could not save", "Check free storage and try again.");
-    } finally {
-      setBusy(false);
-    }
-  }
-  if (!fonts || !prefs)
+  return (
+    <AuthProvider>
+      <RootLayout fonts={fonts} fontError={fontError} />
+    </AuthProvider>
+  );
+}
+
+function RootLayout({
+  fonts,
+  fontError,
+}: {
+  fonts: boolean;
+  fontError: Error | null;
+}) {
+  const auth = useAuth();
+  const userId = auth.user?.id ?? null;
+  if (!fonts || !auth.ready)
     return (
       <View
         style={{
@@ -48,28 +45,107 @@ export default function Layout() {
         }}
       >
         <Mark size={140} />
-        <Text
-          style={{ color: paper, padding: 20 }}
-          onPress={
-            error
-              ? () => {
-                  fail(false);
-                  load();
-                }
-              : undefined
-          }
-        >
-          {fontError
-            ? "Fonts unavailable. Restart the app."
-            : error
-              ? "Could not read settings. Tap to retry."
-              : "UNHAUL."}
+        <Text style={{ color: paper, padding: 20 }}>
+          {fontError ? "Fonts unavailable. Restart the app." : "UNHAUL."}
         </Text>
       </View>
     );
+  if (auth.sessionError)
+    return (
+      <Page dark full>
+        <Mark size={90} />
+        <Text style={{ color: paper }}>
+          {auth.sessionError} Account data will not open until session
+          restoration succeeds.
+        </Text>
+        <Action title="Retry secure session" onPress={auth.retry} />
+        <Action
+          title="Continue with separate Guest data"
+          plain
+          onPress={auth.continueAsGuest}
+        />
+      </Page>
+    );
+  return (
+    <PreferencesRoot
+      key={userId ?? "guest"}
+      userId={userId}
+      fontError={fontError}
+    />
+  );
+}
+
+function PreferencesRoot({
+  userId,
+  fontError,
+}: {
+  userId: string | null;
+  fontError: Error | null;
+}) {
+  const [prefs, setPrefs] = useState<Preferences>();
+  const [error, fail] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    let active = true;
+    void accountPreferences(userId)
+      .read()
+      .then((next) => {
+        if (!active) return;
+        setPrefs(next);
+      })
+      .catch((cause: unknown) => {
+        if (!active) return;
+        console.error("Could not read local preferences.", cause);
+        fail(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [attempt, userId]);
+  async function save(p: Preferences) {
+    if (busy) return;
+    setBusy(true);
+    try {
+      await accountPreferences(userId).write(p);
+      setPrefs(p);
+    } catch (cause) {
+      console.error("Could not save local preferences.", cause);
+      Alert.alert("Could not save", "Check free storage and try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+  if (!prefs)
+    return (
+      <Page dark full>
+        <Mark size={100} />
+        <Text style={{ color: paper }}>
+          {error
+            ? "Could not read local settings."
+            : fontError
+              ? "Fonts unavailable. Restart the app."
+              : "UNHAUL."}
+        </Text>
+        {error && (
+          <Action
+            title="Retry settings"
+            onPress={() => {
+              fail(false);
+              retry((current) => current + 1);
+            }}
+          />
+        )}
+      </Page>
+    );
   return (
     <Context.Provider value={{ prefs, save, busy }}>
-      <Finance>
+      <Finance
+        databaseName={accountDatabaseName(userId)}
+        userId={userId}
+        preferences={prefs}
+        onPreferencesPulled={setPrefs}
+      >
         <Stack
           screenOptions={{
             headerShown: false,
@@ -96,6 +172,8 @@ export default function Layout() {
             <Stack.Screen name="reminders" />
             <Stack.Screen name="privacy" />
             <Stack.Screen name="help" />
+            <Stack.Screen name="account" />
+            <Stack.Screen name="reset-password" />
           </Stack.Protected>
         </Stack>
       </Finance>

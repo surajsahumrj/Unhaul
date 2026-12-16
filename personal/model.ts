@@ -123,7 +123,7 @@ export function progress(
       "Keep the reflection within 500 characters.",
     );
     db.runSync(
-      "INSERT INTO checkins VALUES(?,?,?,?,?)",
+      "INSERT INTO checkins(challenge,step,day,note,created) VALUES(?,?,?,?,?)",
       id,
       step,
       day,

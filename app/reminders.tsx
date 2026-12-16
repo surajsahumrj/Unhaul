@@ -30,7 +30,7 @@ export default function Reminders() {
         return;
       }
       db.runSync(
-        "INSERT OR REPLACE INTO reminders VALUES(1,?)",
+        "INSERT OR REPLACE INTO reminders(id,settings) VALUES(1,?)",
         JSON.stringify(next),
       );
       set(next);

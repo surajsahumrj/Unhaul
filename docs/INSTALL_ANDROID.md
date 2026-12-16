@@ -1,6 +1,6 @@
 # Install UNHAUL • v1.0.0-rc.1
 
-The source is ready for a signed Android build. No APK or App Bundle was generated in this session. The installed app needs no personal account or server. EAS cloud builds require a developer account and upload the project source. No public store publication is part of these steps.
+No APK has been generated. Before requesting a build, apply the database migration and pass the two-account RLS checks in [Supabase setup](SUPABASE_SETUP.md), then confirm that your Expo account has free Android build allowance. Do not start a build if it requires a paid plan or charge. This guide is for one privately distributed preview APK only; do not use the production profile or publish the app.
 
 ## 1. Check your Windows setup
 Use PowerShell from VS Code. The quotes protect spaces and the apostrophe. All blocks assume the working copy below. If restoring from the ZIP, extract into a new folder and substitute its path. Install Git for Windows and Node 22.23.4 with npm if needed.
@@ -27,45 +27,35 @@ This starts Metro in Expo Go mode and clears its bundler cache. Keep the termina
 
 [Expo SDK 58 notifications](https://docs.expo.dev/versions/v58.0.0/sdk/notifications/) supports local notifications in Expo Go. UNHAUL does not use remote pushes. Use the preview APK for standalone startup, app-specific permissions, true offline tests, native branding, custom links and background delivery. Expo Go and the APK have separate data.
 
-## 3. Sign in and link EAS
-Create a free developer account at [Expo signup](https://expo.dev/signup) or use your existing account. Verify your email. The CLI below is pinned to the version checked here. Enter credentials only at Expo prompts. Do not paste passwords, tokens or keystores into source code or chat.
+## 3. Verify the existing Expo link
+The project is already linked to account `surajsahumrj`, slug `unhaul`, project ID `0727823f-3a48-474a-a7f3-1d50371fb437`. Do not run `eas init` or create another project. Use the existing login. The CLI below is pinned to the requested version; enter credentials only at Expo prompts. Do not paste passwords, tokens or keystores into source code or chat.
 
 ```powershell
 Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
-npx.cmd --yes eas-cli@28.4.1 login
 npx.cmd --yes eas-cli@28.4.1 whoami
-npx.cmd --yes eas-cli@28.4.1 init
-git diff -- app.json
+npx.cmd --yes eas-cli@28.4.1 project:info
 ```
-Login authenticates this computer. Whoami should show your own username. Init creates or links an Expo project. Choose your own account and the unhaul-app project. Do this once. Check the resulting project ID in app.json. Save the association to your private repository. Both build profiles are already defined in eas.json. See [Expo build setup](https://docs.expo.dev/build/setup/).
+Verify the output matches the existing account and project. The preview profile selects EAS environment `preview`; before building, add `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` to that environment in Expo's project settings. These are public client configuration values, not a service-role key. Check build quota in the Expo dashboard. EAS builds upload source to Expo.
 
-## 4. Generate a directly installable preview APK
-Check your Expo account's available free Android builds before starting. Stop if a paid upgrade or charge is required. Running the command sends project source to EAS and starts a remote build. Keep the resulting internal download link private.
+## 4. Generate a directly installable preview APK — only after the release gate
+Run only after database security verification, and only if the Expo dashboard confirms the build fits the available free allowance with no paid upgrade or charge. Running this command uploads source and starts a remote build. Keep the internal build link private. The profile is configured for internal distribution, an APK, no development client and the `preview` environment.
 
 ```powershell
 Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
 npx.cmd --yes eas-cli@28.4.1 build --platform android --profile preview
 ```
+
 For a new package choose **Generate new keystore** when prompted. If updating a previously distributed build, use its original signing credentials. EAS can manage them. Preserve access to the owner account. Use the following interactive manager to inspect or securely back up Android credentials. Store any downloaded files outside this project in a secure location.
 ```powershell
 Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
 npx.cmd --yes eas-cli@28.4.1 credentials --platform android
 ```
 
-Wait for Finished, then open the build details URL on your Android phone. Download the APK from your own build, open it, approve installation for that source only if required, and revoke that permission after installation. Launch UNHAUL without Metro. Run [Android acceptance](ANDROID_TEST_PLAN.md) before presenting it. See [Expo APK instructions](https://docs.expo.dev/build-reference/apk/).
-
-## 5. Optional App Bundle
-Only after device acceptance and approval, and with available quota, use this command to generate a signed AAB. It does not submit to Google Play.
-
-```powershell
-Set-Location "D:\Projects\Shalu's Project\Unhaul\unhaul-app"
-npx.cmd --yes eas-cli@28.4.1 build --platform android --profile production
-```
-An AAB is a store artifact. Use the APK for direct installation. Neither profile enables auto-submit. No Play listing or paid service was created.
+Wait for Finished, then download the APK from your own build. Save it as `D:\Projects\Shalu's Project\Unhaul\releases\unhaul-v1.0.0-rc.1.apk`. Open it on your Android phone, approve installation for that source only if required, and revoke that permission after installation. Launch UNHAUL without Metro. Run [Android acceptance](ANDROID_TEST_PLAN.md) and record actual results in [PHONE_TEST_RESULTS.md](PHONE_TEST_RESULTS.md). Keep the RC filename until physical-device release checks pass. See [Expo APK instructions](https://docs.expo.dev/build-reference/apk/).
 
 ## Identity and updates
-- Android application ID app.unhaul.cyclebreaker is proposed for this project. Confirm ownership and availability before first public distribution. Both profiles share it. The app name is UNHAUL, native version 1.0.0, versionCode 1, source tag v1.0.0-rc.1.
+- Android application ID `app.unhaul.cyclebreaker` is preserved. The app name is UNHAUL, native version 1.0.0, versionCode 1, source candidate v1.0.0-rc.1.
 - EAS reads the local version. For each update increment android.versionCode in app.json, retain the package and signing identity and install over the previous build. Update visible version and release labels for subsequent releases. Do not downgrade a migrated database.
 - If installation reports a signature mismatch, verify the original signing key. Uninstalling removes records. A Play-signed installation may differ from an EAS preview. Use a separate test phone if necessary.
 - Login fails → check connectivity and account verification. Incompatible Expo Go → match SDK 58. QR fails → check private Wi-Fi, VPN and Windows firewall. Missing module → restore dependencies on a clean checkout and restart Metro. Native changes require a rebuilt APK. Inspect the first failed step in EAS logs before retrying.
-- A cloud build needs no local Android Studio installation. This Windows workspace has no detected Android SDK. No native compilation or signing was verified.
+- A cloud build needs no local Android Studio installation. This Windows workspace has no detected Android SDK. No native compilation, signing or EAS free-quota availability has been verified.

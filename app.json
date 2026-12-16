@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "UNHAUL",
-    "slug": "unhaul-app",
+    "slug": "unhaul",
     "version": "1.0.0",
     "scheme": "unhaul",
     "userInterfaceStyle": "light",
@@ -33,7 +33,8 @@
           "color": "#C5F040",
           "sounds": []
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "icon": "./assets/icon.png",
     "android": {
@@ -52,6 +53,17 @@
         "android.permission.WRITE_EXTERNAL_STORAGE",
         "android.permission.SYSTEM_ALERT_WINDOW"
       ]
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "0727823f-3a48-474a-a7f3-1d50371fb437"
+      }
+    },
+    "owner": "surajsahumrj"
   }
 }

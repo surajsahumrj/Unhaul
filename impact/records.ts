@@ -74,7 +74,7 @@ export function review(
   );
   check(
     db.runSync(
-      "INSERT OR IGNORE INTO reviews VALUES(?,?,?,?)",
+      "INSERT OR IGNORE INTO reviews(entry,days,answers,created) VALUES(?,?,?,?)",
       id,
       days,
       JSON.stringify(values),

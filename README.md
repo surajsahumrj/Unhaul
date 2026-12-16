@@ -1,6 +1,6 @@
 # UNHAUL • v1.0.0-rc.1
 
-TRACK spending in INR, PAUSE an impulse and RETHINK a purchase with the things you own. This individual, offline Android campaign companion uses Expo SDK 58, React Native, TypeScript, Expo Router and SQLite. No community service or account is required. Signed builds and Android acceptance are pending.
+TRACK spending in INR, PAUSE an impulse and RETHINK a purchase with the things you own. This individual Android campaign companion uses Expo SDK 58, React Native, TypeScript, Expo Router and SQLite. Guest use remains offline and local; optional Supabase accounts use separate local databases with cloud sync. Database setup, security verification, signed builds and physical Android acceptance are pending.
 
 ## Start on Windows
 In PowerShell with Node 22.23.4 and npm 10.9.9, enter the repository, restore locked dependencies on a fresh checkout and start Metro.
@@ -11,7 +11,7 @@ npm.cmd ci
 npm.cmd start -- --clear
 ```
 
-Scan with SDK 58 Expo Go on the same private network. Stop with Ctrl+C. For standalone installation, follow the [APK and AAB guide](docs/INSTALL_ANDROID.md).
+Scan with SDK 58 Expo Go on the same private network. Stop with Ctrl+C. For standalone installation, follow the [APK guide](docs/INSTALL_ANDROID.md). To configure account sync, follow [Supabase setup](docs/SUPABASE_SETUP.md).
 
 ## Handover
 - [User guide](docs/USER_GUIDE.md) · [Features](docs/PRODUCT_REQUIREMENTS.md) · [Campaign demo and QR planning](docs/CAMPAIGN.md)

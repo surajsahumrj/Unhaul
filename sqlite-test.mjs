@@ -19,18 +19,7 @@ export function connect(path = ":memory:", legacy = false) {
     },
     close: () => sql.close(),
   };
-  if (legacy) {
-    const run = db.execSync;
-    db.execSync = (s) => {
-      if (
-        !(legacy === true && s.includes("CREATE TABLE wants(")) &&
-        !(legacy !== 3 && s.includes("CREATE TABLE receipts(")) &&
-        !s.includes("ALTER TABLE possessions")
-      )
-        run(s);
-    };
-    migrate(db);
-    db.execSync = run;
-  } else migrate(db);
+  if (legacy) migrate(db, legacy === true ? 1 : legacy);
+  else migrate(db);
   return db;
 }

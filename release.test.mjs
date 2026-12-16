@@ -66,7 +66,7 @@ test("upgrade a populated schema 3 including legacy inventory without losing lin
   archive(db, eligible(db));
   migrate(db);
   migrate(db);
-  assert.equal(db.getFirstSync("PRAGMA user_version").user_version, 4);
+  assert.equal(db.getFirstSync("PRAGMA user_version").user_version, 5);
   assert.equal(inventory(db)[0].category, "Other");
   assert.equal(inventory(db)[0].name, "Coat");
   assert.equal(report(db, "2025-01").remaining, 140000);
@@ -183,7 +183,7 @@ test("export and local reset clear data and retain reference tables", () => {
   save(db, { ...expense, category: "Custom" });
   budget(db, "2025-01", "500");
   db.runSync(
-    "INSERT INTO reminders VALUES(1,?)",
+    "INSERT INTO reminders(id,settings) VALUES(1,?)",
     JSON.stringify({ ...defaults, daily: true }),
   );
   const json = JSON.parse([...exportData(db, { name: "शालू" })].join(""));
@@ -205,6 +205,9 @@ test("release assets and EAS profiles", () => {
     eas = JSON.parse(readFileSync("eas.json"));
   assert.equal(expo.android.package, "app.unhaul.cyclebreaker");
   assert.equal(expo.version, "1.0.0");
+  assert.equal(eas.build.preview.distribution, "internal");
+  assert.equal(eas.build.preview.developmentClient, false);
+  assert.equal(eas.build.preview.environment, "preview");
   assert.equal(eas.build.preview.android.buildType, "apk");
   assert.equal(eas.build.production.android.buildType, "app-bundle");
   for (const name of [

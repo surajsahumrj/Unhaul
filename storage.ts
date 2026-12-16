@@ -11,20 +11,36 @@ type Store = {
   setItem: (k: string, value: string) => Promise<void>;
 };
 const key = "unhaul.preferences.v1";
-export function preferences(store: Store) {
+export function preferencesKey(userId: string | null) {
+  return userId ? `${key}.account.${userId.toLowerCase()}` : key;
+}
+export function validPreferences(value: unknown): value is Preferences {
+  const p = value as Partial<Preferences> | null;
+  return (
+    !!p &&
+    typeof p.name === "string" &&
+    p.name.length <= 32 &&
+    typeof p.complete === "boolean" &&
+    typeof p.reminder === "boolean" &&
+    (p.goals === undefined ||
+      (typeof p.goals === "string" && p.goals.length <= 500)) &&
+    (p.discreet === undefined || typeof p.discreet === "boolean") &&
+    (p.mask === undefined || typeof p.mask === "boolean")
+  );
+}
+export function preferences(
+  store: Store,
+  storageKey = key,
+  initial: Preferences = { complete: false, name: "", reminder: true },
+) {
   return {
     async read(): Promise<Preferences> {
-      const raw = await store.getItem(key);
-      if (raw === null) return { complete: false, name: "", reminder: true };
-      const p = JSON.parse(raw);
-      if (
-        typeof p?.name !== "string" ||
-        typeof p.complete !== "boolean" ||
-        typeof p.reminder !== "boolean"
-      )
-        throw Error("Invalid preferences");
+      const raw = await store.getItem(storageKey);
+      if (raw === null) return { ...initial };
+      const p: unknown = JSON.parse(raw);
+      if (!validPreferences(p)) throw Error("Invalid preferences");
       return p;
     },
-    write: (p: Preferences) => store.setItem(key, JSON.stringify(p)),
+    write: (p: Preferences) => store.setItem(storageKey, JSON.stringify(p)),
   };
 }

@@ -189,7 +189,11 @@ export function product(
     }
     if (image !== undefined) {
       if (image)
-        db.runSync("INSERT OR REPLACE INTO photos VALUES(?,?)", key, image);
+        db.runSync(
+          "INSERT OR REPLACE INTO photos(want,data) VALUES(?,?)",
+          key,
+          image,
+        );
       else db.runSync("DELETE FROM photos WHERE want=?", key);
     }
     cart(db);
@@ -234,7 +238,7 @@ export function reflect(
     );
   }
   db.runSync(
-    "INSERT OR REPLACE INTO reflections VALUES(?,?,?,?,?)",
+    "INSERT OR REPLACE INTO reflections(want,round,step,response,at) VALUES(?,?,?,?,?)",
     w.id,
     w.round,
     step,

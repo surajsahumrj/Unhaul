@@ -1,6 +1,7 @@
 import { personalSchema } from "../personal/schema.ts";
 import { impactSchema } from "../impact/schema.ts";
 import { schema } from "../pause/schema.ts";
+import { migrateSyncSchema } from "../personal/sync-schema.ts";
 export const classes = ["Essential", "Intentional want", "Impulse purchase"];
 export const methods = [
   "UPI",
@@ -84,12 +85,14 @@ export function shift(month: string, delta: number) {
   const next = localDate(new Date(y, m - 1 + delta, 1)).slice(0, 7);
   return valid(next + "-01") ? next : month;
 }
-export function migrate(db: DB) {
+export function migrate(db: DB, targetVersion = 5) {
+  if (!Number.isInteger(targetVersion) || targetVersion < 1 || targetVersion > 5)
+    throw Error("Unsupported target schema");
   db.execSync("PRAGMA foreign_keys=ON");
   const v = db.getFirstSync<{ user_version: number }>(
     "PRAGMA user_version",
   )!.user_version;
-  if (v > 4) throw Error("Newer schema");
+  if (v > 5) throw Error("Newer schema");
   if (v === 0)
     db.withTransactionSync(() => {
       db.execSync(`
@@ -114,9 +117,13 @@ PRAGMA user_version=1;`);
       for (const m of motivations)
         db.runSync("INSERT INTO motivations(name) VALUES(?)", m);
     });
-  if (v < 2) db.withTransactionSync(() => db.execSync(schema));
-  if (v < 3) db.withTransactionSync(() => db.execSync(impactSchema));
-  if (v < 4) db.withTransactionSync(() => db.execSync(personalSchema));
+  if (v < 2 && targetVersion >= 2)
+    db.withTransactionSync(() => db.execSync(schema));
+  if (v < 3 && targetVersion >= 3)
+    db.withTransactionSync(() => db.execSync(impactSchema));
+  if (v < 4 && targetVersion >= 4)
+    db.withTransactionSync(() => db.execSync(personalSchema));
+  if (v < 5 && targetVersion >= 5) migrateSyncSchema(db);
 }
 export type Draft = {
   kind: "income" | "expense";
