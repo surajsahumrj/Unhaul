@@ -1,4 +1,8 @@
 # Changes
+## v1.0.0-rc.3 • Android preview (versionCode 3)
+- Restored original PNG colours and navy launcher padding. Updated the interface to Bice Blue and Maize.
+- Simplified dashboards, account forms and receipts. Restored the two-bar Pause control.
+
 ## v1.0.0-rc.2 • 2026-12-17 (release stabilisation)
 - Brand: official logo and symbol now drive the launcher, adaptive, themed (monochrome), notification and splash assets and all in-app marks; originals kept byte-for-byte. Deep Navy #1F253D replaces #111111 everywhere.
 - Design system: central tokens in theme.ts (palette, Anton/Montserrat type scale, spacing, radius, 48 dp touch size, fluid headlines); new shared components (Statement, Heading, BackLink, Input, Notice, Empty, Bar, Toggle, Logo, useHardwareBack).

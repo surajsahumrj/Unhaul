@@ -17,7 +17,7 @@ import { Choices } from "../../finance/components";
 import { useFinance } from "../../finance/context";
 import { inr } from "../../finance/ledger";
 import { cart } from "../../pause/model";
-import { useNow, Item, openWant } from "../../pause/shared";
+import { useNow, Decisions, Item, openWant } from "../../pause/shared";
 export default function Pause() {
   const state = useFinance(),
     now = useNow();
@@ -29,15 +29,14 @@ export default function Pause() {
   const list = tab === "Active" ? active : archive;
   return (
     <Page>
-      <Label>UNHAUL / PAUSE</Label>
-      <Title>YOUR CART CAN WAIT.</Title>
+      <Title>21-day pause</Title>
       <Panel backgroundColor={ink}>
         <Label color={lime}>ON PAUSE / {active.length} ACTIVE</Label>
         <Copy display size={36} color={paper}>
           {inr(pending)}
         </Copy>
         <Copy color={colors.mutedOnDark}>
-          Potential spending, still undecided. Nothing has been bought.
+          Potential spending on hold
         </Copy>
         <View
           style={{
@@ -51,13 +50,14 @@ export default function Pause() {
           </Copy>
         </View>
       </Panel>
-      <Action title="Pause a want" icon="plus" onPress={() => openWant()} />
+      <Action tone="accent" title="Pause a want" icon="plus" onPress={() => openWant()} />
       <Choices
-        label="YOUR PRODUCTS"
+        label="Pause cart"
         items={["Active", "Archive"]}
         value={tab}
         change={set}
       />
+      {tab === "Archive" && <Decisions />}
       {list.length ? (
         list.map((w) => <Item key={w.id} item={w} now={now} />)
       ) : (

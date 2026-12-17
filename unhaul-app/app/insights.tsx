@@ -1,6 +1,6 @@
 import { Share, Alert } from "react-native";
 import { useState } from "react";
-import { Page, Label, Title, Copy, Action, Panel, Row, ink } from "../ui";
+import { Page, Logo, Label, Title, Copy, Action, Panel, Row, ink } from "../ui";
 import {
   Back,
   Month,
@@ -26,7 +26,7 @@ export default function Insights() {
   );
   return (
     <Page full>
-      <Back />
+      <Row><Back /><Logo width={104} /></Row>
       <Title>MONTHLY REPORT.</Title>
       <Month />
       <Panel backgroundColor={ink}>

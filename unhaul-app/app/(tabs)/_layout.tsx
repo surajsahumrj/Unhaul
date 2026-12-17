@@ -19,7 +19,7 @@ export default function Navigation() {
         headerShown: false,
         // Bottom tabs add the system navigation inset (gesture or 3-button).
         tabBarStyle: {
-          backgroundColor: ink,
+          backgroundColor: colors.white,
           borderTopWidth: 0,
           minHeight: 60,
         },
@@ -27,9 +27,9 @@ export default function Navigation() {
         tabBarAllowFontScaling: true,
         // Hide labels only when five labels would not fit at this text size.
         tabBarShowLabel: width / 5 > 46 * fontScale,
-        tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 11 },
-        tabBarActiveTintColor: lime,
-        tabBarInactiveTintColor: colors.mutedOnDark,
+        tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 12 },
+        tabBarActiveTintColor: ink,
+        tabBarInactiveTintColor: colors.muted,
         tabBarLabelPosition: "below-icon",
       }}
     >
@@ -41,28 +41,22 @@ export default function Navigation() {
             title,
             tabBarAccessibilityLabel: title,
             tabBarIcon: ({ focused }) => (
-              <View
-                style={
-                  name === "pause"
-                    ? {
-                        backgroundColor: lime,
-                        paddingHorizontal: 14,
-                        paddingVertical: 4,
-                        borderRadius: 999,
-                      }
-                    : {
-                        // Non-colour active cue for the selected tab.
-                        borderBottomWidth: 2,
-                        borderColor: focused ? lime : "transparent",
-                        paddingBottom: 2,
-                      }
-                }
-              >
-                <Feather
-                  name={icon}
-                  size={21}
-                  color={name === "pause" ? ink : focused ? lime : colors.mutedOnDark}
-                />
+              <View style={{ width: 30, height: 30, alignItems: "center", justifyContent: "center" }}>
+                {name === "pause" ? (
+                  <View accessible={false} style={{
+                    width: 30, height: 30, borderRadius: 15, backgroundColor: lime,
+                    flexDirection: "row", alignItems: "center", justifyContent: "center",
+                    gap: 4, borderColor: ink, borderWidth: focused ? 1 : 0,
+                  }}>
+                    {[0, 1].map(bar => (
+                      <View key={bar} style={{ width: 4, height: 14, borderRadius: 1, backgroundColor: ink }} />
+                    ))}
+                  </View>
+                ) : (
+                  <View style={{ borderBottomWidth: 2, borderColor: focused ? ink : "transparent" }}>
+                    <Feather name={icon} size={21} color={focused ? ink : colors.muted} />
+                  </View>
+                )}
               </View>
             ),
           }}

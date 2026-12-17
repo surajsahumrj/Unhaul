@@ -261,7 +261,7 @@ test("calendar review windows, answer validation, feedback, history and cascade"
 
 test("PNG export preserves the bundled logo bytes and rejects non-PNG content", async () => {
   const dir = mkdtempSync(join(tmpdir(), "ticket-")),
-    src = "assets/branding/wordmark.png";
+    src = "assets/branding/unhaul-logo.png";
   let file;
   const files = {
     read: async (p) => readFileSync(p, "base64"),

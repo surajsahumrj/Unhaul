@@ -3,7 +3,7 @@ import { Alert, Platform, View } from "react-native";
 import { captureRef } from "react-native-view-shot";
 import * as Sharing from "expo-sharing";
 import * as FS from "expo-file-system/legacy";
-import { Copy, Row, Logo, Label, Action, ink, lime, paper } from "../ui";
+import { Copy, Row, Logo, Label, Action, ink, lime } from "../ui";
 import { colors } from "../theme";
 import { inr } from "../finance/ledger";
 import { Slip, total, output, writePNG } from "./receipt";
@@ -73,11 +73,11 @@ export function Ticket({ slip }: { slip: Slip }) {
       <View
         ref={ref}
         collapsable={false}
-        style={{ backgroundColor: paper, borderWidth: 2, borderColor: ink }}
+        style={{ backgroundColor: colors.white, borderRadius: 14, overflow: "hidden" }}
       >
-        <View style={{ padding: 16, paddingBottom: 12, gap: 8, alignItems: "flex-start" }}>
+        <View style={{ padding: 16, paddingBottom: 12, gap: 8, alignItems: "center" }}>
           <Logo
-            width={200}
+            width={180}
             onLoad={() => setLogo("ready")}
             onError={() => setLogo("error")}
           />
@@ -112,7 +112,7 @@ export function Ticket({ slip }: { slip: Slip }) {
           <Copy display size={24}>
             {"I DIDN'T BUY THE HYPE."}
           </Copy>
-          <Label color={ink}>PAUSE. QUESTION. CHOOSE.</Label>
+
           <View style={{ flexDirection: "row", height: 23, gap: 3 }}>
             {Array.from({ length: 46 }, (_, i) => (
               <View

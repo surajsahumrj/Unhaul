@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { View, Alert, AppState, Pressable } from "react-native";
 import { router } from "expo-router";
 import Feather from "@expo/vector-icons/Feather";
-import { Copy, Label, Row, Panel, Action, Bar, ink, paper, lime } from "../ui";
+import { Copy, Label, Row, Panel, Bar, ink, paper, lime } from "../ui";
 import { colors } from "../theme";
 import { InputError, inr } from "../finance/ledger";
 import { Choices } from "../finance/components";
@@ -166,14 +166,7 @@ export function openWant(id?: number) {
 export function Spotlight({ item }: { item?: Want }) {
   const now = useNow();
   return item ? (
-    <>
-      <Progress item={item} now={now} />
-      <Action
-        title="Check in"
-        icon="pause-circle"
-        onPress={() => openWant(item.id)}
-      />
-    </>
+    <Item item={item} now={now} />
   ) : (
     <Panel backgroundColor={lime}>
       <Label color={ink}>21-DAY PAUSE</Label>
@@ -236,9 +229,7 @@ export function Item({ item, now }: { item: Want; now: number }) {
             {inr(item.price)}
           </Copy>
         </Row>
-        <Copy size={13} color={colors.muted}>
-          Trigger · {item.motivation}
-        </Copy>
+
         <Label color={t?.ready ? colors.success : ink}>
           {t
             ? (t.ready
@@ -253,7 +244,7 @@ export function Item({ item, now }: { item: Want; now: number }) {
               "%"
             : item.status}
         </Label>
-        {t && <Bar ratio={t.percent / 100} />}
+        {t && <Bar dark ratio={t.percent / 100} />}
       </Panel>
     </Pressable>
   );

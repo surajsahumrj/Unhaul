@@ -8,14 +8,14 @@
     "web": { "favicon": "./assets/favicon.png" },
     "scheme": "unhaul",
     "userInterfaceStyle": "light",
-    "primaryColor": "#1F253D",
+    "primaryColor": "#036D9A",
     "plugins": [
       "expo-router",
       "expo-font",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1F253D",
+          "backgroundColor": "#036D9A",
           "image": "./assets/branding/splash-icon.png",
           "resizeMode": "contain",
           "imageWidth": 192
@@ -35,7 +35,7 @@
         "expo-notifications",
         {
           "icon": "./assets/branding/notification-icon.png",
-          "color": "#C5F040",
+          "color": "#FDEA6F",
           "sounds": []
         }
       ],
@@ -48,8 +48,7 @@
       "allowBackup": false,
       "adaptiveIcon": {
         "foregroundImage": "./assets/branding/adaptive-icon-foreground.png",
-        "backgroundColor": "#1F253D",
-        "monochromeImage": "./assets/branding/monochrome.png"
+        "backgroundColor": "#1E253D"
       },
       "blockedPermissions": [
         "android.permission.RECORD_AUDIO",

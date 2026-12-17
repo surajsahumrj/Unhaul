@@ -1,5 +1,5 @@
 import { cart } from "../../pause/model";
-import { Spotlight, Decisions, openWant } from "../../pause/shared";
+import { Spotlight, openWant } from "../../pause/shared";
 import { inr } from "../../finance/ledger";
 import { Summary, Recent } from "../../finance/components";
 import { useFinance, useReport } from "../../finance/context";
@@ -7,16 +7,16 @@ import { router } from "expo-router";
 import { View } from "react-native";
 import {
   Page,
-  Statement,
+
   Label,
   Copy,
   Panel,
   Row,
   Action,
-  Mark,
+
   Logo,
   ink,
-  paper,
+
   lime,
 } from "../../ui";
 import { colors } from "../../theme";
@@ -51,15 +51,14 @@ export default function Home() {
           Hello, {prefs.name}.
         </Copy>
       ) : null}
-      <Statement>BUY LESS.{"\n"}MEAN IT.</Statement>
       {!prefs.discreet && (
         <>
           <Panel backgroundColor={ink}>
             <Row>
-              <Label color={colors.mutedOnDark}>SPENT THIS MONTH</Label>
-              <Mark size={34} />
+              <Label color={colors.mutedOnDark}>Monthly spending</Label>
+
             </Row>
-            <Summary data={data} />
+            <Summary compact data={data} />
             <View
               style={{
                 borderTopWidth: 1,
@@ -71,11 +70,11 @@ export default function Home() {
               }}
             >
               {[
-                [inr(avoided), "Estimated spending avoided · all time"],
-                [String(active.length), "Products on pause"],
+                [inr(avoided), "Avoided · all time"],
+                [String(active.length), "On pause"],
               ].map(([figure, caption]) => (
-                <View key={caption} style={{ flexGrow: 1, flexBasis: 130 }}>
-                  <Copy display size={28} color={lime}>
+                <View key={caption} style={{ flexGrow: 1, flexBasis: 105, maxWidth: "100%" }}>
+                  <Copy bold size={22} color={lime}>
                     {figure}
                   </Copy>
                   <Copy size={13} color={colors.mutedOnDark}>
@@ -85,17 +84,10 @@ export default function Home() {
               ))}
             </View>
           </Panel>
-          <Spotlight item={active[0]} />
+
         </>
       )}
-      <Label color={ink}>QUICK ACTIONS</Label>
       <Action
-        title="Pause a want"
-        icon="pause-circle"
-        onPress={() => openWant()}
-      />
-      <Action
-        plain
         title="Add expense"
         icon="credit-card"
         onPress={() =>
@@ -105,19 +97,9 @@ export default function Home() {
           })
         }
       />
-      <Action
-        title="Personal challenges"
-        plain
-        icon="award"
-        onPress={() => router.push("/challenges")}
-      />
-      {prefs.reminder && (
-        <Panel backgroundColor={lime}>
-          <Label color={ink}>TODAY’S REMINDER</Label>
-          <Statement>{prompts[today.getDay()]}</Statement>
-        </Panel>
-      )}
-      {!prefs.discreet && <Decisions />}
+      <Action tone="accent" title="Pause a want" icon="pause-circle" onPress={() => openWant()} />
+      {!prefs.discreet && active.length > 0 && <Spotlight item={active[0]} />}
+      {prefs.reminder && <Copy size={13} color={colors.muted}>{prompts[today.getDay()]}</Copy>}
       {!prefs.discreet && <Recent rows={data.rows} />}
       {prefs.discreet && (
         <Copy size={13} color={colors.muted}>
@@ -125,7 +107,7 @@ export default function Home() {
           off in Profile → Privacy & data.
         </Copy>
       )}
-      <View style={{ height: 4, backgroundColor: paper }} />
+
     </Page>
   );
 }

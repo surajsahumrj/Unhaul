@@ -11,32 +11,33 @@ export default function Spend() {
   }
   return (
     <Page>
-      <Label>UNHAUL / TRACK</Label>
-      <Title>TRACK IT.</Title>
+      <Title>Spend</Title>
       <Month />
       <Panel backgroundColor={ink}>
-        <Label color={colors.mutedOnDark}>SPENT THIS MONTH</Label>
+        <Label color={colors.mutedOnDark}>Monthly spending</Label>
         <Summary data={data} />
       </Panel>
       <Action title="Add expense" icon="plus" onPress={() => open("expense")} />
+      <Panel>
       <Action
-        plain
+        tone="link"
         title="Add income"
         icon="plus"
         onPress={() => open("income")}
       />
       <Action
-        plain
+        tone="link"
         title={data.limit ? "Update monthly budget" : "Set monthly budget"}
         icon="sliders"
         onPress={() => open("budget")}
       />
       <Action
-        plain
+        tone="link"
         title="Search transaction history"
         icon="search"
         onPress={() => router.push("/history")}
       />
+      </Panel>
       <Recent rows={data.rows} />
       <Breakdown data={data} />
     </Page>

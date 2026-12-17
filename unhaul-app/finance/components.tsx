@@ -113,7 +113,7 @@ export function Month() {
         borderRadius: radius.sm,
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: pressed ? lime : ink,
+        backgroundColor: pressed ? lime : colors.white,
       })}
     >
       {({ pressed }) => (
@@ -121,7 +121,7 @@ export function Month() {
           accessible={false}
           name={d < 0 ? "chevron-left" : "chevron-right"}
           size={22}
-          color={pressed ? ink : lime}
+          color={ink}
         />
       )}
     </Pressable>
@@ -140,18 +140,18 @@ export function Month() {
       >
         <Copy bold size={16} align="center">
           {new Date(month + "-01T12:00:00").toLocaleDateString("en-IN", {
-            month: "long",
+            month: "short",
             year: "numeric",
           })}
         </Copy>
-        {!current && <Label>TAP FOR THIS MONTH</Label>}
+        {!current && <Label>This month</Label>}
       </Pressable>
       {arrow(1)}
     </View>
   );
 }
 type Report = ReturnType<typeof report>;
-export function Summary({ data }: { data: Report }) {
+export function Summary({ data, compact = false }: { data: Report; compact?: boolean }) {
   const { spent, income, limit, remaining } = data;
   const { width } = useWindowDimensions();
   const figure = inr(spent);
@@ -176,13 +176,14 @@ export function Summary({ data }: { data: Report }) {
             })}
             % of {inr(limit)} budget used
           </Copy>
-          <Copy color={lime} bold>
+          <View style={remaining < 0 ? {backgroundColor: colors.white, padding: 10, borderRadius: 8} : undefined}>
+          <Copy color={remaining < 0 ? colors.danger : lime} bold>
             {inr(Math.abs(remaining))}{" "}
             {remaining < 0 ? "over budget" : "left this month"}
-          </Copy>
+          </Copy></View>
         </>
       )}
-      <View
+{!compact && (      <View
         style={{
           borderTopWidth: 1,
           borderColor: colors.trackOnDark,
@@ -190,12 +191,12 @@ export function Summary({ data }: { data: Report }) {
         }}
       >
         <Row>
-          <Label color={colors.mutedOnDark}>INCOME THIS MONTH</Label>
+          <Label color={colors.mutedOnDark}>Monthly income</Label>
           <Copy color={paper} bold>
             {inr(income)}
           </Copy>
         </Row>
-      </View>
+      </View>)}
     </>
   );
 }

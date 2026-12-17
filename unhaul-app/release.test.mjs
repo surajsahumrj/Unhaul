@@ -214,7 +214,6 @@ test("release assets and EAS profiles", () => {
   for (const name of [
     expo.icon,
     expo.android.adaptiveIcon.foregroundImage,
-    expo.android.adaptiveIcon.monochromeImage,
     expo.plugins.find(([name]) => name === "expo-splash-screen")[1].image,
     expo.plugins.find(([name]) => name === "expo-notifications")[1].icon,
   ]) {
@@ -254,15 +253,14 @@ test("large local ledger and capped upcoming queue", () => {
 test("approved identity is local and preserves native branding", () => {
   const { expo } = JSON.parse(readFileSync("app.json"));
   const splash = expo.plugins.find(([key]) => key === "expo-splash-screen")[1];
-  assert.equal(expo.primaryColor, "#1F253D");
-  assert.equal(expo.android.adaptiveIcon.backgroundColor, expo.primaryColor);
+  assert.equal(expo.primaryColor, "#036D9A");
+  assert.equal(expo.android.adaptiveIcon.backgroundColor, "#1E253D");
   assert.equal(splash.backgroundColor, expo.primaryColor);
   assert.equal(splash.image, "./assets/branding/splash-icon.png");
   for (const [file, width, height] of [
-    ["unhaul-logo", 4794, 1686],
-    ["unhaul-symbol", 2825, 2535],
-    ["wordmark", 960, 338],
-    ["symbol", 512, 459],
+    ["unhaul-logo", 4759, 1606],
+    ["unhaul-symbol", 2103, 2665],
+    ["unhaul-symbol-2", 2103, 2529],
     ["app-icon", 1024, 1024],
     ["adaptive-icon-foreground", 1024, 1024],
     ["notification-icon", 96, 96],

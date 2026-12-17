@@ -27,18 +27,17 @@ import {
   type,
 } from "./theme";
 
-/** Brand aliases kept for existing screens. `ink` is now Deep Navy. */
-export const ink = colors.navy,
+export const ink = colors.blue,
   paper = colors.beige,
-  lime = colors.lime,
+  lime = colors.maize,
   pad = space.screen;
 export type Icon = React.ComponentProps<typeof Feather>["name"];
-export type Tone = "primary" | "secondary" | "danger";
+export type Tone = "accent" | "link" | "primary" | "secondary" | "danger";
 
 export function Copy({
   children,
   size: fontSize = type.body,
-  color = ink,
+  color = colors.text,
   bold = false,
   display = false,
   align,
@@ -55,9 +54,9 @@ export function Copy({
       style={{
         flexShrink: 1,
         maxWidth: "100%",
-        fontFamily: display ? fonts.display : bold ? fonts.bold : fonts.body,
-        fontSize,
-        lineHeight: Math.ceil(fontSize * (display ? 1.2 : 1.5)),
+        fontFamily: display || bold ? fonts.bold : fonts.body,
+        fontSize: display ? Math.min(34, fontSize) : fontSize,
+        lineHeight: Math.ceil(display ? Math.min(34, fontSize) * 1.3 : fontSize * 1.5),
         color,
         letterSpacing: display ? 0.3 : 0,
         textAlign: align,
@@ -79,7 +78,7 @@ export function Label({
         fontFamily: fonts.bold,
         fontSize: type.label,
         lineHeight: Math.ceil(type.label * 1.5),
-        letterSpacing: 1,
+        letterSpacing: 0.45,
         color,
       }}
     >
@@ -148,17 +147,17 @@ export function Title({
       accessibilityRole="header"
       maxFontSizeMultiplier={type.displayScaleCap}
       style={{
-        fontFamily: fonts.display,
+        fontFamily: fonts.bold,
         fontSize: fluid(width, type.title.min, type.title.max, 0.09),
         lineHeight: Math.ceil(
           fluid(width, type.title.min, type.title.max, 0.09) * 1.15,
         ),
         letterSpacing: 0.3,
-        color: dark ? paper : ink,
+        color: dark ? colors.white : ink,
         flexShrink: 1,
       }}
     >
-      {children}
+      {typeof children === "string" && children === children.toUpperCase() ? children[0] + children.slice(1).toLowerCase().replace(/\.$/, "").replace(/unhaul/g, "UNHAUL").replace(/sdg/g, "SDG") : children}
     </Text>
   );
 }
@@ -208,16 +207,15 @@ export function Heading({
 }
 export function Panel({
   children,
-  backgroundColor = paper,
+  backgroundColor = colors.white,
 }: PropsWithChildren<{ backgroundColor?: string }>) {
-  const filled = backgroundColor !== paper;
+
   return (
     <View
       style={{
         backgroundColor,
         borderRadius: radius.md,
-        borderWidth: border.regular,
-        borderColor: filled ? backgroundColor : ink,
+        borderWidth: 0,
         padding: space.lg,
         gap: 10,
       }}
@@ -227,8 +225,10 @@ export function Panel({
   );
 }
 const toneStyle = {
-  primary: { background: lime, border: ink, text: ink },
-  secondary: { background: "transparent", border: ink, text: ink },
+  primary: { background: ink, border: ink, text: colors.white },
+  accent: { background: lime, border: lime, text: colors.text },
+  link: { background: "transparent", border: "transparent", text: ink },
+  secondary: { background: colors.white, border: colors.white, text: ink },
   danger: {
     background: "transparent",
     border: colors.danger,
@@ -267,8 +267,8 @@ export function Action({
         borderRadius: radius.sm,
         borderWidth: border.regular,
         borderColor: style.border,
-        minHeight: size.button,
-        paddingHorizontal: space.lg,
+        minHeight: tone === "link" ? 48 : size.button,
+        paddingHorizontal: tone === "link" ? 0 : space.lg,
         paddingVertical: space.md,
         flexDirection: "row",
         alignItems: "center",
@@ -392,7 +392,7 @@ export function Input({
           paddingHorizontal: space.md,
           paddingVertical: space.md,
           borderWidth: border.regular,
-          borderColor: error ? colors.danger : ink,
+          borderColor: error ? colors.danger : colors.hairline,
           borderRadius: radius.sm,
           minHeight: multiline ? 96 : 52,
         }}
@@ -526,21 +526,23 @@ export function Bar({
   );
 }
 
-const symbolSource = require("./assets/branding/symbol.png");
-const logoSource = require("./assets/branding/wordmark.png");
-/** Official UNHAUL symbol (lime). Use on navy surfaces. */
-export function Mark({ size: width = 48 }: { size?: number }) {
+const symbolSource = require("./assets/branding/unhaul-symbol.png");
+const alternateSymbol = require("./assets/branding/unhaul-symbol-2.png");
+const logoSource = require("./assets/branding/unhaul-logo.png");
+
+export function Mark({ size = 48, alternate = false }: { size?: number; alternate?: boolean }) {
   return (
     <Image
       accessibilityLabel="UNHAUL symbol"
-      source={symbolSource}
+      source={alternate ? alternateSymbol : symbolSource}
       resizeMode="contain"
-      style={{ width, maxWidth: "100%", aspectRatio: 2825 / 2535 }}
+      fadeDuration={0}
+      style={{ width: size, height: size, flexGrow: 0 }}
     />
   );
 }
-/** Official navy-and-lime UNHAUL wordmark. Use on light surfaces. */
-export function Logo({ width = 132, onLoad, onError }: {
+
+export function Logo({ width = 112, onLoad, onError }: {
   width?: number;
   onLoad?: () => void;
   onError?: () => void;
@@ -554,12 +556,11 @@ export function Logo({ width = 132, onLoad, onError }: {
       onLoad={onLoad}
       onError={onError}
       resizeMode="contain"
-      style={{ width, maxWidth: "100%", aspectRatio: 4794 / 1686 }}
+      style={{ width, maxWidth: "100%", aspectRatio: 4759 / 1606 }}
     />
   );
 }
 
-/** Android hardware/gesture back: return true to stay on the screen. */
 export function useHardwareBack(handler: () => boolean) {
   useEffect(() => {
     const sub = BackHandler.addEventListener("hardwareBackPress", handler);
@@ -597,8 +598,8 @@ export function Toggle({
         accessibilityLabel={label}
         disabled={disabled}
         value={value}
-        trackColor={{ false: colors.disabled, true: colors.lime }}
-        thumbColor={colors.navy}
+        trackColor={{ false: colors.disabled, true: colors.maize }}
+        thumbColor={colors.blue}
         onValueChange={change}
       />
     </View>

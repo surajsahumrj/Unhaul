@@ -3,11 +3,11 @@ import Constants from "expo-constants";
 import { usePrefs } from "../../preferences";
 import { useAuth } from "../../auth/context";
 import { useFinance } from "../../finance/context";
-import { Page, Title, Label, Panel, Copy, Action, Logo, ink, lime } from "../../ui";
+import { Page, Row, Mark, Title, Label, Panel, Copy, Action, ink } from "../../ui";
 import { colors } from "../../theme";
 const sections = [
   {
-    label: "YOU",
+    label: "Goals & activity",
     links: [
       ["Name, goals & home reminder", "settings", "settings"],
       ["Challenges & history", "challenges", "award"],
@@ -15,15 +15,15 @@ const sections = [
     ],
   },
   {
-    label: "NOTIFICATIONS",
+    label: "Notifications",
     links: [["Local reminders", "reminders", "bell"]],
   },
   {
-    label: "PRIVACY & DATA",
+    label: "Privacy & data",
     links: [["Privacy, export & erase", "privacy", "lock"]],
   },
   {
-    label: "SUPPORT",
+    label: "Help & information",
     links: [
       ["Help & FAQ", "help", "help-circle"],
       ["About UNHAUL & SDG 12", "about", "info"],
@@ -37,9 +37,8 @@ export default function Profile() {
   const version = Constants.expoConfig?.version ?? "1.0.0";
   return (
     <Page>
-      <Label>UNHAUL / PROFILE</Label>
-      <Title>YOUR SPACE.</Title>
-      <Panel backgroundColor={lime}>
+      <Row><Title>Profile</Title><Mark alternate size={44} /></Row>
+      <Panel>
         <Label color={ink}>{user ? "SIGNED IN" : "GUEST · THIS DEVICE ONLY"}</Label>
         <Copy bold size={22}>
           {prefs.name || (user ? "Your account" : "Guest")}
@@ -78,15 +77,15 @@ export default function Profile() {
               key={path}
               title={title}
               icon={icon}
-              plain
+              tone="link"
               onPress={() => router.push(("/" + path) as never)}
             />
           ))}
         </Panel>
       ))}
-      <Logo width={110} />
+
       <Copy size={13} color={colors.muted}>
-        Version {version} · Release candidate 2
+        Version {version} · Release candidate 3
       </Copy>
     </Page>
   );

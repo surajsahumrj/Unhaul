@@ -42,7 +42,7 @@ export default function ResetPassword() {
           <AuthField
             form={form}
             field="password"
-            label="NEW PASSWORD"
+            label="New password"
             value={password}
             change={change}
             creating
@@ -51,13 +51,13 @@ export default function ResetPassword() {
           <AuthField
             form={form}
             field="confirmation"
-            label="CONFIRM NEW PASSWORD"
+            label="Confirm new password"
             value={confirmation}
             change={confirm}
             creating
             submit={update}
           />
-          <Action
+          <Action tone="accent"
             disabled={busy}
             title={busy ? "Updating…" : "Update password"}
             icon="lock"

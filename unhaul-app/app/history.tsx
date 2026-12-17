@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Page, Title, Action, Label, Empty, Copy } from "../ui";
+import { Page, Panel, Title, Action, Label, Empty, Copy } from "../ui";
 import {
   Back,
   Month,
@@ -30,7 +30,7 @@ export default function History() {
       <Title>HISTORY.</Title>
       <Month />
       <Field
-        label="SEARCH THIS MONTH"
+        label="Search this month"
         hint="Name, source, notes or motivation"
         value={f.query}
         change={change("query")}
@@ -42,7 +42,7 @@ export default function History() {
         onPress={() => show(!open)}
       />
       {open && (
-        <>
+        <Panel>
           <Field
             label="FROM · YYYY-MM-DD"
             value={f.from}
@@ -64,7 +64,7 @@ export default function History() {
               change={(v) => change(key)(f[key] === v ? "" : v)}
             />
           ))}
-        </>
+        </Panel>
       )}
       {Object.values(f).some(Boolean) && (
         <Action

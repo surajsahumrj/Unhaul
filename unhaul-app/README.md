@@ -1,6 +1,6 @@
-# UNHAUL • v1.0.0-rc.2
+# UNHAUL • v1.0.0-rc.3
 
-TRACK spending in INR, PAUSE an impulse and RETHINK a purchase with the things you own. This individual Android campaign companion uses Expo SDK 58, React Native, TypeScript, Expo Router and SQLite. Guest use remains offline and local; optional Supabase accounts use separate local databases with cloud sync. Database setup, security verification, signed builds and physical Android acceptance are pending. The rc.2 pre-release audit (brand, UI, accessibility, security review, tests and APK readiness) is in [docs/pre-release-audit](docs/pre-release-audit/11_FINAL_HANDOVER.md).
+TRACK spending in INR, PAUSE an impulse and RETHINK a purchase with the things you own. This individual Android campaign companion uses Expo SDK 58, React Native, TypeScript, Expo Router and SQLite. Guest use remains offline and local; optional Supabase accounts use separate local databases with cloud sync. Android 1.0.0 uses versionCode 3 for the private standalone preview. Device acceptance and live cloud checks remain pending. The rc.2 pre-release audit (brand, UI, accessibility, security review, tests and APK readiness) is in [docs/pre-release-audit](docs/pre-release-audit/11_FINAL_HANDOVER.md).
 
 ## Start on Windows
 In PowerShell with Node 22.23.4 and npm 10.9.9, enter the repository, restore locked dependencies on a fresh checkout and start Metro.

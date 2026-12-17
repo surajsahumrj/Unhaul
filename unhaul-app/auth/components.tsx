@@ -38,7 +38,7 @@ export function AuthDialog({
       <View
         style={{
           flex: 1,
-          backgroundColor: "rgba(31,37,61,0.72)",
+          backgroundColor: colors.overlay,
           paddingHorizontal: 16,
           paddingTop: Math.max(16, insets.top),
           paddingBottom: Math.max(16, insets.bottom),
@@ -49,10 +49,10 @@ export function AuthDialog({
         <View
           accessibilityViewIsModal
           style={{
-            backgroundColor: paper,
+            backgroundColor: colors.white,
             width: "100%",
             maxWidth: 360,
-            maxHeight: "100%",
+            maxHeight: "90%",
             borderRadius: 16,
             overflow: "hidden",
           }}
@@ -65,14 +65,14 @@ export function AuthDialog({
               style={{
                 alignSelf: "flex-start",
                 backgroundColor: ink,
-                padding: 8,
+                width: 48, height: 48, alignItems: "center", justifyContent: "center",
                 borderRadius: 8,
               }}
             >
-              <Mark size={40} />
+              <Mark size={32} />
             </View>
             <Label color={feedback.error ? colors.danger : ink}>
-              {feedback.error ? "NEEDS ATTENTION" : "YOUR ACCOUNT"}
+              {feedback.error ? "Needs attention" : "Account"}
             </Label>
             <View accessibilityRole="alert" accessibilityLiveRegion="polite">
               <Copy size={17}>{feedback.text}</Copy>
@@ -86,7 +86,7 @@ export function AuthDialog({
             )}
           </ScrollView>
           <View style={{ padding: 16, paddingTop: 8 }}>
-            <Action title="Got it" icon="check" onPress={close} />
+            <Action tone="accent" title="Got it" icon="check" onPress={close} />
           </View>
         </View>
       </View>
@@ -141,7 +141,8 @@ export function useAuthForm(notify: (feedback: Feedback) => void) {
       setBusy(false);
     }
   }
-  return { fields, issues, setIssues, busy, check, run };
+  function register(field: Field, input: React.ComponentRef<typeof TextInput> | null) { fields.current[field] = input; }
+  return { fields, register, issues, setIssues, busy, check, run };
 }
 
 export function AuthField({
@@ -175,12 +176,12 @@ export function AuthField({
           alignItems: "center",
           borderWidth: 1.5,
           borderRadius: 8,
-          borderColor: error ? colors.danger : ink,
+          backgroundColor: colors.white, borderColor: error ? colors.danger : colors.hairline,
         }}
       >
         <TextInput
           ref={(input) => {
-            form.fields.current[field] = input;
+            form.register(field, input);
           }}
           accessibilityLabel={label}
           value={value}

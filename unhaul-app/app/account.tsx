@@ -15,7 +15,7 @@ import {
   Panel,
   Title,
   ink,
-  lime,
+
   paper,
 } from "../ui";
 import { colors } from "../theme";
@@ -135,7 +135,7 @@ export default function Account() {
       <Back />
       <Logo />
       {busy && <AuthProgress />}
-      <Title>{auth.user ? "YOUR ACCOUNT." : "YOUR CHOICE."}</Title>
+      {auth.user && <Title>Account</Title>}
       {!supabaseConfigured && (
         <Notice tone="warning">
           Accounts aren’t available in this version. Guest mode keeps working
@@ -144,7 +144,7 @@ export default function Account() {
       )}
       {auth.user ? (
         <>
-          <Panel backgroundColor={lime}>
+          <Panel>
             <Label color={ink}>SIGNED IN</Label>
             <Copy bold size={17}>
               {auth.user.email ?? "Signed-in account"}
@@ -199,7 +199,7 @@ export default function Account() {
                 ? "Request reset in " + remaining + "s"
                 : "Request password reset"
             }
-            plain
+            tone="link"
             icon="lock"
             onPress={() => {
               const address = auth.user?.email;
@@ -217,7 +217,7 @@ export default function Account() {
           />
           <Action
             title="Sign out on this phone"
-            plain
+            tone="link"
             icon="log-out"
             disabled={busy}
             onPress={() =>
@@ -255,7 +255,7 @@ export default function Account() {
                 }}
               >
                 <Copy bold color={mode === next ? paper : ink}>
-                  {next === "login" ? "LOG IN" : "CREATE ACCOUNT"}
+                  {next === "login" ? "Log in" : "Create account"}
                 </Copy>
               </Pressable>
             ))}
@@ -268,7 +268,7 @@ export default function Account() {
           <AuthField
             form={form}
             field="email"
-            label="EMAIL ADDRESS"
+            label="Email address"
             value={email}
             change={setEmail}
             next={mode === "recovery" ? undefined : "password"}
@@ -279,7 +279,7 @@ export default function Account() {
               key={mode}
               form={form}
               field="password"
-              label="PASSWORD"
+              label="Password"
               value={password}
               change={setPassword}
               creating={mode === "register"}
@@ -291,14 +291,14 @@ export default function Account() {
             <AuthField
               form={form}
               field="confirmation"
-              label="CONFIRM PASSWORD"
+              label="Confirm password"
               value={confirmation}
               change={setConfirmation}
               creating
               submit={() => submit()}
             />
           )}
-          <Action
+          <Action tone="accent"
             disabled={
               busy || !supabaseConfigured || (mode !== "login" && remaining > 0)
             }
@@ -318,7 +318,7 @@ export default function Account() {
           {mode !== "recovery" && (
             <Action
               disabled={busy || !supabaseConfigured || remaining > 0}
-              plain
+              tone="link"
               icon="mail"
               title={
                 remaining
@@ -330,25 +330,14 @@ export default function Account() {
           )}
           <Action
             disabled={busy}
-            plain
+            tone="link"
             icon={mode === "recovery" ? "arrow-left" : "help-circle"}
             title={mode === "recovery" ? "Back to log in" : "Forgot password?"}
             onPress={() =>
               switchMode(mode === "recovery" ? "login" : "recovery")
             }
           />
-          <Panel>
-            <Label color={ink}>NO ACCOUNT NEEDED</Label>
-            <Copy>
-              Guest mode works fully offline and keeps everything on this phone.
-              An account adds private cloud backup. Signing in never uploads or
-              merges your Guest records.
-            </Copy>
-            <Copy size={13} color={colors.muted}>
-              Confirmation and reset emails can take a few minutes. Check your
-              spam folder if one doesn’t arrive.
-            </Copy>
-          </Panel>
+          <Copy size={13} color={colors.muted}>Guest records stay on this device.</Copy>
         </>
       )}
     </Page>

@@ -63,8 +63,9 @@ const hex = (rgb) =>
 
 test("official logo and symbol are bundled byte-for-byte", () => {
   for (const [original, copy] of [
-    ["../FINAL LOGO FOLE.png", "assets/branding/unhaul-logo.png"],
-    ["../FINAL SYMBOL.png", "assets/branding/unhaul-symbol.png"],
+    ["../final wala logo.png", "assets/branding/unhaul-logo.png"],
+    ["../final wala symbol.png", "assets/branding/unhaul-symbol.png"],
+    ["../final wala symbol 2.png", "assets/branding/unhaul-symbol-2.png"],
   ]) {
     if (!existsSync(original)) continue; // originals live outside the app folder
     assert.deepEqual(readFileSync(copy), readFileSync(original));
@@ -76,20 +77,20 @@ test("launcher, adaptive, splash and notification assets follow Android rules", 
   const icon = decode(expo.icon);
   assert.equal(icon.width, 1024);
   assert.equal(icon.height, 1024);
-  assert.equal(hex(icon.at(0, 0)), colors.navy, "launcher icon background is Deep Navy");
+  assert.equal(hex(icon.at(0, 0)), "#1E253D", "original navy launcher canvas");
   assert.equal(icon.at(0, 0)[3], 255, "launcher icon is opaque");
 
-  assert.equal(expo.android.adaptiveIcon.backgroundColor, colors.navy);
+  assert.equal(expo.android.adaptiveIcon.backgroundColor, "#1E253D");
   const fg = decode(expo.android.adaptiveIcon.foregroundImage);
   assert.equal(fg.width, 1024);
-  // Every visible pixel stays inside the 66/108 circular safe zone.
+  // Every pixel distinguishable from the navy canvas stays inside the 66/108 circular safe zone.
   const r = (1024 * 66) / 108 / 2;
   for (let y = 0; y < fg.height; y += 4)
     for (let x = 0; x < fg.width; x += 4)
-      if (fg.at(x, y)[3] > 0)
+      if (fg.at(x, y)[3] > 0 && hex(fg.at(x,y)) !== expo.android.adaptiveIcon.backgroundColor)
         assert.ok(Math.hypot(x - 512, y - 512) <= r, `foreground pixel ${x},${y} outside safe zone`);
 
-  for (const path of [expo.android.adaptiveIcon.monochromeImage, "assets/branding/notification-icon.png"]) {
+  for (const path of ["assets/branding/notification-icon.png"]) {
     const image = decode(path);
     for (let i = 0; i < image.pixels.length; i += 4)
       if (image.pixels[i + 3] > 0)
@@ -103,7 +104,7 @@ test("launcher, adaptive, splash and notification assets follow Android rules", 
   assert.ok(notification, "notification icon configured");
 
   const splash = expo.plugins.find((p) => Array.isArray(p) && p[0] === "expo-splash-screen")[1];
-  assert.equal(splash.backgroundColor, colors.navy);
+  assert.equal(splash.backgroundColor, colors.blue);
   decode(splash.image);
 });
 
@@ -123,5 +124,20 @@ test("every image referenced in source exists and no retired black remains", () 
     for (const [, ref] of text.matchAll(/(?:require\(|")(\.{1,2}\/[^")]+\.png)/g))
       assert.ok(existsSync(join(file, "..", ref)), `${file} references missing ${ref}`);
     assert.ok(!/#111111/i.test(text), `${file} still uses retired brand black #111111`);
+  }
+});
+
+test("original symbol fits padded native canvases without stretching", () => {
+  for (const name of ["adaptive-icon-foreground", "splash-icon"]) {
+    const {width, height, pixels} = decode("assets/branding/" + name + ".png");
+    let left = width, top = height, right = 0, bottom = 0;
+    for (let i = 0; i < width * height; i++) {
+      if (!pixels[i * 4 + 3]) continue;
+      const x = i % width, y = Math.floor(i / width);
+      left = Math.min(x, left); right = Math.max(x, right);
+      top = Math.min(y, top); bottom = Math.max(y, bottom);
+    }
+    assert.ok(Math.abs((right-left+1) * 2665 / 2103 - (bottom-top+1)) <= 1);
+    assert.ok(left > 0 && top > 0 && right < width-1 && bottom < height-1);
   }
 });

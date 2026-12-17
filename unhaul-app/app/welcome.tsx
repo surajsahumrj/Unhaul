@@ -6,7 +6,7 @@ import {
   Page,
   Action,
   Copy,
-  Title,
+
   Label,
   Mark,
   Logo,
@@ -19,7 +19,7 @@ import {
 } from "../ui";
 import { usePrefs } from "../preferences";
 const slides = [
-  ["UNHAUL.", "Pause. Question. Choose."],
+  ["Pause. Question. Choose.", "Make room for what matters."],
   [
     "DON’T BUY\nTHE HYPE.",
     "A flash sale. A haul video. A sudden urge. Take a breath and ask what made you want it.",
@@ -50,7 +50,7 @@ export default function Welcome() {
     });
     return () => sub.remove();
   }, [i]);
-  const dark = i === 0 || i === 2;
+  const dark = i === 2;
   const color = dark ? paper : ink;
   const finish = (value: string) =>
     save({ ...prefs, complete: true, name: value.trim() });
@@ -59,7 +59,7 @@ export default function Welcome() {
       <Row>
         <Label color={color}>
           {i === 0
-            ? "TRACK. PAUSE. RETHINK."
+            ? "Welcome"
             : i === 4
               ? "ALMOST THERE"
               : "0" + i + " / 03"}
@@ -78,7 +78,7 @@ export default function Welcome() {
       </Row>
       <View style={{ flex: 1, justifyContent: "center", gap: 18 }}>
         {i === 0 ? (
-          <Mark size={Math.min(200, width * 0.5)} />
+          <Logo width={Math.min(300, width - 48)} />
         ) : i === 4 ? (
           <Logo width={Math.min(220, width * 0.6)} />
         ) : dark ? (
@@ -88,11 +88,7 @@ export default function Welcome() {
             <Artwork reuse={i === 3} />
           </View>
         )}
-        {i === 0 ? (
-          <Statement color={paper}>{slides[i][0]}</Statement>
-        ) : (
-          <Title dark={dark}>{slides[i][0]}</Title>
-        )}
+        <Statement color={color}>{slides[i][0]}</Statement>
         <Copy color={dark ? colors.mutedOnDark : ink} size={17}>
           {slides[i][1]}
         </Copy>
@@ -114,7 +110,7 @@ export default function Welcome() {
           ))}
         </Row>
       )}
-      <Action
+      <Action tone="accent"
         title={
           i === 4
             ? busy

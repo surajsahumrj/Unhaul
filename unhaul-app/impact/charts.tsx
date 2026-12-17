@@ -5,25 +5,25 @@ import { inr } from "../finance/ledger";
 import { Metrics } from "./analytics";
 export function Figures({
   m,
-  children,
+  children, compact = false,
 }: {
   m: Metrics;
+  compact?: boolean;
   children?: React.ReactNode;
 }) {
   return (
     <>
       <Panel backgroundColor={ink}>
-        <Label color={lime}>ESTIMATED SPENDING AVOIDED</Label>
-        <Copy display size={39} color={paper}>
+        <Label color={lime}>Estimated spending avoided</Label>
+        <Copy display size={32} color={paper}>
           {inr(m.avoided)}
         </Copy>
         <Copy color={colors.mutedOnDark}>
-          Based on {m.abandoned} unpurchased items, including {m.reused} reuse
-          decisions. This is an estimate of what you chose not to buy, not money
-          saved in your account.
+          {m.abandoned} purchases avoided · {m.reused} reuse decisions · {m.actionCount} sustainable activities
         </Copy>
       </Panel>
       {children}
+      {!compact && <>
       <Panel>
         <Label color={ink}>PAUSE / DECISIONS</Label>
         {[
@@ -45,7 +45,7 @@ export function Figures({
           new rounds. A decision to buy only becomes an expense once recorded.
         </Copy>
       </Panel>
-      <Panel backgroundColor={lime}>
+      <Panel>
         <Label color={ink}>AVERAGE URGE / OUT OF 5</Label>
         {m.pairs ? (
           <>
@@ -70,6 +70,7 @@ export function Figures({
           </Row>
         ))}
       </Panel>
+      </>}
     </>
   );
 }
